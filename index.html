@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chibi Zombie Bash! - Armory, Coins, Levels & Melee</title>
+    <title>Chibi Zombie Bash! - Tokyo Streets, Drums, Bat & Mixed Waves</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap');
@@ -135,7 +135,7 @@
         .wave-banner {
             flex-direction: column;
             align-items: center;
-            min-width: 245px;
+            min-width: 255px;
             text-align: center;
             background: linear-gradient(135deg, #fff2f6 0%, #ffe5ed 100%);
         }
@@ -282,7 +282,7 @@
         }
 
         .weapon-sub {
-            font-size: 11.5px;
+            font-size: 11px;
             color: #5c3a51;
         }
 
@@ -357,7 +357,7 @@
             border: 6px solid #ff9ebb;
             border-radius: 28px;
             padding: 22px 26px;
-            max-width: 660px;
+            max-width: 680px;
             width: 100%;
             max-height: 86vh;
             overflow-y: auto;
@@ -392,7 +392,7 @@
 
         .shop-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
             gap: 12px;
         }
 
@@ -414,12 +414,12 @@
 
         .shop-item-title {
             font-family: 'Fredoka One', cursive;
-            font-size: 16px;
+            font-size: 15.5px;
             color: #5c3a51;
         }
 
         .shop-item-desc {
-            font-size: 12.5px;
+            font-size: 12px;
             color: #7d546e;
             line-height: 1.35;
         }
@@ -485,7 +485,7 @@
             border-radius: 32px;
             padding: 26px 38px;
             box-shadow: 0 12px 0 #ff7597, 0 15px 30px rgba(255, 120, 160, 0.2);
-            max-width: 580px;
+            max-width: 600px;
             width: 100%;
             animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -538,6 +538,11 @@
             box-shadow: 0 4px 0 #c72957, 0 6px 10px rgba(255, 71, 126, 0.3);
         }
 
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #c72957;
+        }
+
         .controls-info {
             background: #fff0f5;
             border-radius: 16px;
@@ -545,7 +550,7 @@
             margin: 10px 0 16px 0;
             text-align: left;
             border: 2px dashed #ff9ebb;
-            font-size: 13px;
+            font-size: 12.8px;
             color: #614655;
         }
 
@@ -553,7 +558,8 @@
             margin: 4px 0;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
         .key-badge {
@@ -626,13 +632,13 @@
             <div class="hud-card wave-banner">
                 <div class="wave-title" id="wave-display">WAVE 1</div>
                 <div class="wave-sub" id="zombies-remaining">ZOMBIES LEFT: 0</div>
-                <div class="wave-weight" id="zombie-strength-display">ZOMBIE CLASS: LIGHTWEIGHT</div>
+                <div class="wave-weight" id="zombie-strength-display">MIXED HORDE • WAVE 1</div>
             </div>
 
             <div class="hud-card score-box">
                 <div id="score-display">SCORE: 0</div>
                 <div class="coin-box">🪙 <span id="coin-display">0</span> • 🏆 <span id="best-display">0</span></div>
-                <div class="wave-weight" id="stats-summary">SPD 1.0x • PUSH 1.0x</div>
+                <div class="wave-weight" id="stats-summary">SPD 1.00x • PUSH 1.00x</div>
             </div>
         </div>
 
@@ -676,7 +682,7 @@
                         <span id="weapon-icon">🔫</span>
                         <span class="ammo-text" id="ammo-display">20 / ∞</span>
                     </div>
-                    <div class="weapon-sub" id="weapon-name">[1] Chibi Budget Rifle • SEMI</div>
+                    <div class="weapon-sub" id="weapon-name">[1] Chibi Budget Rifle • SEMI • STD</div>
                 </div>
             </div>
         </div>
@@ -699,14 +705,14 @@
     <!-- Start / Menu Screen -->
     <div class="screen-overlay" id="menu-screen">
         <div class="screen-box">
-            <span class="tag-chibi">🌸 BIGGER TOWN • GUN SHOP • KONBINI • LEVELS & MELEE 🌸</span>
+            <span class="tag-chibi">🌸 TOKYO BLOCKS • DRUMS • AUTO/SEMI TOGGLE • BAT • MIXED WAVES 🌸</span>
             <h1>CHIBI ZOMBIE BASH!</h1>
-            <p>Explore the expanded chibi town, use the center <b>Heal Regenerator</b>, visit the <b>Konbini</b> for health & speed items, and hit the <b>Gun Shop</b> for a <b>.40 Pistol</b>, <b>Auto</b> fire, and <b>Extended Mags</b>!</p>
+            <p>Survive the Tokyo chibi epidemic! Navigate trash-strewn alleys, randomized sakura trees, vending machines, and walkable shops with drum mags, auto/semi toggle, and a reach-extending bat.</p>
 
             <div class="controls-info">
-                <div><span class="key-badge">WASD</span> Move  |  <span class="key-badge">SPACE</span> Jump  |  <span class="key-badge">MOUSE / CLICK</span> Aim & Shoot</div>
-                <div><span class="key-badge">1</span> / <span class="key-badge">2</span> Switch Weapons  |  <span class="key-badge">V</span> / <span class="key-badge">F</span> Melee Push Strike  |  <span class="key-badge">R</span> Reload</div>
-                <div><span class="key-badge">E</span> Open Store at Konbini or Gun Shop  |  <span class="key-badge">H</span> Health Bar  |  <span class="key-badge">J</span> Speed Drink</div>
+                <div><span class="key-badge">1</span> Rifle  |  <span class="key-badge">2</span> .40 Pistol  |  <span class="key-badge">3</span> / <span class="key-badge">V</span> / <span class="key-badge">F</span> Cheap Bat (Long Reach)</div>
+                <div><span class="key-badge">T</span> Toggle Auto / Semi (when Auto Mod owned)  |  <span class="key-badge">R</span> Reload  |  <span class="key-badge">E</span> Shop</div>
+                <div><span class="key-badge">H</span> Health Bar  |  <span class="key-badge">J</span> Speed Drink  |  <span class="key-badge">WASD</span> + <span class="key-badge">SPACE</span> Move/Jump</div>
             </div>
 
             <button class="btn" id="start-btn">PLAY NOW! 🎮</button>
@@ -733,13 +739,23 @@
     <div class="screen-overlay hidden" id="wave-screen" style="background: rgba(255, 235, 242, 0.7);">
         <div class="screen-box" style="transform: scale(1.08);">
             <h1 id="wave-announce" style="font-size: 46px; color: #ff477e;">WAVE CLEAR! ✨</h1>
-            <p id="wave-sub-announce" style="font-size: 18px; font-weight: bold; color: #ff7597;">Zombies are getting stronger and heavier!</p>
+            <p id="wave-sub-announce" style="font-size: 18px; font-weight: bold; color: #ff7597;">Mixed zombie horde incoming!</p>
         </div>
     </div>
 </div>
 
 <script>
-const BEST_SCORE_KEY = 'chibi_zombie_bash_best_v2';
+const BEST_SCORE_KEY = 'chibi_zombie_bash_best_v3';
+
+// Deterministic PRNG helper for clean per-tree & world detail variation
+function seededRandom(seed) {
+    let s = seed % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return function () {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+    };
+}
 
 // Web Audio API Synthesizer
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -773,12 +789,20 @@ function playSound(type) {
         osc.stop(now + 0.14);
     } else if (type === 'melee') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(340, now);
-        osc.frequency.exponentialRampToValueAtTime(95, now + 0.15);
-        gain.gain.setValueAtTime(0.28, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+        osc.frequency.setValueAtTime(310, now);
+        osc.frequency.exponentialRampToValueAtTime(85, now + 0.16);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
         osc.start(now);
-        osc.stop(now + 0.15);
+        osc.stop(now + 0.16);
+    } else if (type === 'toggle') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.setValueAtTime(880, now + 0.05);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+        osc.start(now);
+        osc.stop(now + 0.11);
     } else if (type === 'coin') {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(987.77, now);
@@ -883,16 +907,15 @@ function saveBestScore(val) {
     } catch (_) {}
 }
 
-// Weapons & Mods Definitions
+// Weapons & Mods Definitions (with Standard, Extended & Drum mags + Auto/Semi toggle)
 const WEAPON_DEFS = {
     rifle: {
         slot: '1',
         name: 'Chibi Budget Rifle',
         icon: '🔫',
         baseDamage: 1,
-        baseMag: 20,
-        extMag: 35,
-        baseCooldown: 210,
+        mags: { std: 20, ext: 35, drum: 60 },
+        baseCooldown: 215,
         autoCooldown: 115,
         bulletSpeed: 1.05
     },
@@ -901,10 +924,9 @@ const WEAPON_DEFS = {
         name: '.40 Cal Sidearm',
         icon: '💥',
         baseDamage: 2.5,
-        baseMag: 12,
-        extMag: 18,
-        baseCooldown: 260,
-        autoCooldown: 145,
+        mags: { std: 12, ext: 18, drum: 32 },
+        baseCooldown: 265,
+        autoCooldown: 150,
         bulletSpeed: 1.15
     }
 };
@@ -914,11 +936,11 @@ const state = {
     started: false,
     gameOver: false,
     shopOpen: false,
-    activeShopType: null, // 'konbini' | 'gunshop'
+    activeShopType: null,
     score: 0,
     bestScore: loadBestScore(),
     level: 1,
-    xpForNextLevel: 600,
+    xpPerLevel: 900, // Higher threshold to level up
     coins: 0,
     hp: 100,
     maxHp: 100,
@@ -933,15 +955,18 @@ const state = {
     mouseDown: false,
     inventory: {
         proteinBars: 0,
-        speedDrinks: 0
+        speedDrinks: 0,
+        barsBought: 0,
+        drinksBought: 0
     },
     speedBuffTimer: 0,
     weapons: {
-        active: 'rifle',
-        owned: { rifle: true, pistol40: false },
+        active: 'rifle', // 'rifle' | 'pistol40' | 'bat'
+        lastGun: 'rifle',
+        owned: { rifle: true, pistol40: false, bat: true },
         mods: {
-            rifle: { auto: false, extMag: false },
-            pistol40: { auto: false, extMag: false }
+            rifle: { autoUnlocked: false, autoEnabled: false, magTier: 'std' }, // 'std' | 'ext' | 'drum'
+            pistol40: { autoUnlocked: false, autoEnabled: false, magTier: 'std' }
         },
         ammo: {
             rifle: 20,
@@ -965,7 +990,6 @@ const state = {
         meleeAnim: 0
     },
     townBounds: 64,
-    // Moved Health Regenerator to the middle of the map (0, 0)
     healPad: {
         pos: new THREE.Vector3(0, 0.05, 0),
         radius: 2.6,
@@ -973,14 +997,22 @@ const state = {
         cooldownMax: 16
     },
     storeStations: [
-        { type: 'konbini', label: '🏪 CHIBI KONBINI', pos: new THREE.Vector3(-26, 0, -20), interactRadius: 4.2 },
-        { type: 'gunshop', label: '🔫 TACTICAL GUN SHOP', pos: new THREE.Vector3(26, 0, 22), interactRadius: 4.2 }
+        { type: 'konbini', label: '🏪 CHIBI KONBINI', pos: new THREE.Vector3(-26, 0, -20), interactRadius: 4.4 },
+        { type: 'gunshop', label: '🔫 TACTICAL GUN SHOP', pos: new THREE.Vector3(26, 0, 22), interactRadius: 4.4 }
     ],
     colliders: [],
     zones: []
 };
 
 document.getElementById('best-display').innerText = state.bestScore;
+
+function getProteinBarPrice() {
+    return 25 + state.inventory.barsBought * 12;
+}
+
+function getSpeedDrinkPrice() {
+    return 30 + state.inventory.drinksBought * 14;
+}
 
 function getPlayerSpeed() {
     const levelBonus = 1 + (state.level - 1) * 0.05;
@@ -996,25 +1028,28 @@ function getPlayerPushStrength() {
 
 function getMaxMagForWeapon(wKey) {
     const def = WEAPON_DEFS[wKey];
-    return state.weapons.mods[wKey].extMag ? def.extMag : def.baseMag;
+    const tier = state.weapons.mods[wKey].magTier;
+    return def.mags[tier] || def.mags.std;
+}
+
+function isAutoActiveForWeapon(wKey) {
+    const m = state.weapons.mods[wKey];
+    return Boolean(m.autoUnlocked && m.autoEnabled);
 }
 
 function getFireCooldownForWeapon(wKey) {
     const def = WEAPON_DEFS[wKey];
-    return state.weapons.mods[wKey].auto ? def.autoCooldown : def.baseCooldown;
+    return isAutoActiveForWeapon(wKey) ? def.autoCooldown : def.baseCooldown;
 }
 
 function syncHUD() {
-    const wKey = state.weapons.active;
-    const def = WEAPON_DEFS[wKey];
-    const mods = state.weapons.mods[wKey];
-    const maxMag = getMaxMagForWeapon(wKey);
+    const activeSlot = state.weapons.active;
 
     document.getElementById('hp-label').innerText = `LV.${state.level} • HP ${Math.ceil(state.hp)}/${state.maxHp}`;
     document.getElementById('hp-bar').style.width = `${Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100))}%`;
 
-    const prevLevelXp = (state.level - 1) * 600;
-    const xpProgress = Math.max(0, Math.min(100, ((state.score - prevLevelXp) / 600) * 100));
+    const prevLevelXp = (state.level - 1) * state.xpPerLevel;
+    const xpProgress = Math.max(0, Math.min(100, ((state.score - prevLevelXp) / state.xpPerLevel) * 100));
     document.getElementById('xp-bar').style.width = `${xpProgress}%`;
 
     document.getElementById('score-display').innerText = `SCORE: ${state.score}`;
@@ -1030,13 +1065,22 @@ function syncHUD() {
     document.getElementById('inv-bar').innerText = `🍫 Bar: ${state.inventory.proteinBars} [H]`;
     document.getElementById('inv-drink').innerText = `🥤 Drink: ${state.inventory.speedDrinks} [J]`;
 
-    document.getElementById('weapon-icon').innerText = def.icon;
-    if (!state.weapons.isReloading) {
-        document.getElementById('ammo-display').innerText = `${state.weapons.ammo[wKey]} / ${maxMag}`;
+    if (activeSlot === 'bat') {
+        document.getElementById('weapon-icon').innerText = '🏏';
+        document.getElementById('ammo-display').innerText = 'MELEE';
+        document.getElementById('weapon-name').innerText = '[3] Cheap Utility Bat • LONG REACH';
+    } else {
+        const def = WEAPON_DEFS[activeSlot];
+        const mods = state.weapons.mods[activeSlot];
+        const maxMag = getMaxMagForWeapon(activeSlot);
+        document.getElementById('weapon-icon').innerText = def.icon;
+        if (!state.weapons.isReloading) {
+            document.getElementById('ammo-display').innerText = `${state.weapons.ammo[activeSlot]} / ${maxMag}`;
+        }
+        const modeStr = mods.autoUnlocked ? (mods.autoEnabled ? 'AUTO [T]' : 'SEMI [T]') : 'SEMI';
+        const magTag = mods.magTier === 'drum' ? 'DRUM' : mods.magTier === 'ext' ? 'EXT-MAG' : 'STD-MAG';
+        document.getElementById('weapon-name').innerText = `[${def.slot}] ${def.name} • ${modeStr} • ${magTag}`;
     }
-    const modeStr = mods.auto ? 'AUTO' : 'SEMI';
-    const magStr = mods.extMag ? 'EXT-MAG' : 'STD-MAG';
-    document.getElementById('weapon-name').innerText = `[${def.slot}] ${def.name} • ${modeStr} • ${magStr}`;
 }
 
 // Setup 3D Scene
@@ -1075,7 +1119,7 @@ scene.add(dirLight);
 const townGroup = new THREE.Group();
 scene.add(townGroup);
 
-// Larger Ground & Road Network
+// Ground & Tokyo-style Streets
 const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(160, 160),
     new THREE.MeshLambertMaterial({ color: '#f3e1e8' })
@@ -1118,7 +1162,7 @@ avenueSouth.position.set(0, 0.008, 40);
 avenueSouth.receiveShadow = true;
 townGroup.add(avenueSouth);
 
-// Crosswalk stripes around central intersection
+// Crosswalk stripes
 for (let i = -7; i <= 7; i += 2) {
     [-10, 10].forEach(zPos => {
         const stripe = new THREE.Mesh(
@@ -1152,7 +1196,38 @@ function addWallSegment(cx, cz, width, depth, height, color, castShadow = true) 
     return mesh;
 }
 
-// Walkable building with interior props that match its theme
+// Tokyo-style multi-tier block detail (setback upper story, rooftop AC/tank, parapet trim)
+function addTokyoBlockDetails(x, z, w, d, h, upperColor, trimColor) {
+    const upperW = Math.max(4, w * 0.72);
+    const upperD = Math.max(4, d * 0.72);
+    const upperH = 2.4;
+
+    const upper = new THREE.Mesh(
+        new THREE.BoxGeometry(upperW, upperH, upperD),
+        new THREE.MeshLambertMaterial({ color: upperColor })
+    );
+    upper.position.set(x, h + 0.55 + upperH / 2, z);
+    upper.castShadow = true;
+    townGroup.add(upper);
+
+    // Rooftop AC unit
+    const ac = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 1.0, 1.1),
+        new THREE.MeshLambertMaterial({ color: '#adb5bd' })
+    );
+    ac.position.set(x + upperW * 0.25, h + 0.55 + upperH + 0.5, z - upperD * 0.2);
+    townGroup.add(ac);
+
+    // Tokyo neon/accent band
+    const band = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.2, 0.28, d + 0.2),
+        new THREE.MeshLambertMaterial({ color: trimColor })
+    );
+    band.position.set(x, h + 0.15, z);
+    townGroup.add(band);
+}
+
+// Walkable building with interior props & Tokyo silhouette
 function createWalkableInteriorBuilding(opts) {
     const {
         name,
@@ -1165,6 +1240,7 @@ function createWalkableInteriorBuilding(opts) {
         floorColor = '#ffedd8',
         roofColor = '#ff8fab',
         accentColor = '#ff7597',
+        upperColor = '#f8edeb',
         openings = [{ side: 'south', center: 0, width: 4.4 }],
         props = [],
         decorBuilder = null
@@ -1252,6 +1328,8 @@ function createWalkableInteriorBuilding(opts) {
     roof.castShadow = true;
     townGroup.add(roof);
 
+    addTokyoBlockDetails(x, z, w, d, h, upperColor, accentColor);
+
     const southOp = openings.find(o => o.side === 'south');
     if (southOp) {
         const awning = new THREE.Mesh(
@@ -1324,8 +1402,79 @@ function createTacticalCoverBox(x, z, w, d, h = 1.25, color = '#90be6d', trimCol
     registerBoxCollider(x - w / 2, x + w / 2, z - d / 2, z + d / 2, h, true);
 }
 
-// Detailed Cherry Blossom Trees with limbs, multi-cluster blossoms & fallen petals
-function createDetailedSakuraTree(x, z, scale = 1.0) {
+// Restored Cute Japanese Vending Machines
+function createVendingMachine(x, z, rot, color = '#ff8da9') {
+    const vm = new THREE.Group();
+    vm.position.set(x, 0, z);
+    vm.rotation.y = rot;
+
+    const body = new THREE.Mesh(
+        new THREE.BoxGeometry(1.7, 2.9, 1.1),
+        new THREE.MeshLambertMaterial({ color })
+    );
+    body.position.y = 1.45;
+    body.castShadow = true;
+    vm.add(body);
+
+    const screen = new THREE.Mesh(
+        new THREE.BoxGeometry(1.35, 1.25, 0.12),
+        new THREE.MeshLambertMaterial({ color: '#ffe5ed' })
+    );
+    screen.position.set(0, 1.95, 0.56);
+    vm.add(screen);
+
+    const eyeMat = new THREE.MeshLambertMaterial({ color: '#5c3a51' });
+    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.13, 0.1), eyeMat);
+    eyeL.position.set(-0.32, 2.0, 0.62);
+    const eyeR = eyeL.clone();
+    eyeR.position.set(0.32, 2.0, 0.62);
+    vm.add(eyeL, eyeR);
+
+    const blushMat = new THREE.MeshLambertMaterial({ color: '#ff477e' });
+    const blushL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.09, 0.08), blushMat);
+    blushL.position.set(-0.46, 1.82, 0.62);
+    const blushR = blushL.clone();
+    blushR.position.set(0.46, 1.82, 0.62);
+    vm.add(blushL, blushR);
+
+    townGroup.add(vm);
+
+    const cos = Math.abs(Math.cos(rot));
+    const sin = Math.abs(Math.sin(rot));
+    const halfX = (1.7 * cos + 1.1 * sin) / 2;
+    const halfZ = (1.7 * sin + 1.1 * cos) / 2;
+    registerBoxCollider(x - halfX, x + halfX, z - halfZ, z + halfZ, 2.9, false);
+}
+
+// Randomized Cherry Blossom Trees + Fallen Petals
+const petalMatA = new THREE.MeshLambertMaterial({ color: '#ffc2d4' });
+const petalMatB = new THREE.MeshLambertMaterial({ color: '#ff9ebb' });
+
+function scatterFallenPetals(cx, cz, radius, count, rng) {
+    for (let i = 0; i < count; i++) {
+        const ang = rng() * Math.PI * 2;
+        const r = Math.sqrt(rng()) * radius;
+        const px = cx + Math.cos(ang) * r;
+        const pz = cz + Math.sin(ang) * r;
+        if (isPointBlocked(px, pz, 0.2)) continue;
+
+        const petal = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.18 + rng() * 0.14, 0.12 + rng() * 0.1),
+            rng() > 0.45 ? petalMatA : petalMatB
+        );
+        petal.rotation.x = -Math.PI / 2;
+        petal.rotation.z = rng() * Math.PI;
+        petal.position.set(px, 0.02 + rng() * 0.01, pz);
+        townGroup.add(petal);
+    }
+}
+
+function createRandomizedSakuraTree(x, z, seed) {
+    const rng = seededRandom(seed);
+    const scale = 0.85 + rng() * 0.42;
+    const leanX = (rng() - 0.5) * 0.22;
+    const leanZ = (rng() - 0.5) * 0.22;
+
     const tree = new THREE.Group();
     tree.position.set(x, 0, z);
     tree.scale.setScalar(scale);
@@ -1333,66 +1482,124 @@ function createDetailedSakuraTree(x, z, scale = 1.0) {
     const barkMat = new THREE.MeshLambertMaterial({ color: '#9c6644' });
     const darkBarkMat = new THREE.MeshLambertMaterial({ color: '#7f4f24' });
 
-    // Flared base + tapered trunk
-    const baseRoot = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.72, 0.9, 7), darkBarkMat);
+    const baseRoot = new THREE.Mesh(new THREE.CylinderGeometry(0.42 + rng() * 0.1, 0.72, 0.9, 7), darkBarkMat);
     baseRoot.position.y = 0.45;
     baseRoot.castShadow = true;
     tree.add(baseRoot);
 
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.44, 3.1, 7), barkMat);
-    trunk.position.y = 2.1;
+    const trunkH = 2.9 + rng() * 0.65;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.44, trunkH, 7), barkMat);
+    trunk.position.set(leanX * 0.8, 0.8 + trunkH * 0.5, leanZ * 0.8);
+    trunk.rotation.set(leanZ, 0, leanX);
     trunk.castShadow = true;
     tree.add(trunk);
 
-    // Secondary branches reaching into the canopy
-    const branches = [
-        { pos: [0.55, 3.3, 0.25], rotZ: -0.55, rotX: 0.25, len: 1.6 },
-        { pos: [-0.55, 3.25, 0.3], rotZ: 0.58, rotX: 0.3, len: 1.55 },
-        { pos: [0.15, 3.4, -0.55], rotZ: -0.2, rotX: -0.55, len: 1.5 },
-        { pos: [-0.2, 3.5, -0.45], rotZ: 0.35, rotX: -0.45, len: 1.4 }
-    ];
-    branches.forEach(br => {
-        const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.2, br.len, 6), barkMat);
-        limb.position.set(...br.pos);
-        limb.rotation.set(br.rotX, 0, br.rotZ);
+    const topY = 0.8 + trunkH;
+    const branchCount = 3 + Math.floor(rng() * 3);
+    for (let b = 0; b < branchCount; b++) {
+        const bAngle = (b / branchCount) * Math.PI * 2 + rng() * 0.6;
+        const len = 1.25 + rng() * 0.55;
+        const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.18, len, 6), barkMat);
+        limb.position.set(
+            Math.cos(bAngle) * 0.45,
+            topY - 0.2 + rng() * 0.3,
+            Math.sin(bAngle) * 0.45
+        );
+        limb.rotation.set(Math.sin(bAngle) * 0.55, 0, -Math.cos(bAngle) * 0.55);
         limb.castShadow = true;
         tree.add(limb);
-    });
+    }
 
-    // Layered sakura blossom clusters in soft pink & cream-blush tones
     const pinkMat = new THREE.MeshLambertMaterial({ color: '#ff9ebb' });
     const lightPinkMat = new THREE.MeshLambertMaterial({ color: '#ffc2d4' });
     const roseMat = new THREE.MeshLambertMaterial({ color: '#ff7597' });
+    const mats = [pinkMat, lightPinkMat, roseMat];
 
-    const puffs = [
-        { r: 2.1, x: 0, y: 4.3, z: 0, mat: pinkMat },
-        { r: 1.55, x: 1.15, y: 3.9, z: 0.45, mat: lightPinkMat },
-        { r: 1.5, x: -1.15, y: 3.85, z: 0.5, mat: pinkMat },
-        { r: 1.45, x: 0.3, y: 4.0, z: -1.1, mat: lightPinkMat },
-        { r: 1.35, x: -0.65, y: 4.65, z: -0.35, mat: roseMat },
-        { r: 1.25, x: 0.75, y: 4.75, z: -0.25, mat: lightPinkMat },
-        { r: 1.1, x: 0.1, y: 5.25, z: 0.1, mat: pinkMat }
-    ];
-
-    puffs.forEach(p => {
-        const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(p.r, 1), p.mat);
-        leaf.position.set(p.x, p.y, p.z);
+    const clusterCount = 6 + Math.floor(rng() * 4);
+    for (let c = 0; c < clusterCount; c++) {
+        const ang = (c / clusterCount) * Math.PI * 2 + rng() * 0.5;
+        const radDist = c === 0 ? 0 : 0.65 + rng() * 0.85;
+        const puffRadius = c === 0 ? 1.85 + rng() * 0.45 : 1.15 + rng() * 0.65;
+        const leaf = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(puffRadius, 1),
+            mats[Math.floor(rng() * mats.length)]
+        );
+        leaf.position.set(
+            Math.cos(ang) * radDist,
+            topY + 0.35 + (rng() - 0.25) * 1.15,
+            Math.sin(ang) * radDist
+        );
         leaf.castShadow = true;
         tree.add(leaf);
-    });
-
-    // Fallen sakura petal ring around base
-    const petalPatch = new THREE.Mesh(new THREE.CircleGeometry(1.75, 14), lightPinkMat);
-    petalPatch.rotation.x = -Math.PI / 2;
-    petalPatch.position.y = 0.022;
-    tree.add(petalPatch);
+    }
 
     townGroup.add(tree);
     registerCircleCollider(x, z, 0.72 * scale, 5.5, true);
+    scatterFallenPetals(x, z, 3.4 * scale, 18 + Math.floor(rng() * 14), rng);
 }
 
-// Build Themed Walkable Interiors
-// 1. Konbini (Convenience Store with drink fridges, snack shelves & checkout counter)
+// Zombie Epidemic Clutter (trash bags, overturned boxes, hazard cones, scattered debris)
+function buildEpidemicStreetClutter(seed) {
+    const rng = seededRandom(seed);
+    const trashColors = ['#6c757d', '#495057', '#8d99ae', '#adb5bd'];
+    const coneMat = new THREE.MeshLambertMaterial({ color: '#ff7b00' });
+    const whiteStripeMat = new THREE.MeshLambertMaterial({ color: '#ffffff' });
+    const boxMat = new THREE.MeshLambertMaterial({ color: '#d4a373' });
+
+    const clutterSpots = [
+        [-7, -14], [8, -15], [-9, 14], [7, 15],
+        [-16, -9], [16, -9], [-16, 9], [16, 9],
+        [-34, -14], [34, -14], [-34, 14], [34, 14],
+        [-6, -34], [6, -34], [-6, 34], [6, 34],
+        [14, -36], [-14, 36], [36, -6], [-36, 6]
+    ];
+
+    clutterSpots.forEach(([sx, sz], idx) => {
+        if (isPointBlocked(sx, sz, 1.2)) return;
+        const kind = idx % 3;
+        if (kind === 0) {
+            // Trash bag cluster
+            const bag = new THREE.Mesh(
+                new THREE.DodecahedronGeometry(0.55 + rng() * 0.2, 0),
+                new THREE.MeshLambertMaterial({ color: trashColors[idx % trashColors.length] })
+            );
+            bag.position.set(sx, 0.42, sz);
+            bag.castShadow = true;
+            townGroup.add(bag);
+        } else if (kind === 1) {
+            // Traffic / epidemic cone
+            const cone = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.85, 8), coneMat);
+            cone.position.set(sx, 0.425, sz);
+            cone.castShadow = true;
+            const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.23, 0.16, 8), whiteStripeMat);
+            ring.position.set(sx, 0.45, sz);
+            townGroup.add(cone, ring);
+        } else {
+            // Tilted cardboard/supply box
+            const crate = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.75), boxMat);
+            crate.position.set(sx, 0.34, sz);
+            crate.rotation.set((rng() - 0.5) * 0.2, rng() * Math.PI, (rng() - 0.5) * 0.25);
+            crate.castShadow = true;
+            townGroup.add(crate);
+        }
+    });
+
+    // Scattered small paper/can litter across roads & alleys
+    for (let i = 0; i < 95; i++) {
+        const lx = (rng() - 0.5) * 104;
+        const lz = (rng() - 0.5) * 104;
+        if (Math.hypot(lx, lz) < 3.2 || isPointBlocked(lx, lz, 0.25)) continue;
+        const scrap = new THREE.Mesh(
+            new THREE.BoxGeometry(0.22 + rng() * 0.18, 0.04, 0.16 + rng() * 0.14),
+            new THREE.MeshLambertMaterial({ color: rng() > 0.5 ? '#ffffff' : '#ffe5ec' })
+        );
+        scrap.position.set(lx, 0.025, lz);
+        scrap.rotation.y = rng() * Math.PI;
+        townGroup.add(scrap);
+    }
+}
+
+// Build Walkable Interiors
 createWalkableInteriorBuilding({
     name: '🏪 CHIBI KONBINI [PRESS E TO SHOP]',
     x: -26,
@@ -1404,24 +1611,23 @@ createWalkableInteriorBuilding({
     floorColor: '#f1faee',
     roofColor: '#74c69d',
     accentColor: '#40916c',
+    upperColor: '#d8f3dc',
     openings: [
         { side: 'south', center: 0, width: 4.6 },
         { side: 'east', center: 0, width: 4.0 }
     ],
     props: [
-        { dx: -5.2, dz: -3.2, w: 2.2, d: 6.8, h: 1.35, color: '#90e0ef', topColor: '#48cae4' }, // Drink cooler row
-        { dx: 0.2, dz: -3.2, w: 2.2, d: 6.8, h: 1.35, color: '#ffd166', topColor: '#f4a261' },  // Snack rack row
-        { dx: 4.2, dz: 3.4, w: 5.4, d: 1.7, h: 1.25, color: '#ffb3c6', topColor: '#ff7597' }   // Register counter
+        { dx: -5.2, dz: -3.2, w: 2.2, d: 6.8, h: 1.35, color: '#90e0ef', topColor: '#48cae4' },
+        { dx: 0.2, dz: -3.2, w: 2.2, d: 6.8, h: 1.35, color: '#ffd166', topColor: '#f4a261' },
+        { dx: 4.2, dz: 3.4, w: 5.4, d: 1.7, h: 1.25, color: '#ffb3c6', topColor: '#ff7597' }
     ],
     decorBuilder: (bx, bz) => {
-        // Drink cans & register monitor on counter
         const reg = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.65, 0.7), new THREE.MeshLambertMaterial({ color: '#41b6e6' }));
         reg.position.set(bx + 5.2, 1.6, bz + 3.4);
         townGroup.add(reg);
     }
 });
 
-// 2. Matcha Sweet Café (Matcha bar, pastry display & round café tables)
 createWalkableInteriorBuilding({
     name: '🍵 MATCHA SWEET CAFÉ',
     x: 26,
@@ -1433,24 +1639,23 @@ createWalkableInteriorBuilding({
     floorColor: '#ffedd8',
     roofColor: '#ffb74d',
     accentColor: '#fb8500',
+    upperColor: '#ffe8cc',
     openings: [
         { side: 'south', center: 0, width: 4.6 },
         { side: 'west', center: 0, width: 4.0 }
     ],
     props: [
-        { dx: 0, dz: -4.6, w: 8.5, d: 1.7, h: 1.3, color: '#8ac926', topColor: '#52b788' }, // Matcha & pastry bar
+        { dx: 0, dz: -4.6, w: 8.5, d: 1.7, h: 1.3, color: '#8ac926', topColor: '#52b788' },
         { dx: -3.6, dz: 1.2, w: 2.2, d: 2.2, h: 1.15, color: '#d4a373', topColor: '#faedcd' },
         { dx: 3.6, dz: 1.2, w: 2.2, d: 2.2, h: 1.15, color: '#d4a373', topColor: '#faedcd' }
     ],
     decorBuilder: (bx, bz) => {
-        // Matcha whisk/teapot accents on the bar
         const teapot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.4, 0.55, 10), new THREE.MeshLambertMaterial({ color: '#2ec4b6' }));
         teapot.position.set(bx - 1.5, 1.6, bz - 4.6);
         townGroup.add(teapot);
     }
 });
 
-// 3. Kawaii Arcade (Row of glowing arcade cabinets + prize counter)
 createWalkableInteriorBuilding({
     name: '🕹️ KAWAII ARCADE',
     x: -26,
@@ -1462,18 +1667,18 @@ createWalkableInteriorBuilding({
     floorColor: '#ede7f6',
     roofColor: '#ba68c8',
     accentColor: '#9d4edd',
+    upperColor: '#e9d8fd',
     openings: [
         { side: 'north', center: 0, width: 4.6 },
         { side: 'east', center: 0, width: 4.0 }
     ],
     props: [
-        { dx: -5.4, dz: -1.5, w: 1.5, d: 2.4, h: 2.1, color: '#70d6ff', topColor: '#ff477e' }, // Arcade cab 1
-        { dx: -5.4, dz: 2.2, w: 1.5, d: 2.4, h: 2.1, color: '#ff9ebb', topColor: '#ffbe0b' },  // Arcade cab 2
-        { dx: 1.2, dz: 0.4, w: 3.4, d: 3.4, h: 1.35, color: '#c77dff', topColor: '#70d6ff' }   // Center token/prize island
+        { dx: -5.4, dz: -1.5, w: 1.5, d: 2.4, h: 2.1, color: '#70d6ff', topColor: '#ff477e' },
+        { dx: -5.4, dz: 2.2, w: 1.5, d: 2.4, h: 2.1, color: '#ff9ebb', topColor: '#ffbe0b' },
+        { dx: 1.2, dz: 0.4, w: 3.4, d: 3.4, h: 1.35, color: '#c77dff', topColor: '#70d6ff' }
     ]
 });
 
-// 4. Manga Lounge (Tall manga shelves, reading benches & display table)
 createWalkableInteriorBuilding({
     name: '📚 MANGA LOUNGE',
     x: 26,
@@ -1485,17 +1690,17 @@ createWalkableInteriorBuilding({
     floorColor: '#fff0f6',
     roofColor: '#f06292',
     accentColor: '#ff477e',
+    upperColor: '#fadde1',
     openings: [
         { side: 'west', center: 0, width: 4.2 },
         { side: 'south', center: 0, width: 4.0 }
     ],
     props: [
-        { dx: 2.5, dz: -3.5, w: 6.5, d: 1.6, h: 2.5, color: '#ffcad4', topColor: '#ff7597' }, // Manga shelf
+        { dx: 2.5, dz: -3.5, w: 6.5, d: 1.6, h: 2.5, color: '#ffcad4', topColor: '#ff7597' },
         { dx: -2.2, dz: 2.8, w: 4.2, d: 1.5, h: 1.15, color: '#ffc8dd', topColor: '#bde0fe' }
     ]
 });
 
-// 5. Gun Shop (Tactical Armory with gun racks, ammo crates, target emblem & shop counter)
 createWalkableInteriorBuilding({
     name: '🔫 TACTICAL GUN SHOP [PRESS E TO BUY]',
     x: 26,
@@ -1507,16 +1712,16 @@ createWalkableInteriorBuilding({
     floorColor: '#dfe7fd',
     roofColor: '#5c6b73',
     accentColor: '#ff477e',
+    upperColor: '#ced4da',
     openings: [
         { side: 'north', center: 0, width: 4.6 },
         { side: 'west', center: 0, width: 4.0 }
     ],
     props: [
-        { dx: 4.5, dz: -2.5, w: 1.6, d: 6.5, h: 2.3, color: '#495057', topColor: '#ff477e' }, // Armory gun wall rack
-        { dx: -2.2, dz: 1.5, w: 4.8, d: 1.7, h: 1.25, color: '#6c757d', topColor: '#ffd166' } // Weapon display counter
+        { dx: 4.5, dz: -2.5, w: 1.6, d: 6.5, h: 2.3, color: '#495057', topColor: '#ff477e' },
+        { dx: -2.2, dz: 1.5, w: 4.8, d: 1.7, h: 1.25, color: '#6c757d', topColor: '#ffd166' }
     ],
     decorBuilder: (bx, bz, bw, bd, bh) => {
-        // Bold tactical target/gun emblem mounted above north doorway
         const signBoard = new THREE.Mesh(
             new THREE.BoxGeometry(5.6, 1.15, 0.45),
             new THREE.MeshLambertMaterial({ color: '#2b2d42' })
@@ -1531,7 +1736,6 @@ createWalkableInteriorBuilding({
         stripe.position.set(bx, bh + 0.1, bz - bd / 2 - 0.35);
         townGroup.add(stripe);
 
-        // Chibi display rifle & pistol resting on the counter
         const dispRifle = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.22, 0.24), new THREE.MeshLambertMaterial({ color: '#adb5bd' }));
         dispRifle.position.set(bx - 2.6, 1.42, bz + 1.5);
         townGroup.add(dispRifle);
@@ -1542,13 +1746,18 @@ createWalkableInteriorBuilding({
     }
 });
 
-// Outer perimeter buildings
-addWallSegment(-52, -48, 14, 12, 6.8, '#e3f2fd');
-addWallSegment(52, -48, 14, 12, 6.8, '#fffde7');
-addWallSegment(-52, 48, 14, 12, 6.8, '#e0f2f1');
-addWallSegment(52, 48, 14, 12, 6.8, '#fce4ec');
-addWallSegment(0, -56, 16, 10, 6.2, '#ede7f6');
-addWallSegment(0, 56, 16, 10, 6.2, '#e8f5e9');
+// Outer Tokyo-inspired perimeter blocks
+[
+    [-52, -48, 14, 12, 6.8, '#e3f2fd', '#bbdefb', '#42a5f5'],
+    [52, -48, 14, 12, 6.8, '#fffde7', '#fff9c4', '#fbc02d'],
+    [-52, 48, 14, 12, 6.8, '#e0f2f1', '#b2dfdb', '#26a69a'],
+    [52, 48, 14, 12, 6.8, '#fce4ec', '#f8bbd0', '#ec407a'],
+    [0, -56, 16, 10, 6.2, '#ede7f6', '#d1c4e9', '#7e57c2'],
+    [0, 56, 16, 10, 6.2, '#e8f5e9', '#c8e6c9', '#66bb6a']
+].forEach(([bx, bz, bw, bd, bh, col, upCol, trCol]) => {
+    addWallSegment(bx, bz, bw, bd, bh, col);
+    addTokyoBlockDetails(bx, bz, bw, bd, bh, upCol, trCol);
+});
 
 // Tactical Outdoor Cover
 createTacticalCoverBox(-10, -10, 2.8, 1.4, 1.25, '#81c784', '#ff9ebb');
@@ -1586,14 +1795,25 @@ healPadHeart.rotation.y = Math.PI / 4;
 healPadHeart.position.set(state.healPad.pos.x, 0.26, state.healPad.pos.z);
 townGroup.add(healPadHeart);
 
-// Detailed Sakura Trees across the larger town
-const treeSpots = [
-    [-42, -10, 1.15], [42, -10, 1.1], [-42, 10, 1.05], [42, 10, 1.15],
-    [-12, -48, 1.1], [12, -48, 1.2], [-12, 48, 1.15], [12, 48, 1.05],
-    [-44, -30, 1.2], [44, -30, 1.0], [-44, 30, 1.1], [44, 30, 1.2],
-    [-14, -32, 1.0], [14, -32, 1.05], [-14, 32, 1.0], [14, 32, 1.1]
+// Bring back cute Tokyo vending machines
+createVendingMachine(-8.5, -4.5, Math.PI / 2, '#ff8da9');
+createVendingMachine(8.5, 4.5, -Math.PI / 2, '#70d6ff');
+createVendingMachine(-4.5, -8.5, 0, '#ffd166');
+createVendingMachine(4.5, 8.5, Math.PI, '#c77dff');
+createVendingMachine(-16, -28, Math.PI / 2, '#ff9ebb');
+createVendingMachine(16, 28, -Math.PI / 2, '#80ed99');
+
+// Randomized Sakura Trees & Fallen Petals
+const treeCoords = [
+    [-42, -10], [42, -10], [-42, 10], [42, 10],
+    [-12, -48], [12, -48], [-12, 48], [12, 48],
+    [-44, -30], [44, -30], [-44, 30], [44, 30],
+    [-14, -32], [14, -32], [-14, 32], [14, 32]
 ];
-treeSpots.forEach(([tx, tz, sc]) => createDetailedSakuraTree(tx, tz, sc));
+treeCoords.forEach(([tx, tz], idx) => createRandomizedSakuraTree(tx, tz, 101 + idx * 37));
+
+// Add epidemic trash, cones & street debris
+buildEpidemicStreetClutter(9001);
 
 // Perimeter hedges
 for (let edge = -state.townBounds; edge <= state.townBounds; edge += 4) {
@@ -1618,13 +1838,13 @@ for (let edge = -state.townBounds; edge <= state.townBounds; edge += 4) {
     registerBoxCollider(state.townBounds - 0.75, state.townBounds + 0.75, edge - 1.9, edge + 1.9, 2.0, false);
 }
 
-// First-Person ViewModel (Chibi-Realistic Budget Rifle & .40 Cal Pistol + Melee Glove)
+// First-Person ViewModel (Chibi Rifle w/ Drum, .40 Pistol w/ Drum & Cheap Utility Bat)
 const weaponPivot = new THREE.Group();
 weaponPivot.position.set(0.34, -0.32, -0.68);
 camera.add(weaponPivot);
 scene.add(camera);
 
-// Rifle Model (chibi proportions with realistic budget rifle silhouette: stock, receiver, handguard, barrel, mag)
+// Rifle Model
 const rifleGroup = new THREE.Group();
 const rStock = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.34), new THREE.MeshLambertMaterial({ color: '#8d6e63' }));
 rStock.position.set(0, -0.03, 0.28);
@@ -1638,12 +1858,16 @@ rBarrel.position.set(0, 0.04, -0.62);
 const rMag = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.26, 0.14), new THREE.MeshLambertMaterial({ color: '#343a40' }));
 rMag.position.set(0, -0.17, -0.14);
 rMag.rotation.x = 0.18;
+const rDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.14, 12), new THREE.MeshLambertMaterial({ color: '#2b2d42' }));
+rDrum.rotation.z = Math.PI / 2;
+rDrum.position.set(0, -0.18, -0.16);
+rDrum.visible = false;
 const rSight = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.14), new THREE.MeshLambertMaterial({ color: '#ff7597' }));
 rSight.position.set(0, 0.13, 0.02);
-rifleGroup.add(rStock, rReceiver, rHandguard, rBarrel, rMag, rSight);
+rifleGroup.add(rStock, rReceiver, rHandguard, rBarrel, rMag, rDrum, rSight);
 weaponPivot.add(rifleGroup);
 
-// .40 Caliber Pistol Model (chibi-proportioned sidearm with slide, grip, barrel, mag)
+// .40 Caliber Pistol Model
 const pistolGroup = new THREE.Group();
 pistolGroup.visible = false;
 const pSlide = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.15, 0.46), new THREE.MeshLambertMaterial({ color: '#343a40' }));
@@ -1657,44 +1881,60 @@ pGrip.rotation.x = -0.22;
 const pMag = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.22, 0.12), new THREE.MeshLambertMaterial({ color: '#6c757d' }));
 pMag.position.set(0, -0.15, 0.03);
 pMag.rotation.x = -0.22;
-pistolGroup.add(pSlide, pBarrel, pGrip, pMag);
+const pDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.12, 12), new THREE.MeshLambertMaterial({ color: '#212529' }));
+pDrum.rotation.z = Math.PI / 2;
+pDrum.position.set(0, -0.16, -0.02);
+pDrum.visible = false;
+pistolGroup.add(pSlide, pBarrel, pGrip, pMag, pDrum);
 weaponPivot.add(pistolGroup);
 
-// Chibi gloved hand
+// Cheap Everyday Utility Bat Model (wood handle + slightly wider barrel, long reach)
+const batGroup = new THREE.Group();
+batGroup.visible = false;
+const batShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.026, 0.68, 8), new THREE.MeshLambertMaterial({ color: '#c68b59' }));
+batShaft.rotation.x = Math.PI / 2 - 0.15;
+batShaft.position.set(0, 0.02, -0.26);
+const batTip = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.034, 0.28, 8), new THREE.MeshLambertMaterial({ color: '#b0723e' }));
+batTip.rotation.x = Math.PI / 2 - 0.15;
+batTip.position.set(0, 0.06, -0.64);
+batGroup.add(batShaft, batTip);
+weaponPivot.add(batGroup);
+
 const viewHand = new THREE.Mesh(new THREE.SphereGeometry(0.115, 8, 8), new THREE.MeshLambertMaterial({ color: '#ffe5d9' }));
 viewHand.position.set(0.04, -0.1, 0.06);
 weaponPivot.add(viewHand);
 
 function updateWeaponModelVisuals() {
-    const isRifle = state.weapons.active === 'rifle';
-    rifleGroup.visible = isRifle;
-    pistolGroup.visible = !isRifle;
+    const active = state.weapons.active;
+    rifleGroup.visible = active === 'rifle';
+    pistolGroup.visible = active === 'pistol40';
+    batGroup.visible = active === 'bat';
 
-    const rExt = state.weapons.mods.rifle.extMag;
-    rMag.scale.y = rExt ? 1.55 : 1.0;
-    rMag.position.y = rExt ? -0.23 : -0.17;
+    const rTier = state.weapons.mods.rifle.magTier;
+    rDrum.visible = rTier === 'drum';
+    rMag.visible = rTier !== 'drum';
+    rMag.scale.y = rTier === 'ext' ? 1.55 : 1.0;
+    rMag.position.y = rTier === 'ext' ? -0.23 : -0.17;
 
-    const pExt = state.weapons.mods.pistol40.extMag;
-    pMag.scale.y = pExt ? 1.5 : 1.0;
-    pMag.position.y = pExt ? -0.19 : -0.15;
+    const pTier = state.weapons.mods.pistol40.magTier;
+    pDrum.visible = pTier === 'drum';
+    pMag.visible = pTier !== 'drum';
+    pMag.scale.y = pTier === 'ext' ? 1.5 : 1.0;
+    pMag.position.y = pTier === 'ext' ? -0.19 : -0.15;
 }
 
 let gunBobTime = 0;
 let gunRecoil = 0;
 
-// Chibi Zombie Mesh Generator
-function createChibiZombieMesh(waveLevel) {
+// Chibi Zombie Mesh Generator (supports multiple archetypes in mixed waves)
+function createChibiZombieMesh(archetype) {
     const zombie = new THREE.Group();
-    const sizeScale = Math.min(1.42, 1.0 + (waveLevel - 1) * 0.05);
+    const sizeScale = archetype.sizeScale;
     zombie.scale.setScalar(sizeScale);
-
-    const skinColors = ['#a8dadc', '#90e0ef', '#b8c0ff', '#ffafcc', '#f4978e'];
-    const outfitColors = ['#9d4edd', '#7209b7', '#560bad', '#b5179e', '#d90429'];
-    const colorIdx = Math.min(skinColors.length - 1, Math.floor((waveLevel - 1) / 2));
 
     const head = new THREE.Mesh(
         new THREE.BoxGeometry(1.2, 1.2, 1.2),
-        new THREE.MeshLambertMaterial({ color: skinColors[colorIdx] })
+        new THREE.MeshLambertMaterial({ color: archetype.skinColor })
     );
     head.position.y = 1.6;
     head.castShadow = true;
@@ -1738,13 +1978,13 @@ function createChibiZombieMesh(waveLevel) {
 
     const body = new THREE.Mesh(
         new THREE.BoxGeometry(0.75, 0.85, 0.6),
-        new THREE.MeshLambertMaterial({ color: outfitColors[colorIdx] })
+        new THREE.MeshLambertMaterial({ color: archetype.outfitColor })
     );
     body.position.y = 0.85;
     body.castShadow = true;
     zombie.add(body);
 
-    const armMat = new THREE.MeshLambertMaterial({ color: skinColors[colorIdx] });
+    const armMat = new THREE.MeshLambertMaterial({ color: archetype.skinColor });
     const armGeo = new THREE.BoxGeometry(0.2, 0.2, 0.72);
 
     const armPivotL = new THREE.Group();
@@ -1778,26 +2018,54 @@ function createChibiZombieMesh(waveLevel) {
     return { group: zombie, head, armL: armPivotL, armR: armPivotR, legL, legR, sizeScale };
 }
 
-function getWaveStats(wave) {
-    const mass = 0.35 + Math.pow(wave - 1, 1.35) * 0.35;
-    const walkSpeed = 2.8 + Math.min(3.5, (wave - 1) * 0.35);
-    const damage = Math.round(10 + (wave - 1) * 4);
-    const initialKnockback = Math.min(24.0, 7.5 + (wave - 1) * 2.0);
-    const maxHp = 1.5 + wave * 1.1;
+function createArchetypeForTier(tier) {
+    const t = Math.max(1, tier);
+    const mass = 0.35 + Math.pow(t - 1, 1.35) * 0.35;
+    const walkSpeed = 2.8 + Math.min(3.5, (t - 1) * 0.35);
+    const damage = Math.round(10 + (t - 1) * 4);
+    const initialKnockback = Math.min(24.0, 7.5 + (t - 1) * 2.0);
+    const maxHp = 1.5 + t * 1.1;
+    const baseCoinDrop = 8 + (t - 1) * 6;
+    const sizeScale = Math.min(1.42, 1.0 + (t - 1) * 0.05);
 
-    // Harder zombies drop more coins, with random variance & ~12% zero-coin chance
-    const baseCoinDrop = 8 + (wave - 1) * 6;
+    const skinPalette = ['#a8dadc', '#90e0ef', '#b8c0ff', '#ffafcc', '#f4978e'];
+    const outfitPalette = ['#9d4edd', '#7209b7', '#560bad', '#b5179e', '#d90429'];
+    const cIdx = Math.min(skinPalette.length - 1, Math.floor((t - 1) / 2));
 
-    let classLabel = 'LIGHTWEIGHT (PUSHABLE)';
-    if (mass >= 3.2) classLabel = 'JUGGERNAUT (UNSTOPPABLE)';
-    else if (mass >= 1.6) classLabel = 'HEAVYWEIGHT (BULLDOZER)';
-    else if (mass >= 0.9) classLabel = 'MIDDLEWEIGHT (STURDY)';
+    let label = 'LIGHT';
+    if (mass >= 3.2) label = 'JUGGERNAUT';
+    else if (mass >= 1.6) label = 'HEAVY';
+    else if (mass >= 0.9) label = 'STURDY';
 
-    return { mass, walkSpeed, damage, initialKnockback, maxHp, baseCoinDrop, classLabel };
+    return {
+        tier: t,
+        label,
+        mass,
+        walkSpeed,
+        damage,
+        initialKnockback,
+        maxHp,
+        baseCoinDrop,
+        sizeScale,
+        skinColor: skinPalette[cIdx],
+        outfitColor: outfitPalette[cIdx]
+    };
+}
+
+// Pick a tier from 1..currentWave so earlier zombies mix into stronger waves
+function pickMixedZombieArchetype(currentWave) {
+    if (currentWave <= 1) return createArchetypeForTier(1);
+    const roll = Math.random();
+    let chosenTier = currentWave;
+    if (roll < 0.25) {
+        chosenTier = Math.max(1, currentWave - 2);
+    } else if (roll < 0.58) {
+        chosenTier = Math.max(1, currentWave - 1);
+    }
+    return createArchetypeForTier(chosenTier);
 }
 
 function rollZombieCoinDrop(baseDrop) {
-    // ~12% chance of dropping 0 coins
     if (Math.random() < 0.12) return 0;
     const minC = Math.max(1, Math.floor(baseDrop * 0.55));
     const maxC = Math.max(minC + 1, Math.ceil(baseDrop * 1.55));
@@ -1901,8 +2169,8 @@ function computeZombieSteering(enemy, targetPos) {
 }
 
 function spawnZombie() {
-    const stats = getWaveStats(state.wave);
-    const parts = createChibiZombieMesh(state.wave);
+    const arch = pickMixedZombieArchetype(state.wave);
+    const parts = createChibiZombieMesh(arch);
     const mesh = parts.group;
     const radius = 0.62 * parts.sizeScale;
 
@@ -1927,13 +2195,15 @@ function spawnZombie() {
     state.enemies.push({
         parts,
         mesh,
-        hp: stats.maxHp,
-        maxHp: stats.maxHp,
-        walkSpeed: stats.walkSpeed * (0.92 + Math.random() * 0.16),
-        mass: stats.mass,
-        damage: stats.damage,
-        initialKnockback: stats.initialKnockback,
-        baseCoinDrop: stats.baseCoinDrop,
+        tier: arch.tier,
+        label: arch.label,
+        hp: arch.maxHp,
+        maxHp: arch.maxHp,
+        walkSpeed: arch.walkSpeed * (0.92 + Math.random() * 0.16),
+        mass: arch.mass,
+        damage: arch.damage,
+        initialKnockback: arch.initialKnockback,
+        baseCoinDrop: arch.baseCoinDrop,
         radius,
         navAngle: Math.atan2(state.player.pos.x - x, state.player.pos.z - z),
         bobTime: Math.random() * 100,
@@ -1946,18 +2216,22 @@ function spawnZombie() {
 }
 
 function startWave() {
-    const stats = getWaveStats(state.wave);
+    const topArch = createArchetypeForTier(state.wave);
     state.enemiesSpawned = 0;
     state.totalEnemiesInWave = 5 + state.wave * 3;
     state.enemiesRemaining = state.totalEnemiesInWave;
 
     document.getElementById('wave-display').innerText = `WAVE ${state.wave}`;
     document.getElementById('zombies-remaining').innerText = `ZOMBIES LEFT: ${state.enemiesRemaining}`;
-    document.getElementById('zombie-strength-display').innerText = `ZOMBIE CLASS: ${stats.classLabel}`;
+    document.getElementById('zombie-strength-display').innerText =
+        state.wave > 1 ? `MIXED HORDE (UP TO ${topArch.label})` : `ZOMBIE CLASS: ${topArch.label}`;
 
     const waveScreen = document.getElementById('wave-screen');
     document.getElementById('wave-announce').innerText = `WAVE ${state.wave}! ✨`;
-    document.getElementById('wave-sub-announce').innerText = `${stats.classLabel} • ~${stats.baseCoinDrop}🪙 Drop`;
+    document.getElementById('wave-sub-announce').innerText =
+        state.wave > 1
+            ? `Earlier zombies mixed with ${topArch.label} (up to ~${topArch.baseCoinDrop}🪙)`
+            : `${topArch.label} zombies incoming!`;
     waveScreen.classList.remove('hidden');
     playSound('wave_clear');
 
@@ -2015,7 +2289,7 @@ function addScoreAndXP(points) {
         document.getElementById('best-display').innerText = state.bestScore;
     }
 
-    while (state.score >= state.level * 600) {
+    while (state.score >= state.level * state.xpPerLevel) {
         state.level++;
         state.maxHp += 15;
         state.hp = Math.min(state.maxHp, state.hp + 25);
@@ -2031,28 +2305,32 @@ function addScoreAndXP(points) {
     syncHUD();
 }
 
-// Store System (Konbini & Gun Shop)
+// Store System (Konbini with escalating prices & Gun Shop with higher unlocks/costs)
 function getShopCatalog(type) {
     if (type === 'konbini') {
+        const barPrice = getProteinBarPrice();
+        const drinkPrice = getSpeedDrinkPrice();
         return [
             {
                 id: 'protein_bar',
                 title: '🍫 Health Protein Bar',
-                desc: 'Restores +35 HP & raises Max HP by +5. Stored in inventory ([H] to eat).',
-                cost: 20,
+                desc: `Restores +35 HP & raises Max HP by +5. Price rises each buy (Bought: ${state.inventory.barsBought}).`,
+                cost: barPrice,
                 reqLevel: 1,
                 action: () => {
                     state.inventory.proteinBars++;
+                    state.inventory.barsBought++;
                 }
             },
             {
                 id: 'speed_drink',
                 title: '🥤 Increase Speed Drink',
-                desc: 'Grants +28% speed & stronger shove for 14s. Stored in inventory ([J] to drink).',
-                cost: 25,
+                desc: `Grants +28% speed & stronger shove for 14s. Price rises each buy (Bought: ${state.inventory.drinksBought}).`,
+                cost: drinkPrice,
                 reqLevel: 2,
                 action: () => {
                     state.inventory.speedDrinks++;
+                    state.inventory.drinksBought++;
                 }
             }
         ];
@@ -2067,40 +2345,59 @@ function getShopCatalog(type) {
             {
                 id: 'rifle_auto',
                 title: '⚡ Rifle: Automatic Mod',
-                desc: 'Converts your Chibi Budget Rifle to full-auto fire.',
-                cost: 45,
-                reqLevel: 2,
-                owned: rMods.auto,
+                desc: 'Unlocks full-auto fire & toggles AUTO/SEMI with [T].',
+                cost: 90,
+                reqLevel: 3,
+                owned: rMods.autoUnlocked,
                 action: () => {
-                    rMods.auto = true;
+                    rMods.autoUnlocked = true;
+                    rMods.autoEnabled = true;
                     state.weapons.active = 'rifle';
+                    state.weapons.lastGun = 'rifle';
                     updateWeaponModelVisuals();
                 }
             },
             {
                 id: 'rifle_ext_mag',
                 title: '📦 Rifle: Extended Mag (35)',
-                desc: 'Increases Chibi Budget Rifle magazine from 20 to 35 rounds.',
-                cost: 40,
-                reqLevel: 2,
-                owned: rMods.extMag,
+                desc: 'Upgrades Chibi Budget Rifle magazine from 20 to 35 rounds.',
+                cost: 80,
+                reqLevel: 3,
+                owned: rMods.magTier === 'ext' || rMods.magTier === 'drum',
                 action: () => {
-                    rMods.extMag = true;
+                    rMods.magTier = 'ext';
                     state.weapons.ammo.rifle = getMaxMagForWeapon('rifle');
                     state.weapons.active = 'rifle';
+                    state.weapons.lastGun = 'rifle';
+                    updateWeaponModelVisuals();
+                }
+            },
+            {
+                id: 'rifle_drum_mag',
+                title: '🥁 Rifle: Drum Mag (60)',
+                desc: 'Heavy 60-round drum magazine for the Chibi Budget Rifle.',
+                cost: 145,
+                reqLevel: 5,
+                owned: rMods.magTier === 'drum',
+                action: () => {
+                    rMods.magTier = 'drum';
+                    state.weapons.ammo.rifle = getMaxMagForWeapon('rifle');
+                    state.weapons.active = 'rifle';
+                    state.weapons.lastGun = 'rifle';
                     updateWeaponModelVisuals();
                 }
             },
             {
                 id: 'buy_pistol40',
                 title: '💥 .40 Cal Sidearm [2]',
-                desc: 'Heavy-hitting .40 caliber pistol (2.5x damage, 12-round mag).',
-                cost: 75,
-                reqLevel: 3,
+                desc: 'High-impact .40 caliber sidearm (2.5x damage, 12-round mag).',
+                cost: 135,
+                reqLevel: 4,
                 owned: hasPistol,
                 action: () => {
                     state.weapons.owned.pistol40 = true;
                     state.weapons.active = 'pistol40';
+                    state.weapons.lastGun = 'pistol40';
                     state.weapons.ammo.pistol40 = getMaxMagForWeapon('pistol40');
                     updateWeaponModelVisuals();
                 }
@@ -2108,15 +2405,17 @@ function getShopCatalog(type) {
             {
                 id: 'pistol40_auto',
                 title: '⚡ .40 Cal: Automatic Mod',
-                desc: 'Adds automatic fire mode to the .40 Cal Sidearm.',
-                cost: 95,
-                reqLevel: 4,
+                desc: 'Unlocks automatic fire & toggles AUTO/SEMI with [T].',
+                cost: 165,
+                reqLevel: 5,
                 reqNote: !hasPistol ? 'Buy .40 Cal Sidearm first' : null,
                 disabledOverride: !hasPistol,
-                owned: pMods.auto,
+                owned: pMods.autoUnlocked,
                 action: () => {
-                    pMods.auto = true;
+                    pMods.autoUnlocked = true;
+                    pMods.autoEnabled = true;
                     state.weapons.active = 'pistol40';
+                    state.weapons.lastGun = 'pistol40';
                     updateWeaponModelVisuals();
                 }
             },
@@ -2124,15 +2423,33 @@ function getShopCatalog(type) {
                 id: 'pistol40_ext_mag',
                 title: '📦 .40 Cal: Extended Mag (18)',
                 desc: 'Expands .40 Cal Sidearm magazine from 12 to 18 rounds.',
-                cost: 85,
-                reqLevel: 4,
+                cost: 130,
+                reqLevel: 5,
                 reqNote: !hasPistol ? 'Buy .40 Cal Sidearm first' : null,
                 disabledOverride: !hasPistol,
-                owned: pMods.extMag,
+                owned: pMods.magTier === 'ext' || pMods.magTier === 'drum',
                 action: () => {
-                    pMods.extMag = true;
+                    pMods.magTier = 'ext';
                     state.weapons.ammo.pistol40 = getMaxMagForWeapon('pistol40');
                     state.weapons.active = 'pistol40';
+                    state.weapons.lastGun = 'pistol40';
+                    updateWeaponModelVisuals();
+                }
+            },
+            {
+                id: 'pistol40_drum_mag',
+                title: '🥁 .40 Cal: Drum Mag (32)',
+                desc: 'High-capacity 32-round drum magazine for the .40 Cal Sidearm.',
+                cost: 195,
+                reqLevel: 6,
+                reqNote: !hasPistol ? 'Buy .40 Cal Sidearm first' : null,
+                disabledOverride: !hasPistol,
+                owned: pMods.magTier === 'drum',
+                action: () => {
+                    pMods.magTier = 'drum';
+                    state.weapons.ammo.pistol40 = getMaxMagForWeapon('pistol40');
+                    state.weapons.active = 'pistol40';
+                    state.weapons.lastGun = 'pistol40';
                     updateWeaponModelVisuals();
                 }
             }
@@ -2275,26 +2592,53 @@ document.addEventListener('mousemove', (e) => {
     state.player.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, state.player.pitch));
 });
 
-function switchWeapon(wKey) {
-    if (!state.weapons.owned[wKey] || state.weapons.active === wKey) return;
-    state.weapons.active = wKey;
+function switchWeapon(slotKey) {
+    if (slotKey === 'bat') {
+        if (state.weapons.active !== 'bat' && (state.weapons.active === 'rifle' || state.weapons.active === 'pistol40')) {
+            state.weapons.lastGun = state.weapons.active;
+        }
+        state.weapons.active = 'bat';
+        state.weapons.isReloading = false;
+        updateWeaponModelVisuals();
+        syncHUD();
+        return;
+    }
+
+    if (!state.weapons.owned[slotKey]) return;
+    state.weapons.active = slotKey;
+    state.weapons.lastGun = slotKey;
     state.weapons.isReloading = false;
     gunRecoil = 0.1;
     updateWeaponModelVisuals();
     syncHUD();
 }
 
-function triggerMelee() {
-    if (!isLocked || state.gameOver || state.shopOpen) return;
+function toggleFireMode() {
+    const wKey = state.weapons.active === 'bat' ? state.weapons.lastGun : state.weapons.active;
+    const mods = state.weapons.mods[wKey];
+    if (!mods || !mods.autoUnlocked) return;
+    mods.autoEnabled = !mods.autoEnabled;
+    playSound('toggle');
+    spawnFloatingText(
+        `${WEAPON_DEFS[wKey].name}: ${mods.autoEnabled ? 'AUTO' : 'SEMI-AUTO'}`,
+        window.innerWidth / 2,
+        window.innerHeight / 2 - 35,
+        '#1d7293'
+    );
+    syncHUD();
+}
+
+function performBatSwing() {
     if (state.player.meleeCooldown > 0) return;
 
-    state.player.meleeCooldown = 0.55;
-    state.player.meleeAnim = 0.24;
+    state.player.meleeCooldown = 0.52;
+    state.player.meleeAnim = 0.25;
     playSound('melee');
 
     const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
-    const reach = 2.75;
-    const playerPush = getPlayerPushStrength();
+    // Cheap everyday bat provides extended melee reach (3.75m)
+    const reach = 3.75;
+    const playerPush = getPlayerPushStrength() * 1.15;
 
     let hitAny = false;
     for (let j = state.enemies.length - 1; j >= 0; j--) {
@@ -2305,13 +2649,12 @@ function triggerMelee() {
         if (dist <= reach + e.radius) {
             const dir = dist > 0.001 ? toZombie.clone().divideScalar(dist) : forward.clone();
             const dot = forward.x * dir.x + forward.z * dir.z;
-            if (dot > 0.15 || dist < 1.5) {
+            if (dot > 0.1 || dist < 1.7) {
                 hitAny = true;
-                e.hp -= 1.5;
+                e.hp -= 1.85;
 
-                // Push zombie back based on player's strength vs zombie's mass/strength
-                const strengthRatio = Math.max(0.2, Math.min(2.6, playerPush / Math.max(0.35, e.mass)));
-                const shoveDist = 1.35 * strengthRatio;
+                const strengthRatio = Math.max(0.25, Math.min(2.8, playerPush / Math.max(0.35, e.mass)));
+                const shoveDist = 1.6 * strengthRatio;
                 e.mesh.position.addScaledVector(dir, shoveDist);
                 resolveCircleWorldCollisions(e.mesh.position, e.radius, 0);
 
@@ -2342,15 +2685,23 @@ window.addEventListener('keydown', (e) => {
 
     if (e.code === 'Digit1') switchWeapon('rifle');
     if (e.code === 'Digit2') switchWeapon('pistol40');
-    if (e.code === 'KeyV' || e.code === 'KeyF') triggerMelee();
+    if (e.code === 'Digit3' || e.code === 'KeyV' || e.code === 'KeyF') {
+        if (isLocked && !state.gameOver) {
+            switchWeapon('bat');
+            performBatSwing();
+        }
+    }
+    if (e.code === 'KeyT') toggleFireMode();
     if (e.code === 'KeyH') useHealthProteinBar();
     if (e.code === 'KeyJ') useSpeedDrink();
 
     if (e.code === 'KeyR') {
         const wKey = state.weapons.active;
-        const maxMag = getMaxMagForWeapon(wKey);
-        if (state.weapons.ammo[wKey] < maxMag && !state.weapons.isReloading) {
-            reloadWeapon();
+        if (wKey !== 'bat') {
+            const maxMag = getMaxMagForWeapon(wKey);
+            if (state.weapons.ammo[wKey] < maxMag && !state.weapons.isReloading) {
+                reloadWeapon();
+            }
         }
     }
 
@@ -2370,7 +2721,11 @@ window.addEventListener('mousedown', (e) => {
     if (e.button === 0) {
         state.mouseDown = true;
         if (isLocked && !state.gameOver && !state.shopOpen) {
-            shootWeapon();
+            if (state.weapons.active === 'bat') {
+                performBatSwing();
+            } else {
+                shootWeapon();
+            }
         }
     }
 });
@@ -2382,8 +2737,10 @@ window.addEventListener('mouseup', (e) => {
 });
 
 function shootWeapon() {
-    const now = Date.now();
     const wKey = state.weapons.active;
+    if (wKey === 'bat') return;
+
+    const now = Date.now();
     const def = WEAPON_DEFS[wKey];
     const cooldown = getFireCooldownForWeapon(wKey);
 
@@ -2425,6 +2782,7 @@ function shootWeapon() {
 
 function reloadWeapon() {
     const wKey = state.weapons.active;
+    if (wKey === 'bat') return;
     const maxMag = getMaxMagForWeapon(wKey);
     state.weapons.isReloading = true;
     playSound('reload');
@@ -2526,13 +2884,16 @@ function resetGame() {
     state.speedBuffTimer = 0;
     state.inventory.proteinBars = 0;
     state.inventory.speedDrinks = 0;
+    state.inventory.barsBought = 0;
+    state.inventory.drinksBought = 0;
     state.healPad.cooldown = 0;
 
     state.weapons.active = 'rifle';
-    state.weapons.owned = { rifle: true, pistol40: false };
+    state.weapons.lastGun = 'rifle';
+    state.weapons.owned = { rifle: true, pistol40: false, bat: true };
     state.weapons.mods = {
-        rifle: { auto: false, extMag: false },
-        pistol40: { auto: false, extMag: false }
+        rifle: { autoUnlocked: false, autoEnabled: false, magTier: 'std' },
+        pistol40: { autoUnlocked: false, autoEnabled: false, magTier: 'std' }
     };
     state.weapons.ammo = { rifle: 20, pistol40: 12 };
     state.weapons.isReloading = false;
@@ -2559,7 +2920,7 @@ function getNearbyStoreStation() {
 function updateCurrentZoneAndPrompts() {
     const px = state.player.pos.x;
     const pz = state.player.pos.z;
-    let zoneName = '🌸 CHERRY BLOSSOM STREETS';
+    let zoneName = '🌸 TOKYO CHERRY BLOSSOM STREETS';
 
     for (let i = 0; i < state.zones.length; i++) {
         const z = state.zones[i];
@@ -2611,7 +2972,6 @@ function drawMinimap() {
         }
     });
 
-    // Center Heal Regenerator on minimap
     const hx = center + (state.healPad.pos.x - state.player.pos.x) * scale;
     const hz = center + (state.healPad.pos.z - state.player.pos.z) * scale;
     mmCtx.fillStyle = state.healPad.cooldown <= 0 ? '#ff4d8d' : '#bbb';
@@ -2619,7 +2979,6 @@ function drawMinimap() {
     mmCtx.arc(hx, hz, 4.5, 0, Math.PI * 2);
     mmCtx.fill();
 
-    // Zombies
     mmCtx.fillStyle = '#ff3366';
     state.enemies.forEach(e => {
         const dx = (e.mesh.position.x - state.player.pos.x) * scale;
@@ -2631,7 +2990,6 @@ function drawMinimap() {
         }
     });
 
-    // Player
     mmCtx.fillStyle = '#1d7293';
     mmCtx.beginPath();
     mmCtx.arc(center, center, 4.5, 0, Math.PI * 2);
@@ -2654,7 +3012,6 @@ function resolvePhysics(dt, playerIntendedMove) {
 
     resolveCircleWorldCollisions(p.pos, p.radius, playerFeetY);
 
-    // Zombie-to-Zombie solid separation
     for (let i = 0; i < state.enemies.length; i++) {
         for (let j = i + 1; j < state.enemies.length; j++) {
             const a = state.enemies[i];
@@ -2679,7 +3036,6 @@ function resolvePhysics(dt, playerIntendedMove) {
         }
     }
 
-    // Player-to-Zombie pushing & swiping attacks
     for (let i = 0; i < state.enemies.length; i++) {
         const e = state.enemies[i];
 
@@ -2757,9 +3113,8 @@ function animate() {
             state.player.meleeCooldown = Math.max(0, state.player.meleeCooldown - dt);
         }
 
-        // Support automatic firing when auto mod is active and mouse is held
         const activeW = state.weapons.active;
-        if (state.mouseDown && state.weapons.mods[activeW].auto) {
+        if (state.mouseDown && activeW !== 'bat' && isAutoActiveForWeapon(activeW)) {
             shootWeapon();
         }
 
@@ -2791,24 +3146,24 @@ function animate() {
             gunRecoil = Math.max(0, gunRecoil - 1.3 * dt);
         }
 
-        // Animate viewmodel (bob, recoil & melee thrust)
         let meleeOffsetZ = 0;
         let meleeRotX = 0;
+        let meleeRotY = 0;
         if (state.player.meleeAnim > 0) {
             state.player.meleeAnim = Math.max(0, state.player.meleeAnim - dt);
-            const mProg = 1.0 - state.player.meleeAnim / 0.24;
-            meleeOffsetZ = -0.55 * Math.sin(mProg * Math.PI);
-            meleeRotX = 0.7 * Math.sin(mProg * Math.PI);
+            const mProg = 1.0 - state.player.meleeAnim / 0.25;
+            meleeOffsetZ = -0.62 * Math.sin(mProg * Math.PI);
+            meleeRotX = 0.65 * Math.sin(mProg * Math.PI);
+            meleeRotY = -0.55 * Math.sin(mProg * Math.PI);
         }
 
         if (!state.weapons.isReloading) {
             const bobX = intendedMove.lengthSq() > 0 ? 0.02 * Math.sin(gunBobTime) : 0;
             const bobY = intendedMove.lengthSq() > 0 ? 0.012 * Math.cos(gunBobTime * 2) : 0;
             weaponPivot.position.set(0.34 + bobX, -0.32 + bobY - gunRecoil * 0.4, -0.68 + gunRecoil + meleeOffsetZ);
-            weaponPivot.rotation.set(gunRecoil * 0.65 + meleeRotX, 0, 0);
+            weaponPivot.rotation.set(gunRecoil * 0.65 + meleeRotX, meleeRotY, 0);
         }
 
-        // Jumping & gravity
         if (state.keys['Space'] && state.player.canJump) {
             state.player.vel.y = 6.2;
             state.player.canJump = false;
@@ -2845,7 +3200,6 @@ function animate() {
             }
         }
 
-        // Zombies steering & animation
         state.enemies.forEach(e => {
             e.bobTime += 4.5 * dt;
             const steerDir = computeZombieSteering(e, state.player.pos);
@@ -2886,7 +3240,6 @@ function animate() {
 
         updateCurrentZoneAndPrompts();
 
-        // Bullets
         for (let i = state.bullets.length - 1; i >= 0; i--) {
             const b = state.bullets[i];
             b.mesh.position.add(b.dir);
@@ -2950,7 +3303,6 @@ function animate() {
             }
         }
 
-        // Particles
         for (let i = state.particles.length - 1; i >= 0; i--) {
             const p = state.particles[i];
             p.mesh.position.addScaledVector(p.vel, dt);
@@ -2979,6 +3331,7 @@ window.addEventListener('resize', () => {
     renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
+updateWeaponModelVisuals();
 syncHUD();
 animate();
 </script>
