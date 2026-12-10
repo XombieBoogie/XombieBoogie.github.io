@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chibi Zombie Bash! - Cute Anime FPS</title>
+    <title>Chibi Zombie Bash! - Tight Cute Anime FPS</title>
     <!-- Three.js from CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -59,7 +59,7 @@
         }
 
         .hud-card {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             border: 4px solid #ff9ebb;
             border-radius: 20px;
             padding: 10px 18px;
@@ -115,7 +115,7 @@
             height: 100%;
             background: linear-gradient(to right, #ff5e8c, #ff8da9);
             border-radius: 8px;
-            transition: width 0.2s ease-out;
+            transition: width 0.15s ease-out;
         }
 
         .wave-banner {
@@ -167,7 +167,7 @@
         .minimap-container {
             width: 120px;
             height: 120px;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             border: 4px solid #b8e0d2;
             border-radius: 20px;
             box-shadow: 0 6px 0 #89c2af;
@@ -185,7 +185,7 @@
 
         .ammo-box {
             font-size: 24px;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             border: 4px solid #70d6ff;
             box-shadow: 0 6px 0 #41b6e6;
         }
@@ -392,7 +392,7 @@
         }
 
         @keyframes floatUp {
-            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
+            0 { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
             30% { transform: translate(-50%, -80%) scale(1.1); opacity: 1; }
             100% { transform: translate(-50%, -130%) scale(0.9); opacity: 0; }
         }
@@ -472,9 +472,9 @@
             <p>Adorable chibi zombies are invading Japan's cherry blossom town! Defend yourself with your pastel sweet-blaster!</p>
             
             <div class="controls-info">
-                <div><span class="key-badge">MOUSE</span> Look / Aim</div>
+                <div><span class="key-badge">MOUSE</span> Look / Aim (TILT FIXED)</div>
                 <div><span class="key-badge">LEFT CLICK</span> Shoot Pastel Sweets</div>
-                <div><span class="key-badge">W</span><span class="key-badge">A</span><span class="key-badge">S</span><span class="key-badge">D</span> Move Around</div>
+                <div><span class="key-badge">W</span><span class="key-badge">A</span><span class="key-badge">S</span><span class="key-badge">D</span> Tight responsive movement</div>
                 <div><span class="key-badge">SPACE</span> Jump</div>
                 <div><span class="key-badge">R</span> Reload Blaster</div>
                 <div><span class="key-badge">ESC</span> Pause / Unlock Cursor</div>
@@ -528,11 +528,11 @@ function playSound(type) {
     if (type === 'shoot') {
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(800, now);
-        osc.frequency.exponentialRampToValueAtTime(150, now + 0.15);
+        osc.frequency.exponentialRampToValueAtTime(150, now + 0.12);
         gain.gain.setValueAtTime(0.25, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
         osc.start(now);
-        osc.stop(now + 0.15);
+        osc.stop(now + 0.12);
     } else if (type === 'hit') {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(1200, now);
@@ -543,24 +543,24 @@ function playSound(type) {
         osc.stop(now + 0.1);
     } else if (type === 'zombie_hit') {
         osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(300, now);
-        osc.frequency.linearRampToValueAtTime(150, now + 0.12);
-        gain.gain.setValueAtTime(0.15, now);
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.12);
+        gain.gain.setValueAtTime(0.16, now);
         gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
         osc.start(now);
         osc.stop(now + 0.12);
     } else if (type === 'zombie_spawn') {
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(180, now);
-        osc.frequency.linearRampToValueAtTime(100, now + 0.3);
-        gain.gain.setValueAtTime(0.15, now);
+        osc.frequency.linearRampToValueAtTime(95, now + 0.3);
+        gain.gain.setValueAtTime(0.12, now);
         gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
         osc.start(now);
         osc.stop(now + 0.3);
     } else if (type === 'hurt') {
         osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(150, now);
-        osc.frequency.linearRampToValueAtTime(70, now + 0.25);
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.linearRampToValueAtTime(65, now + 0.25);
         gain.gain.setValueAtTime(0.35, now);
         gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
         osc.start(now);
@@ -573,20 +573,20 @@ function playSound(type) {
             o.type = 'triangle';
             o.connect(g);
             g.connect(audioCtx.destination);
-            o.frequency.setValueAtTime(freq, now + idx * 0.12);
-            g.gain.setValueAtTime(0.18, now + idx * 0.12);
-            g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.25);
-            o.start(now + idx * 0.12);
-            o.stop(now + idx * 0.12 + 0.25);
+            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+            g.gain.setValueAtTime(0.18, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.22);
+            o.start(now + idx * 0.1);
+            o.stop(now + idx * 0.1 + 0.22);
         });
     } else if (type === 'reload') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(300, now);
-        osc.frequency.setValueAtTime(600, now + 0.1);
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.setValueAtTime(550, now + 0.08);
         gain.gain.setValueAtTime(0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
         osc.start(now);
-        osc.stop(now + 0.25);
+        osc.stop(now + 0.22);
     }
 }
 
@@ -616,10 +616,10 @@ const state = {
         canJump: true,
         height: 1.8,
         radius: 0.8,
-        yaw: 0,
-        pitch: 0,
+        yaw: 0,   // Camera horizontal
+        pitch: 0, // Camera vertical (locked roll)
         lastShot: 0,
-        shootCooldown: 180,
+        shootCooldown: 150, // slightly tighter fire rate
         invulnTime: 0
     },
     townBounds: 35
@@ -632,6 +632,8 @@ scene.background = new THREE.Color('#ffeef8');
 scene.fog = new THREE.FogExp2('#ffeef8', 0.02);
 
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.rotation.order = 'YXZ'; // CRITICAL: strictly locks Y (yaw) then X (pitch) with zero Z (roll)
+
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
@@ -916,6 +918,7 @@ hand.position.set(0.42, -0.4, -0.6);
 gunGroup.add(hand);
 
 let gunBobTime = 0;
+let gunRecoil = 0;
 
 // Chibi Zombie Mesh Generator
 function createChibiZombieMesh() {
@@ -1005,7 +1008,7 @@ function spawnZombie() {
     const mesh = parts.group;
 
     let angle = Math.random() * Math.PI * 2;
-    let dist = 25 + Math.random() * 8;
+    let dist = 24 + Math.random() * 8;
     let x = state.player.pos.x + Math.cos(angle) * dist;
     let z = state.player.pos.z + Math.sin(angle) * dist;
 
@@ -1021,7 +1024,7 @@ function spawnZombie() {
         mesh: mesh,
         hp: maxHp,
         maxHp: maxHp,
-        speed: 0.035 + Math.min(0.025, state.wave * 0.005) + Math.random() * 0.012,
+        speed: 0.035 + Math.min(0.025, state.wave * 0.006) + Math.random() * 0.012,
         bobTime: Math.random() * 100,
         radius: 0.75,
         height: 2.1
@@ -1119,10 +1122,13 @@ document.addEventListener('pointerlockchange', () => {
 document.addEventListener('mousemove', (e) => {
     if (!isLocked || state.gameOver) return;
     
+    // Tight, crisp mouse sensitivity
     const sensitivity = 0.0022;
     state.player.yaw -= e.movementX * sensitivity;
     state.player.pitch -= e.movementY * sensitivity;
-    state.player.pitch = Math.max(-Math.PI / 2.3, Math.min(Math.PI / 2.3, state.player.pitch));
+    
+    // Clamp vertical look to prevent flipping
+    state.player.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, state.player.pitch));
 });
 
 window.addEventListener('keydown', (e) => {
@@ -1159,8 +1165,8 @@ function shootWeapon() {
 
     playSound('shoot');
 
-    gunGroup.position.z = 0.15;
-    setTimeout(() => gunGroup.position.z = 0, 100);
+    // Visual recoil animation
+    gunRecoil = 0.16;
 
     const dir = new THREE.Vector3();
     camera.getWorldDirection(dir);
@@ -1175,8 +1181,8 @@ function shootWeapon() {
 
     state.bullets.push({
         mesh: b,
-        dir: dir.clone().multiplyScalar(0.75),
-        life: 120
+        dir: dir.clone().multiplyScalar(0.9), // Faster projectile speed
+        life: 100
     });
 }
 
@@ -1187,16 +1193,17 @@ function reloadWeapon() {
 
     let t = 0;
     const reloadInterval = setInterval(() => {
-        t += 0.05;
-        gunGroup.position.y = -0.3 * Math.sin(t * Math.PI);
+        t += 0.06;
+        gunGroup.position.y = -0.32 * Math.sin(t * Math.PI);
+        gunGroup.position.z = -0.1 * Math.sin(t * Math.PI);
         if (t >= 1) {
             clearInterval(reloadInterval);
             state.ammo = state.maxAmmo;
             document.getElementById('ammo-display').innerText = `${state.ammo} / ∞`;
             state.isReloading = false;
-            gunGroup.position.y = 0;
+            gunGroup.position.set(0, 0, 0);
         }
-    }, 40);
+    }, 30);
 }
 
 function damagePlayer(amount) {
@@ -1251,6 +1258,7 @@ function resetGame() {
     state.player.vel.set(0, 0, 0);
     state.player.yaw = 0;
     state.player.pitch = 0;
+    camera.rotation.set(0, 0, 0);
 }
 
 // Minimap
@@ -1303,39 +1311,47 @@ const clock = new THREE.Clock();
 function animate() {
     requestAnimationFrame(animate);
 
-    const dt = Math.min(clock.getDelta(), 0.1);
+    const dt = Math.min(clock.getDelta(), 0.05);
 
     if (isLocked && !state.gameOver) {
-        // Player movement
-        const moveSpeed = 0.15;
+        // Snappy movement calculations
+        const moveSpeed = 10.0; // Units per second
         const forwardDir = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
         const rightDir = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
 
-        let moveVec = new THREE.Vector3();
-        if (state.keys['KeyW']) moveVec.add(forwardDir);
-        if (state.keys['KeyS']) moveVec.sub(forwardDir);
-        if (state.keys['KeyA']) moveVec.sub(rightDir);
-        if (state.keys['KeyD']) moveVec.add(rightDir);
+        let inputDir = new THREE.Vector3();
+        if (state.keys['KeyW']) inputDir.add(forwardDir);
+        if (state.keys['KeyS']) inputDir.sub(forwardDir);
+        if (state.keys['KeyA']) inputDir.sub(rightDir);
+        if (state.keys['KeyD']) inputDir.add(rightDir);
 
-        if (moveVec.lengthSq() > 0) {
-            moveVec.normalize().multiplyScalar(moveSpeed);
-            state.player.pos.add(moveVec);
+        if (inputDir.lengthSq() > 0) {
+            inputDir.normalize().multiplyScalar(moveSpeed);
+            // Crisp, instantaneous movement response
+            state.player.pos.addScaledVector(inputDir, dt);
             
-            gunBobTime += 0.22;
-            gunGroup.position.x = 0.015 * Math.sin(gunBobTime);
-            gunGroup.position.y = 0.01 * Math.cos(gunBobTime * 2);
+            gunBobTime += 14 * dt;
+            gunGroup.position.x = 0.02 * Math.sin(gunBobTime);
+            gunGroup.position.y = 0.012 * Math.cos(gunBobTime * 2) - gunRecoil;
+            gunGroup.position.z = -gunRecoil;
         } else {
             gunGroup.position.x = 0;
-            gunGroup.position.y = 0;
+            gunGroup.position.y = -gunRecoil;
+            gunGroup.position.z = -gunRecoil;
         }
 
-        // Jumping
+        // Return weapon recoil smoothly to rest position
+        if (gunRecoil > 0) {
+            gunRecoil = Math.max(0, gunRecoil - 1.2 * dt);
+        }
+
+        // Jumping & crisp gravity
         if (state.keys['Space'] && state.player.canJump) {
-            state.player.vel.y = 6.0;
+            state.player.vel.y = 6.2;
             state.player.canJump = false;
         }
 
-        state.player.vel.y -= 15.0 * dt;
+        state.player.vel.y -= 19.8 * dt; // Stronger gravity for crisp landing
         state.player.pos.y += state.player.vel.y * dt;
 
         if (state.player.pos.y <= state.player.height) {
@@ -1344,13 +1360,15 @@ function animate() {
             state.player.canJump = true;
         }
 
+        // Boundary constraints
         state.player.pos.x = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, state.player.pos.x));
         state.player.pos.z = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, state.player.pos.z));
 
+        // CRITICAL CAMERA UPDATE:
+        // Set camera position
         camera.position.copy(state.player.pos);
-        camera.rotation.set(0, 0, 0);
-        camera.rotation.y = state.player.yaw;
-        camera.rotation.x = state.player.pitch;
+        // Explicitly set pitch on X and yaw on Y, roll strictly 0
+        camera.rotation.set(state.player.pitch, state.player.yaw, 0, 'YXZ');
 
         // Bullets
         for (let i = state.bullets.length - 1; i >= 0; i--) {
@@ -1363,7 +1381,7 @@ function animate() {
             for (let j = state.enemies.length - 1; j >= 0; j--) {
                 const e = state.enemies[j];
                 const dist = b.mesh.position.distanceTo(e.mesh.position.clone().add(new THREE.Vector3(0, 1, 0)));
-                if (dist < e.radius + 0.3) {
+                if (dist < e.radius + 0.35) {
                     hit = true;
                     e.hp--;
 
@@ -1372,7 +1390,7 @@ function animate() {
 
                     const hitMarker = document.getElementById('hit-marker');
                     hitMarker.classList.add('active');
-                    setTimeout(() => hitMarker.classList.remove('active'), 100);
+                    setTimeout(() => hitMarker.classList.remove('active'), 80);
 
                     if (e.hp <= 0) {
                         createSplat(e.mesh.position, '#ff7597');
@@ -1409,7 +1427,7 @@ function animate() {
 
         // Enemies
         state.enemies.forEach(e => {
-            e.bobTime += 0.06;
+            e.bobTime += 4.5 * dt;
 
             const toPlayer = new THREE.Vector3().subVectors(state.player.pos, e.mesh.position);
             toPlayer.y = 0;
@@ -1420,24 +1438,24 @@ function animate() {
 
             e.mesh.position.addScaledVector(toPlayer, e.speed);
 
-            e.parts.armL.rotation.x = 0.2 * Math.sin(e.bobTime);
-            e.parts.armR.rotation.x = -0.2 * Math.sin(e.bobTime);
-            e.parts.legL.rotation.x = 0.4 * Math.sin(e.bobTime);
-            e.parts.legR.rotation.x = -0.4 * Math.sin(e.bobTime);
+            e.parts.armL.rotation.x = 0.25 * Math.sin(e.bobTime);
+            e.parts.armR.rotation.x = -0.25 * Math.sin(e.bobTime);
+            e.parts.legL.rotation.x = 0.45 * Math.sin(e.bobTime);
+            e.parts.legR.rotation.x = -0.45 * Math.sin(e.bobTime);
             e.parts.head.position.y = 1.6 + 0.05 * Math.sin(e.bobTime * 2);
 
             const distToPlayer = e.mesh.position.distanceTo(state.player.pos);
-            if (distToPlayer < 1.4) {
+            if (distToPlayer < 1.35) {
                 damagePlayer(15);
-                e.mesh.position.addScaledVector(toPlayer, -1.2);
+                e.mesh.position.addScaledVector(toPlayer, -1.3);
             }
         });
 
         // Particles
         for (let i = state.particles.length - 1; i >= 0; i--) {
             const p = state.particles[i];
-            p.mesh.position.add(p.vel);
-            p.vel.y -= 0.15;
+            p.mesh.position.addScaledVector(p.vel, dt);
+            p.vel.y -= 9.8 * dt;
             p.life -= p.decay;
             p.mesh.scale.setScalar(p.life);
             if (p.life <= 0) {
