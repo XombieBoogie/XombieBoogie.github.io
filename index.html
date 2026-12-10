@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chibi Zombie Bash! - Physics & Combat Update</title>
+    <title>Chibi Zombie Bash! - Tactical Interiors & Navigation</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap');
-        
+
         * {
             box-sizing: border-box;
             user-select: none;
@@ -35,7 +35,6 @@
             height: 100%;
         }
 
-        /* UI Overlay */
         .hud-overlay {
             position: absolute;
             top: 0;
@@ -49,16 +48,16 @@
             padding: 16px;
         }
 
-        /* Top HUD Row */
         .top-hud {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             width: 100%;
+            gap: 12px;
         }
 
         .hud-card {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             border: 4px solid #ff9ebb;
             border-radius: 20px;
             padding: 10px 18px;
@@ -95,13 +94,13 @@
         }
 
         .bar-label {
-            font-size: 14px;
+            font-size: 13px;
             color: #ff527b;
             text-shadow: 1px 1px 0 #fff;
         }
 
         .health-bar-bg {
-            width: 140px;
+            width: 145px;
             height: 18px;
             background: #ffd6e0;
             border-radius: 10px;
@@ -120,7 +119,7 @@
         .wave-banner {
             flex-direction: column;
             align-items: center;
-            min-width: 220px;
+            min-width: 240px;
             text-align: center;
             background: linear-gradient(135deg, #fff2f6 0%, #ffe5ed 100%);
         }
@@ -145,7 +144,7 @@
         }
 
         .score-box {
-            font-size: 18px;
+            font-size: 17px;
             color: #ff527b;
             text-align: right;
             display: flex;
@@ -154,14 +153,13 @@
         }
 
         .coin-box {
-            font-size: 14px;
+            font-size: 13px;
             color: #ffa500;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
         }
 
-        /* Bottom HUD Row */
         .bottom-hud {
             display: flex;
             justify-content: space-between;
@@ -170,11 +168,11 @@
         }
 
         .minimap-container {
-            width: 120px;
-            height: 120px;
-            background: rgba(255, 255, 255, 0.85);
+            width: 144px;
+            height: 144px;
+            background: rgba(255, 255, 255, 0.88);
             border: 4px solid #b8e0d2;
-            border-radius: 20px;
+            border-radius: 22px;
             box-shadow: 0 6px 0 #89c2af;
             display: flex;
             align-items: center;
@@ -188,9 +186,25 @@
             height: 100%;
         }
 
+        .zone-pill {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.88);
+            border: 2px solid #ff9ebb;
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 12px;
+            color: #6d465e;
+            box-shadow: 0 3px 0 #ff7597;
+            white-space: nowrap;
+        }
+
         .ammo-box {
             font-size: 24px;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             border: 4px solid #70d6ff;
             box-shadow: 0 6px 0 #41b6e6;
         }
@@ -203,7 +217,6 @@
             color: #1d7293;
         }
 
-        /* Crosshair */
         .crosshair {
             position: absolute;
             top: 50%;
@@ -223,7 +236,6 @@
             filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
         }
 
-        /* Hit marker */
         .hit-indicator {
             position: absolute;
             top: 50%;
@@ -247,7 +259,6 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            border: 0px solid rgba(255, 50, 100, 0.5);
             transition: box-shadow 0.15s ease-out;
             box-shadow: inset 0 0 0 rgba(255, 50, 100, 0);
         }
@@ -256,7 +267,6 @@
             box-shadow: inset 0 0 55px rgba(255, 50, 100, 0.75);
         }
 
-        /* Overlays */
         .screen-overlay {
             position: absolute;
             top: 0;
@@ -278,38 +288,37 @@
             background: white;
             border: 6px solid #ff9ebb;
             border-radius: 32px;
-            padding: 30px 45px;
+            padding: 28px 40px;
             box-shadow: 0 12px 0 #ff7597, 0 15px 30px rgba(255, 120, 160, 0.2);
-            max-width: 520px;
+            max-width: 560px;
             width: 100%;
-            transform: translateY(0);
-            animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         @keyframes bounceIn {
-            0% { transform: scale(0.7); opacity: 0; }
+            0% { transform: scale(0.75); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
 
         h1 {
             color: #ff477e;
-            font-size: 42px;
+            font-size: 40px;
             margin: 0 0 10px 0;
             text-shadow: 2px 2px 0 #ffe0eb, 4px 4px 0 #ff9ebb;
         }
 
         h2 {
             color: #ff6584;
-            font-size: 28px;
-            margin: 0 0 15px 0;
+            font-size: 26px;
+            margin: 0 0 12px 0;
         }
 
         p {
             font-family: 'Nunito', sans-serif;
             color: #6b4c5e;
-            font-size: 16px;
+            font-size: 15px;
             line-height: 1.5;
-            margin: 10px 0 20px 0;
+            margin: 8px 0 16px 0;
         }
 
         .btn {
@@ -343,15 +352,15 @@
             background: #fff0f5;
             border-radius: 16px;
             padding: 12px 16px;
-            margin: 15px 0;
+            margin: 12px 0 18px 0;
             text-align: left;
             border: 2px dashed #ff9ebb;
-            font-size: 14px;
+            font-size: 13.5px;
             color: #614655;
         }
 
         .controls-info div {
-            margin: 6px 0;
+            margin: 5px 0;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -362,7 +371,7 @@
             border: 2px solid #ff9ebb;
             border-radius: 6px;
             padding: 2px 6px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 900;
             box-shadow: 0 2px 0 #ff9ebb;
             color: #ff477e;
@@ -376,7 +385,7 @@
             padding: 4px 10px;
             font-size: 12px;
             font-weight: 900;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             border: 1px solid #99e2da;
         }
 
@@ -387,12 +396,12 @@
         .floating-text {
             position: absolute;
             font-family: 'Fredoka One', cursive;
-            font-size: 24px;
+            font-size: 22px;
             color: #ff477e;
             pointer-events: none;
             text-shadow: 2px 2px 0 #fff, 0 0 8px rgba(255, 255, 255, 0.8);
             transform: translate(-50%, -50%);
-            animation: floatUp 0.8s ease-out forwards;
+            animation: floatUp 0.85s ease-out forwards;
             z-index: 5;
         }
 
@@ -429,11 +438,10 @@
 
             <div class="hud-card score-box">
                 <div id="score-display">SCORE: 0</div>
-                <div class="coin-box">🪙 <span id="coin-display">0</span></div>
+                <div class="coin-box">🪙 <span id="coin-display">0</span> • 🏆 <span id="best-display">0</span></div>
             </div>
         </div>
 
-        <!-- Crosshair -->
         <div class="crosshair">
             <svg viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="14" fill="none" stroke="#ff477e" stroke-width="4" stroke-dasharray="6 4"/>
@@ -454,9 +462,11 @@
             </svg>
         </div>
 
+        <div class="zone-pill" id="zone-display">🌸 CHERRY BLOSSOM PLAZA</div>
+
         <div class="bottom-hud">
             <div class="minimap-container">
-                <canvas id="minimap" class="minimap-canvas" width="120" height="120"></canvas>
+                <canvas id="minimap" class="minimap-canvas" width="144" height="144"></canvas>
             </div>
 
             <div class="hud-card ammo-box">
@@ -471,21 +481,20 @@
     <!-- Start / Menu Screen -->
     <div class="screen-overlay" id="menu-screen">
         <div class="screen-box">
-            <span class="tag-chibi">✨ PHYSICS & COMBAT EDITION ✨</span>
+            <span class="tag-chibi">🌸 EXPANDED TOWN • INTERIORS • TACTICAL COVER 🌸</span>
             <h1>CHIBI ZOMBIE BASH!</h1>
-            <p>Watch out! Weak zombies can be shoved around, but stronger waves grow heavier and will bulldoze right through you!</p>
-            
+            <p>Fight across a larger pastel town with walkable shops, doorways to funnel heavy zombies, low cover planters, and a healing candy pad inside the Konbini!</p>
+
             <div class="controls-info">
                 <div><span class="key-badge">MOUSE</span> Look / Aim</div>
                 <div><span class="key-badge">LEFT CLICK</span> Shoot Pastel Sweets</div>
                 <div><span class="key-badge">W</span><span class="key-badge">A</span><span class="key-badge">S</span><span class="key-badge">D</span> Move & Shove Light Zombies</div>
                 <div><span class="key-badge">SPACE</span> Jump</div>
                 <div><span class="key-badge">R</span> Reload Blaster</div>
-                <div><span class="key-badge">ESC</span> Pause / Unlock Cursor</div>
+                <div><span class="key-badge">TACTIC</span> Use shop doorways as chokepoints & grab ❤️ heals in the Konbini</div>
             </div>
 
             <button class="btn" id="start-btn">PLAY NOW! 🎮</button>
-            <p style="font-size: 12px; color: #997b8c; margin-top: 15px;">Click to lock pointer and enter full cute combat!</p>
         </div>
     </div>
 
@@ -494,11 +503,11 @@
         <div class="screen-box">
             <span class="tag-chibi" style="background: #ffe3e3; color: #ff477e; border-color: #ffccd5;">OOF! GAME OVER</span>
             <h1 style="color: #ff3366;">ZOMBIFIED! 🧟‍♀️</h1>
-            <p>The chibi zombies overwhelmed you with heavy hugs!</p>
-            
-            <div style="background: #fff0f5; padding: 15px; border-radius: 16px; margin: 20px 0; border: 2px solid #ffccd5;">
+            <p>The chibi zombies broke through your defenses!</p>
+
+            <div style="background: #fff0f5; padding: 15px; border-radius: 16px; margin: 18px 0; border: 2px solid #ffccd5;">
                 <h2 style="margin: 0; font-size: 22px;">FINAL SCORE: <span id="final-score" style="color: #ff477e;">0</span></h2>
-                <p style="margin: 5px 0 0 0; font-weight: bold; color: #7d546e;">Waves Cleared: <span id="final-wave">0</span></p>
+                <p style="margin: 5px 0 0 0; font-weight: bold; color: #7d546e;">Waves Cleared: <span id="final-wave">0</span> • Best: <span id="final-best">0</span></p>
             </div>
 
             <button class="btn" id="retry-btn">TRY AGAIN! 🔁</button>
@@ -507,14 +516,16 @@
 
     <!-- Next Wave Overlay -->
     <div class="screen-overlay hidden" id="wave-screen" style="background: rgba(255, 235, 242, 0.7);">
-        <div class="screen-box" style="transform: scale(1.1);">
-            <h1 id="wave-announce" style="font-size: 48px; color: #ff477e;">WAVE CLEAR! ✨</h1>
+        <div class="screen-box" style="transform: scale(1.08);">
+            <h1 id="wave-announce" style="font-size: 46px; color: #ff477e;">WAVE CLEAR! ✨</h1>
             <p id="wave-sub-announce" style="font-size: 18px; font-weight: bold; color: #ff7597;">Zombies are getting stronger and heavier!</p>
         </div>
     </div>
 </div>
 
 <script>
+const BEST_SCORE_KEY = 'chibi_zombie_bash_best_v1';
+
 // Sound Engine via Web Audio API
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -569,6 +580,20 @@ function playSound(type) {
         gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
         osc.start(now);
         osc.stop(now + 0.14);
+    } else if (type === 'heal') {
+        const notes = [440, 554.37, 659.25];
+        notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.07);
+            g.gain.setValueAtTime(0.16, now + idx * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.2);
+            o.start(now + idx * 0.07);
+            o.stop(now + idx * 0.07 + 0.2);
+        });
     } else if (type === 'wave_clear') {
         const notes = [261.63, 329.63, 392.00, 523.25];
         notes.forEach((freq, idx) => {
@@ -594,11 +619,26 @@ function playSound(type) {
     }
 }
 
+function loadBestScore() {
+    try {
+        return parseInt(localStorage.getItem(BEST_SCORE_KEY) || '0', 10) || 0;
+    } catch (_) {
+        return 0;
+    }
+}
+
+function saveBestScore(val) {
+    try {
+        localStorage.setItem(BEST_SCORE_KEY, String(val));
+    } catch (_) {}
+}
+
 // Global Game State
 const state = {
     started: false,
     gameOver: false,
     score: 0,
+    bestScore: loadBestScore(),
     coins: 0,
     hp: 100,
     maxHp: 100,
@@ -614,26 +654,37 @@ const state = {
     particles: [],
     keys: {},
     player: {
-        pos: new THREE.Vector3(0, 1.8, 0),
+        pos: new THREE.Vector3(0, 1.8, 12),
         vel: new THREE.Vector3(0, 0, 0),
         knockbackVel: new THREE.Vector3(0, 0, 0),
         canJump: true,
         height: 1.8,
-        radius: 0.65,
+        radius: 0.62,
         mass: 1.0,
         yaw: 0,
         pitch: 0,
         lastShot: 0,
         shootCooldown: 150
     },
-    townBounds: 35
+    townBounds: 50,
+    healPad: {
+        pos: new THREE.Vector3(-22, 0.05, -18),
+        radius: 2.2,
+        cooldown: 0,
+        cooldownMax: 18
+    },
+    // Solid obstacle colliders: { type: 'box', minX, maxX, minZ, maxZ, height, tactical } or { type: 'circle', x, z, r, height, tactical }
+    colliders: [],
+    zones: []
 };
+
+document.getElementById('best-display').innerText = state.bestScore;
 
 // Setup 3D Scene
 const container = document.getElementById('canvas-container');
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#ffeef8');
-scene.fog = new THREE.FogExp2('#ffeef8', 0.02);
+scene.fog = new THREE.FogExp2('#ffeef8', 0.013);
 
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
 camera.rotation.order = 'YXZ';
@@ -645,17 +696,17 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 container.appendChild(renderer.domElement);
 
 // Lights
-const ambientLight = new THREE.AmbientLight('#ffffff', 0.85);
+const ambientLight = new THREE.AmbientLight('#ffffff', 0.86);
 scene.add(ambientLight);
 
-const dirLight = new THREE.DirectionalLight('#fff2e6', 0.9);
-dirLight.position.set(20, 40, 20);
+const dirLight = new THREE.DirectionalLight('#fff2e6', 0.92);
+dirLight.position.set(28, 52, 24);
 dirLight.castShadow = true;
 dirLight.shadow.mapSize.width = 1024;
 dirLight.shadow.mapSize.height = 1024;
-dirLight.shadow.camera.near = 0.5;
-dirLight.shadow.camera.far = 100;
-const d = 40;
+dirLight.shadow.camera.near = 1;
+dirLight.shadow.camera.far = 140;
+const d = 55;
 dirLight.shadow.camera.left = -d;
 dirLight.shadow.camera.right = d;
 dirLight.shadow.camera.top = d;
@@ -665,54 +716,273 @@ scene.add(dirLight);
 const townGroup = new THREE.Group();
 scene.add(townGroup);
 
-// Ground
+// Expanded Ground & Road Network
 const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(100, 100),
+    new THREE.PlaneGeometry(130, 130),
     new THREE.MeshLambertMaterial({ color: '#f3e1e8' })
 );
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 townGroup.add(ground);
 
-// Main road crosswalk & pavement styling
 const roadMat = new THREE.MeshLambertMaterial({ color: '#d3c2cd' });
-const mainRoad = new THREE.Mesh(new THREE.PlaneGeometry(14, 100), roadMat);
-mainRoad.rotation.x = -Math.PI / 2;
-mainRoad.position.y = 0.01;
-mainRoad.receiveShadow = true;
-townGroup.add(mainRoad);
+const sideRoadMat = new THREE.MeshLambertMaterial({ color: '#dfd0da' });
 
-const crossRoad = new THREE.Mesh(new THREE.PlaneGeometry(100, 14), roadMat);
-crossRoad.rotation.x = -Math.PI / 2;
-crossRoad.position.y = 0.01;
-crossRoad.receiveShadow = true;
-townGroup.add(crossRoad);
+// Central Plaza & Cross Streets
+const plaza = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), sideRoadMat);
+plaza.rotation.x = -Math.PI / 2;
+plaza.position.y = 0.005;
+plaza.receiveShadow = true;
+townGroup.add(plaza);
 
+const mainRoadNS = new THREE.Mesh(new THREE.PlaneGeometry(14, 110), roadMat);
+mainRoadNS.rotation.x = -Math.PI / 2;
+mainRoadNS.position.y = 0.01;
+mainRoadNS.receiveShadow = true;
+townGroup.add(mainRoadNS);
+
+const mainRoadEW = new THREE.Mesh(new THREE.PlaneGeometry(110, 14), roadMat);
+mainRoadEW.rotation.x = -Math.PI / 2;
+mainRoadEW.position.y = 0.01;
+mainRoadEW.receiveShadow = true;
+townGroup.add(mainRoadEW);
+
+// Secondary side avenues
+const sideRoadNorth = new THREE.Mesh(new THREE.PlaneGeometry(100, 9), sideRoadMat);
+sideRoadNorth.rotation.x = -Math.PI / 2;
+sideRoadNorth.position.set(0, 0.008, -32);
+sideRoadNorth.receiveShadow = true;
+townGroup.add(sideRoadNorth);
+
+const sideRoadSouth = new THREE.Mesh(new THREE.PlaneGeometry(100, 9), sideRoadMat);
+sideRoadSouth.rotation.x = -Math.PI / 2;
+sideRoadSouth.position.set(0, 0.008, 32);
+sideRoadSouth.receiveShadow = true;
+townGroup.add(sideRoadSouth);
+
+// Crosswalk stripes at central intersection
 for (let i = -6; i <= 6; i += 2) {
-    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 3.5), new THREE.MeshLambertMaterial({ color: '#ffffff' }));
-    stripe.rotation.x = -Math.PI / 2;
-    stripe.position.set(i, 0.02, 0);
-    townGroup.add(stripe);
+    [-8, 8].forEach(zPos => {
+        const stripe = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.1, 2.6),
+            new THREE.MeshLambertMaterial({ color: '#ffffff' })
+        );
+        stripe.rotation.x = -Math.PI / 2;
+        stripe.position.set(i, 0.02, zPos);
+        townGroup.add(stripe);
+    });
 }
 
+function registerBoxCollider(minX, maxX, minZ, maxZ, height = 6, tactical = false) {
+    state.colliders.push({ type: 'box', minX, maxX, minZ, maxZ, height, tactical });
+}
+
+function registerCircleCollider(x, z, r, height = 4, tactical = false) {
+    state.colliders.push({ type: 'circle', x, z, r, height, tactical });
+}
+
+function addWallSegment(cx, cz, width, depth, height, color, receiveShadow = true, castShadow = true) {
+    const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(width, height, depth),
+        new THREE.MeshLambertMaterial({ color })
+    );
+    mesh.position.set(cx, height / 2, cz);
+    mesh.castShadow = castShadow;
+    mesh.receiveShadow = receiveShadow;
+    townGroup.add(mesh);
+    registerBoxCollider(cx - width / 2, cx + width / 2, cz - depth / 2, cz + depth / 2, height, false);
+    return mesh;
+}
+
+// Walkable building with interior floor, furniture/shelves, doorway openings & overhead roof
+function createWalkableInteriorBuilding(opts) {
+    const {
+        name,
+        x,
+        z,
+        w,
+        d,
+        h = 5.2,
+        wallColor = '#fff3e0',
+        floorColor = '#ffe8d6',
+        roofColor = '#ff8fab',
+        accentColor = '#ff7597',
+        // openings: array of { side: 'north'|'south'|'east'|'west', center: number, width: number }
+        openings = [{ side: 'south', center: 0, width: 4.2 }],
+        props = []
+    } = opts;
+
+    const group = new THREE.Group();
+    group.position.set(x, 0, z);
+    townGroup.add(group);
+
+    // Interior floor
+    const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(w - 0.4, d - 0.4),
+        new THREE.MeshLambertMaterial({ color: floorColor })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(x, 0.025, z);
+    floor.receiveShadow = true;
+    townGroup.add(floor);
+
+    const wallThick = 0.7;
+    const halfW = w / 2;
+    const halfD = d / 2;
+
+    function buildSideWithOpenings(side) {
+        const isHorizontal = side === 'north' || side === 'south';
+        const span = isHorizontal ? w : d;
+        const sideOpenings = openings
+            .filter(o => o.side === side)
+            .sort((a, b) => a.center - b.center);
+
+        let cursor = -span / 2;
+
+        sideOpenings.forEach(op => {
+            const opStart = op.center - op.width / 2;
+            const opEnd = op.center + op.width / 2;
+            if (opStart > cursor + 0.25) {
+                const segLen = opStart - cursor;
+                const segMid = cursor + segLen / 2;
+                if (isHorizontal) {
+                    const wz = side === 'north' ? z - halfD + wallThick / 2 : z + halfD - wallThick / 2;
+                    addWallSegment(x + segMid, wz, segLen, wallThick, h, wallColor);
+                } else {
+                    const wx = side === 'west' ? x - halfW + wallThick / 2 : x + halfW - wallThick / 2;
+                    addWallSegment(wx, z + segMid, wallThick, segLen, h, wallColor);
+                }
+            }
+            // Header above doorway opening
+            const headerH = 1.1;
+            if (isHorizontal) {
+                const wz = side === 'north' ? z - halfD + wallThick / 2 : z + halfD - wallThick / 2;
+                const header = new THREE.Mesh(
+                    new THREE.BoxGeometry(op.width, headerH, wallThick),
+                    new THREE.MeshLambertMaterial({ color: wallColor })
+                );
+                header.position.set(x + op.center, h - headerH / 2, wz);
+                header.castShadow = true;
+                townGroup.add(header);
+            } else {
+                const wx = side === 'west' ? x - halfW + wallThick / 2 : x + halfW - wallThick / 2;
+                const header = new THREE.Mesh(
+                    new THREE.BoxGeometry(wallThick, headerH, op.width),
+                    new THREE.MeshLambertMaterial({ color: wallColor })
+                );
+                header.position.set(wx, h - headerH / 2, z + op.center);
+                header.castShadow = true;
+                townGroup.add(header);
+            }
+            cursor = Math.max(cursor, opEnd);
+        });
+
+        if (span / 2 > cursor + 0.25) {
+            const segLen = span / 2 - cursor;
+            const segMid = cursor + segLen / 2;
+            if (isHorizontal) {
+                const wz = side === 'north' ? z - halfD + wallThick / 2 : z + halfD - wallThick / 2;
+                addWallSegment(x + segMid, wz, segLen, wallThick, h, wallColor);
+            } else {
+                const wx = side === 'west' ? x - halfW + wallThick / 2 : x + halfW - wallThick / 2;
+                addWallSegment(wx, z + segMid, wallThick, segLen, h, wallColor);
+            }
+        }
+    }
+
+    ['north', 'south', 'east', 'west'].forEach(buildSideWithOpenings);
+
+    // Roof cap slightly elevated so player can see inside when entering & standing inside
+    const roof = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.8, 0.55, d + 0.8),
+        new THREE.MeshLambertMaterial({ color: roofColor })
+    );
+    roof.position.set(x, h + 0.45, z);
+    roof.castShadow = true;
+    townGroup.add(roof);
+
+    // Decorative front awning on first south opening
+    const southOp = openings.find(o => o.side === 'south');
+    if (southOp) {
+        const awning = new THREE.Mesh(
+            new THREE.BoxGeometry(southOp.width + 1.2, 0.45, 1.3),
+            new THREE.MeshLambertMaterial({ color: accentColor })
+        );
+        awning.position.set(x + southOp.center, h - 0.85, z + halfD + 0.55);
+        awning.castShadow = true;
+        townGroup.add(awning);
+    }
+
+    // Interior tactical shelves / counters / tables
+    props.forEach(pr => {
+        const px = x + pr.dx;
+        const pz = z + pr.dz;
+        const propMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(pr.w, pr.h, pr.d),
+            new THREE.MeshLambertMaterial({ color: pr.color || '#ffb3c6' })
+        );
+        propMesh.position.set(px, pr.h / 2 + 0.02, pz);
+        propMesh.castShadow = true;
+        propMesh.receiveShadow = true;
+        townGroup.add(propMesh);
+
+        // Tactical low cover (h <= 1.55) allows shooting over while blocking movement; tall shelves block both
+        registerBoxCollider(px - pr.w / 2, px + pr.w / 2, pz - pr.d / 2, pz + pr.d / 2, pr.h, pr.h <= 1.55);
+    });
+
+    state.zones.push({
+        name,
+        minX: x - halfW,
+        maxX: x + halfW,
+        minZ: z - halfD,
+        maxZ: z + halfD
+    });
+}
+
+// Tactical outdoor cover (planters, low barricades, cute bollards)
+function createTacticalCoverBox(x, z, w, d, h = 1.25, color = '#90be6d', trimColor = '#f9c74f') {
+    const group = new THREE.Group();
+    group.position.set(x, 0, z);
+
+    const base = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshLambertMaterial({ color })
+    );
+    base.position.y = h / 2;
+    base.castShadow = true;
+    base.receiveShadow = true;
+    group.add(base);
+
+    const trim = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.14, 0.2, d + 0.14),
+        new THREE.MeshLambertMaterial({ color: trimColor })
+    );
+    trim.position.y = h;
+    group.add(trim);
+
+    townGroup.add(group);
+    registerBoxCollider(x - w / 2, x + w / 2, z - d / 2, z + d / 2, h, true);
+}
+
+// Solid Cherry Blossom Tree (blocks movement & gives line-of-sight breaks)
 function createChibiTree(x, z) {
     const tree = new THREE.Group();
     tree.position.set(x, 0, z);
 
     const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.35, 0.5, 3, 6),
+        new THREE.CylinderGeometry(0.42, 0.58, 3.2, 6),
         new THREE.MeshLambertMaterial({ color: '#b5836a' })
     );
-    trunk.position.y = 1.5;
+    trunk.position.y = 1.6;
     trunk.castShadow = true;
     tree.add(trunk);
 
     const foliageMat = new THREE.MeshLambertMaterial({ color: '#ffb3cb' });
     const clusters = [
-        { r: 2.2, y: 3.8, x: 0, z: 0 },
-        { r: 1.6, y: 4.8, x: 0.5, z: 0.2 },
-        { r: 1.5, y: 4.2, x: -0.8, z: 0.6 },
-        { r: 1.4, y: 4.0, x: 0.7, z: -0.7 }
+        { r: 2.4, y: 4.1, x: 0, z: 0 },
+        { r: 1.7, y: 5.1, x: 0.6, z: 0.3 },
+        { r: 1.6, y: 4.5, x: -0.9, z: 0.6 },
+        { r: 1.5, y: 4.3, x: 0.7, z: -0.7 }
     ];
 
     clusters.forEach(c => {
@@ -723,170 +993,210 @@ function createChibiTree(x, z) {
     });
 
     townGroup.add(tree);
+    registerCircleCollider(x, z, 0.72, 5.5, true);
 }
 
-function createChibiBuilding(x, z, w, h, d, color, roofColor) {
-    const b = new THREE.Group();
-    b.position.set(x, 0, z);
-
-    const body = new THREE.Mesh(
-        new THREE.BoxGeometry(w, h, d),
-        new THREE.MeshLambertMaterial({ color: color })
-    );
-    body.position.y = h / 2;
-    body.castShadow = true;
-    body.receiveShadow = true;
-    b.add(body);
-
-    const roof = new THREE.Mesh(
-        new THREE.ConeGeometry(w * 0.75, 2.2, 4),
-        new THREE.MeshLambertMaterial({ color: roofColor })
-    );
-    roof.rotation.y = Math.PI / 4;
-    roof.position.y = h + 1.1;
-    roof.castShadow = true;
-    b.add(roof);
-
-    const awning = new THREE.Mesh(
-        new THREE.BoxGeometry(w * 0.85, 0.6, 1.2),
-        new THREE.MeshLambertMaterial({ color: '#ff7597' })
-    );
-    awning.position.set(0, 1.8, d / 2 + 0.3);
-    awning.castShadow = true;
-    b.add(awning);
-
-    const sign = new THREE.Mesh(
-        new THREE.BoxGeometry(w * 0.4, 1.0, 0.3),
-        new THREE.MeshLambertMaterial({ color: '#fff9db' })
-    );
-    sign.position.set(0, h * 0.75, d / 2 + 0.1);
-    b.add(sign);
-
-    const door = new THREE.Mesh(
-        new THREE.BoxGeometry(1.5, 2.2, 0.1),
-        new THREE.MeshLambertMaterial({ color: '#ffe3ec' })
-    );
-    door.position.set(-w * 0.2, 1.1, d / 2 + 0.05);
-    b.add(door);
-
-    townGroup.add(b);
-}
-
-function createVendingMachine(x, z, rot) {
+// Cute Vending Machine with collision
+function createVendingMachine(x, z, rot, color = '#ff8da9') {
     const vm = new THREE.Group();
     vm.position.set(x, 0, z);
     vm.rotation.y = rot;
 
     const body = new THREE.Mesh(
-        new THREE.BoxGeometry(1.6, 2.8, 1.0),
-        new THREE.MeshLambertMaterial({ color: '#ff8da9' })
+        new THREE.BoxGeometry(1.7, 2.9, 1.1),
+        new THREE.MeshLambertMaterial({ color })
     );
-    body.position.y = 1.4;
+    body.position.y = 1.45;
     body.castShadow = true;
     vm.add(body);
 
     const screen = new THREE.Mesh(
-        new THREE.BoxGeometry(1.3, 1.2, 0.1),
+        new THREE.BoxGeometry(1.35, 1.25, 0.12),
         new THREE.MeshLambertMaterial({ color: '#ffe5ed' })
     );
-    screen.position.set(0, 1.9, 0.51);
+    screen.position.set(0, 1.95, 0.56);
     vm.add(screen);
 
-    const eyeGeo = new THREE.BoxGeometry(0.12, 0.12, 0.1);
     const eyeMat = new THREE.MeshLambertMaterial({ color: '#5c3a51' });
-    const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
-    eyeL.position.set(-0.3, 1.95, 0.57);
+    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.13, 0.1), eyeMat);
+    eyeL.position.set(-0.32, 2.0, 0.62);
     const eyeR = eyeL.clone();
-    eyeR.position.set(0.3, 1.95, 0.57);
+    eyeR.position.set(0.32, 2.0, 0.62);
     vm.add(eyeL, eyeR);
 
-    const blushGeo = new THREE.BoxGeometry(0.2, 0.1, 0.1);
-    const blushMat = new THREE.MeshLambertMaterial({ color: '#ff477e' });
-    const blushL = new THREE.Mesh(blushGeo, blushMat);
-    blushL.position.set(-0.45, 1.8, 0.57);
-    const blushR = blushL.clone();
-    blushR.position.set(0.45, 1.8, 0.57);
-    vm.add(blushL, blushR);
-
     townGroup.add(vm);
+
+    const cos = Math.abs(Math.cos(rot));
+    const sin = Math.abs(Math.sin(rot));
+    const halfX = (1.7 * cos + 1.1 * sin) / 2;
+    const halfZ = (1.7 * sin + 1.1 * cos) / 2;
+    registerBoxCollider(x - halfX, x + halfX, z - halfZ, z + halfZ, 2.9, false);
 }
 
-function createStreetLight(x, z) {
-    const sl = new THREE.Group();
-    sl.position.set(x, 0, z);
+// Build Walkable Interiors
+// 1. Konbini (Convenience Store) with healing pad & shelves creating a loop
+createWalkableInteriorBuilding({
+    name: '🏪 CHIBI KONBINI (HEAL PAD INSIDE)',
+    x: -22,
+    z: -18,
+    w: 16,
+    d: 14,
+    h: 5.2,
+    wallColor: '#e8f5e9',
+    floorColor: '#f1faee',
+    roofColor: '#74c69d',
+    accentColor: '#40916c',
+    openings: [
+        { side: 'south', center: 0, width: 4.4 },
+        { side: 'east', center: 0, width: 3.8 }
+    ],
+    props: [
+        { dx: -4.2, dz: -2.5, w: 2.2, d: 6.5, h: 1.35, color: '#90e0ef' }, // Low display rack (shoot over!)
+        { dx: 3.5, dz: 2.8, w: 5.2, d: 1.6, h: 1.3, color: '#ffd166' }   // Front counter cover
+    ]
+});
 
-    const post = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.1, 0.1, 4.5, 5),
-        new THREE.MeshLambertMaterial({ color: '#5c6b73' })
-    );
-    post.position.y = 2.25;
-    sl.add(post);
+// 2. Matcha & Sweet Café with two entrances for kiting
+createWalkableInteriorBuilding({
+    name: '🍵 MATCHA SWEET CAFÉ',
+    x: 22,
+    z: -18,
+    w: 16,
+    d: 14,
+    h: 5.2,
+    wallColor: '#fff3e0',
+    floorColor: '#ffedd8',
+    roofColor: '#ffb74d',
+    accentColor: '#fb8500',
+    openings: [
+        { side: 'south', center: 0, width: 4.4 },
+        { side: 'west', center: 0, width: 3.8 }
+    ],
+    props: [
+        { dx: -2.8, dz: -1.5, w: 2.4, d: 2.4, h: 1.25, color: '#d4a373' },
+        { dx: 3.2, dz: -1.5, w: 2.4, d: 2.4, h: 1.25, color: '#d4a373' }
+    ]
+});
 
-    const lantern = new THREE.Mesh(
-        new THREE.BoxGeometry(0.7, 0.9, 0.7),
-        new THREE.MeshLambertMaterial({ color: '#fff3b0' })
-    );
-    lantern.position.set(0, 4.3, 0.3);
-    sl.add(lantern);
+// 3. Chibi Arcade with central cover pillar & doorway
+createWalkableInteriorBuilding({
+    name: '🕹️ KAWAII ARCADE',
+    x: -22,
+    z: 18,
+    w: 16,
+    d: 14,
+    h: 5.2,
+    wallColor: '#f3e5f5',
+    floorColor: '#ede7f6',
+    roofColor: '#ba68c8',
+    accentColor: '#9d4edd',
+    openings: [
+        { side: 'north', center: 0, width: 4.4 },
+        { side: 'east', center: 0, width: 3.8 }
+    ],
+    props: [
+        { dx: 0, dz: 0, w: 3.2, d: 3.2, h: 1.4, color: '#70d6ff' }
+    ]
+});
 
-    const cap = new THREE.Mesh(
-        new THREE.ConeGeometry(0.6, 0.4, 4),
-        new THREE.MeshLambertMaterial({ color: '#ff7597' })
-    );
-    cap.position.set(0, 4.8, 0.3);
-    sl.add(cap);
+// 4. Pastel Book & Manga Lounge
+createWalkableInteriorBuilding({
+    name: '📚 MANGA LOUNGE',
+    x: 22,
+    z: 18,
+    w: 16,
+    d: 14,
+    h: 5.2,
+    wallColor: '#fce4ec',
+    floorColor: '#fff0f6',
+    roofColor: '#f06292',
+    accentColor: '#ff477e',
+    openings: [
+        { side: 'north', center: 0, width: 4.4 },
+        { side: 'west', center: 0, width: 3.8 }
+    ],
+    props: [
+        { dx: -3.5, dz: 2.2, w: 2.2, d: 5.5, h: 2.4, color: '#ffcad4' }, // Tall bookshelf blocks sightlines
+        { dx: 3.2, dz: -2.2, w: 3.6, d: 1.6, h: 1.25, color: '#ffe5ec' }
+    ]
+});
 
-    townGroup.add(sl);
+// Outer solid buildings around the perimeter avenues for extra depth
+addWallSegment(-42, -38, 12, 10, 6.5, '#e3f2fd');
+addWallSegment(42, -38, 12, 10, 6.5, '#fffde7');
+addWallSegment(-42, 38, 12, 10, 6.5, '#e0f2f1');
+addWallSegment(42, 38, 12, 10, 6.5, '#fce4ec');
+addWallSegment(0, -44, 14, 9, 6.0, '#ede7f6');
+addWallSegment(0, 44, 14, 9, 6.0, '#e8f5e9');
+
+// Tactical Plaza Cover & Chokepoints
+createTacticalCoverBox(-8.5, -8.5, 2.6, 1.4, 1.25, '#81c784', '#ff9ebb');
+createTacticalCoverBox(8.5, -8.5, 2.6, 1.4, 1.25, '#81c784', '#ff9ebb');
+createTacticalCoverBox(-8.5, 8.5, 2.6, 1.4, 1.25, '#81c784', '#ff9ebb');
+createTacticalCoverBox(8.5, 8.5, 2.6, 1.4, 1.25, '#81c784', '#ff9ebb');
+
+// Mid-lane tactical planters
+createTacticalCoverBox(0, -21, 3.2, 1.5, 1.25, '#74c69d', '#ffd166');
+createTacticalCoverBox(0, 21, 3.2, 1.5, 1.25, '#74c69d', '#ffd166');
+createTacticalCoverBox(-12, 0, 1.5, 3.2, 1.25, '#74c69d', '#70d6ff');
+createTacticalCoverBox(12, 0, 1.5, 3.2, 1.25, '#74c69d', '#70d6ff');
+
+// Healing Pad inside Konbini (-22, -18)
+const healPadRing = new THREE.Mesh(
+    new THREE.RingGeometry(1.4, 2.0, 24),
+    new THREE.MeshBasicMaterial({ color: '#ff4d8d', side: THREE.DoubleSide })
+);
+healPadRing.rotation.x = -Math.PI / 2;
+healPadRing.position.set(state.healPad.pos.x, 0.04, state.healPad.pos.z);
+townGroup.add(healPadRing);
+
+const healPadCore = new THREE.Mesh(
+    new THREE.CircleGeometry(1.35, 24),
+    new THREE.MeshBasicMaterial({ color: '#ffd6e7' })
+);
+healPadCore.rotation.x = -Math.PI / 2;
+healPadCore.position.set(state.healPad.pos.x, 0.035, state.healPad.pos.z);
+townGroup.add(healPadCore);
+
+// Cherry Blossom Trees placed cleanly away from main doorways & roads
+const treeSpots = [
+    [-34, -8], [34, -8], [-34, 8], [34, 8],
+    [-10, -38], [10, -38], [-10, 38], [10, 38],
+    [-34, -26], [34, -26], [-34, 26], [34, 26],
+    [-12, -26], [12, -26], [-12, 26], [12, 26]
+];
+treeSpots.forEach(([tx, tz]) => createChibiTree(tx, tz));
+
+// Vending machines
+createVendingMachine(-8.2, -3.5, Math.PI / 2, '#ff8da9');
+createVendingMachine(8.2, 3.5, -Math.PI / 2, '#70d6ff');
+createVendingMachine(-3.5, -8.2, 0, '#ffd166');
+createVendingMachine(3.5, 8.2, Math.PI, '#c77dff');
+
+// Perimeter boundary hedges
+for (let edge = -state.townBounds; edge <= state.townBounds; edge += 4) {
+    const hN = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.0, 1.5), new THREE.MeshLambertMaterial({ color: '#81c784' }));
+    hN.position.set(edge, 1.0, -state.townBounds);
+    townGroup.add(hN);
+    registerBoxCollider(edge - 1.9, edge + 1.9, -state.townBounds - 0.75, -state.townBounds + 0.75, 2.0, false);
+
+    const hS = hN.clone();
+    hS.position.set(edge, 1.0, state.townBounds);
+    townGroup.add(hS);
+    registerBoxCollider(edge - 1.9, edge + 1.9, state.townBounds - 0.75, state.townBounds + 0.75, 2.0, false);
+
+    const hW = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.0, 3.8), new THREE.MeshLambertMaterial({ color: '#81c784' }));
+    hW.position.set(-state.townBounds, 1.0, edge);
+    townGroup.add(hW);
+    registerBoxCollider(-state.townBounds - 0.75, -state.townBounds + 0.75, edge - 1.9, edge + 1.9, 2.0, false);
+
+    const hE = hW.clone();
+    hE.position.set(state.townBounds, 1.0, edge);
+    townGroup.add(hE);
+    registerBoxCollider(state.townBounds - 0.75, state.townBounds + 0.75, edge - 1.9, edge + 1.9, 2.0, false);
 }
 
-for (let i = -30; i <= 30; i += 10) {
-    if (Math.abs(i) > 6) {
-        createChibiTree(i, -12);
-        createChibiTree(i, 12);
-        createChibiTree(-12, i);
-        createChibiTree(12, i);
-    }
-}
-
-createChibiBuilding(-18, -20, 10, 6, 8, '#e8f5e9', '#81c784');
-createChibiBuilding(-30, -20, 12, 7, 10, '#fff3e0', '#ffb74d');
-createChibiBuilding(18, -20, 10, 6, 8, '#e3f2fd', '#64b5f6');
-createChibiBuilding(30, -20, 12, 7, 10, '#fce4ec', '#f06292');
-
-createChibiBuilding(-18, 20, 10, 6, 8, '#f3e5f5', '#ba68c8');
-createChibiBuilding(-30, 20, 12, 7, 10, '#efebe9', '#a1887f');
-createChibiBuilding(18, 20, 10, 6, 8, '#e0f2f1', '#4db6ac');
-createChibiBuilding(30, 20, 12, 7, 10, '#fffde7', '#fff176');
-
-for (let edgeX = -state.townBounds; edgeX <= state.townBounds; edgeX += 4) {
-    const hedgeN = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.8, 1.5), new THREE.MeshLambertMaterial({ color: '#81c784' }));
-    hedgeN.position.set(edgeX, 0.9, -state.townBounds);
-    townGroup.add(hedgeN);
-
-    const hedgeS = hedgeN.clone();
-    hedgeS.position.set(edgeX, 0.9, state.townBounds);
-    townGroup.add(hedgeS);
-
-    const hedgeW = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.8, 3.8), new THREE.MeshLambertMaterial({ color: '#81c784' }));
-    hedgeW.position.set(-state.townBounds, 0.9, edgeX);
-    townGroup.add(hedgeW);
-
-    const hedgeE = hedgeW.clone();
-    hedgeE.position.set(state.townBounds, 0.9, edgeX);
-    townGroup.add(hedgeE);
-}
-
-createVendingMachine(-6, -8, 0);
-createVendingMachine(6, 8, Math.PI);
-createVendingMachine(-10, 9, Math.PI / 2);
-createVendingMachine(10, -9, -Math.PI / 2);
-
-createStreetLight(-8, -6);
-createStreetLight(8, 6);
-createStreetLight(8, -6);
-createStreetLight(-8, 6);
-
-// Weapon held by player
+// First-Person Pastel Sweet-Blaster
 const gunGroup = new THREE.Group();
 camera.add(gunGroup);
 scene.add(camera);
@@ -930,20 +1240,16 @@ gunGroup.add(hand);
 let gunBobTime = 0;
 let gunRecoil = 0;
 
-// Chibi Zombie Mesh Generator with pivoted shoulder arms for swiping!
+// Chibi Zombie Mesh Generator
 function createChibiZombieMesh(waveLevel) {
     const zombie = new THREE.Group();
-
-    // Scale slightly bigger on higher waves to visually show heavier mass
-    const sizeScale = Math.min(1.45, 1.0 + (waveLevel - 1) * 0.05);
+    const sizeScale = Math.min(1.42, 1.0 + (waveLevel - 1) * 0.05);
     zombie.scale.setScalar(sizeScale);
 
-    // Subtle color shift as zombies get stronger
     const skinColors = ['#a8dadc', '#90e0ef', '#b8c0ff', '#ffafcc', '#f4978e'];
     const outfitColors = ['#9d4edd', '#7209b7', '#560bad', '#b5179e', '#d90429'];
     const colorIdx = Math.min(skinColors.length - 1, Math.floor((waveLevel - 1) / 2));
 
-    // Oversized cute head
     const head = new THREE.Mesh(
         new THREE.BoxGeometry(1.2, 1.2, 1.2),
         new THREE.MeshLambertMaterial({ color: skinColors[colorIdx] })
@@ -959,8 +1265,8 @@ function createChibiZombieMesh(waveLevel) {
     hair.position.set(0, 2.1, 0);
     zombie.add(hair);
 
-    const eyeMatL = new THREE.MeshLambertMaterial({ color: '#1d3557' });
-    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 0.05), eyeMatL);
+    const eyeMat = new THREE.MeshLambertMaterial({ color: '#1d3557' });
+    const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 0.05), eyeMat);
     eyeL.position.set(-0.32, 1.7, 0.61);
     const eyeR = eyeL.clone();
     eyeR.position.set(0.32, 1.7, 0.61);
@@ -988,7 +1294,6 @@ function createChibiZombieMesh(waveLevel) {
     mouth.position.set(0, 1.42, 0.61);
     zombie.add(mouth);
 
-    // Chibi Body
     const body = new THREE.Mesh(
         new THREE.BoxGeometry(0.75, 0.85, 0.6),
         new THREE.MeshLambertMaterial({ color: outfitColors[colorIdx] })
@@ -997,7 +1302,6 @@ function createChibiZombieMesh(waveLevel) {
     body.castShadow = true;
     zombie.add(body);
 
-    // Shoulder Pivots so arms swing cleanly from the shoulder during swipes
     const armMat = new THREE.MeshLambertMaterial({ color: skinColors[colorIdx] });
     const armGeo = new THREE.BoxGeometry(0.2, 0.2, 0.72);
 
@@ -1019,7 +1323,7 @@ function createChibiZombieMesh(waveLevel) {
 
     const legGeo = new THREE.BoxGeometry(0.22, 0.45, 0.22);
     const legMat = new THREE.MeshLambertMaterial({ color: '#3d1c24' });
-    
+
     const legL = new THREE.Mesh(legGeo, legMat);
     legL.position.set(-0.22, 0.22, 0);
     legL.castShadow = true;
@@ -1033,12 +1337,8 @@ function createChibiZombieMesh(waveLevel) {
 }
 
 function getWaveStats(wave) {
-    // Progressive mass scaling:
-    // Wave 1: mass 0.35 (easy to push!)
-    // Wave 3: mass 1.0 (equal to player)
-    // Wave 5+: mass 2.5 -> 5.0+ (juggernaut - ignores player push and bulldozes player at full walk speed)
     const mass = 0.35 + Math.pow(wave - 1, 1.35) * 0.35;
-    const walkSpeed = 2.6 + Math.min(3.4, (wave - 1) * 0.35); // units per second
+    const walkSpeed = 2.8 + Math.min(3.5, (wave - 1) * 0.35);
     const damage = Math.round(10 + (wave - 1) * 4);
     const initialKnockback = Math.min(24.0, 7.5 + (wave - 1) * 2.0);
     const maxHp = 1 + Math.floor(wave * 0.8);
@@ -1051,37 +1351,146 @@ function getWaveStats(wave) {
     return { mass, walkSpeed, damage, initialKnockback, maxHp, classLabel };
 }
 
+function isPointBlocked(x, z, radius) {
+    for (let i = 0; i < state.colliders.length; i++) {
+        const c = state.colliders[i];
+        if (c.type === 'box') {
+            const closestX = Math.max(c.minX, Math.min(x, c.maxX));
+            const closestZ = Math.max(c.minZ, Math.min(z, c.maxZ));
+            const dx = x - closestX;
+            const dz = z - closestZ;
+            if (dx * dx + dz * dz < radius * radius) return true;
+        } else if (c.type === 'circle') {
+            const dx = x - c.x;
+            const dz = z - c.z;
+            const minR = c.r + radius;
+            if (dx * dx + dz * dz < minR * minR) return true;
+        }
+    }
+    return false;
+}
+
+// Push a circle actor (x, z, radius, feetY) smoothly out of solid obstacles
+function resolveCircleWorldCollisions(pos, radius, feetY = 0) {
+    for (let i = 0; i < state.colliders.length; i++) {
+        const c = state.colliders[i];
+        if (c.height <= feetY) continue;
+
+        if (c.type === 'box') {
+            const closestX = Math.max(c.minX, Math.min(pos.x, c.maxX));
+            const closestZ = Math.max(c.minZ, Math.min(pos.z, c.maxZ));
+            let dx = pos.x - closestX;
+            let dz = pos.z - closestZ;
+            const distSq = dx * dx + dz * dz;
+
+            if (distSq < radius * radius) {
+                const dist = Math.sqrt(distSq);
+                if (dist > 0.0001) {
+                    const push = radius - dist;
+                    pos.x += (dx / dist) * push;
+                    pos.z += (dz / dist) * push;
+                } else {
+                    // Fallback if center is inside box: push out along shallowest axis
+                    const penLeft = Math.abs(pos.x - c.minX);
+                    const penRight = Math.abs(c.maxX - pos.x);
+                    const penTop = Math.abs(pos.z - c.minZ);
+                    const penBottom = Math.abs(c.maxZ - pos.z);
+                    const minPen = Math.min(penLeft, penRight, penTop, penBottom);
+                    if (minPen === penLeft) pos.x = c.minX - radius;
+                    else if (minPen === penRight) pos.x = c.maxX + radius;
+                    else if (minPen === penTop) pos.z = c.minZ - radius;
+                    else pos.z = c.maxZ + radius;
+                }
+            }
+        } else if (c.type === 'circle') {
+            const dx = pos.x - c.x;
+            const dz = pos.z - c.z;
+            const distSq = dx * dx + dz * dz;
+            const minDist = c.r + radius;
+            if (distSq < minDist * minDist) {
+                const dist = Math.sqrt(distSq) || 0.001;
+                const push = minDist - dist;
+                pos.x += (dx / dist) * push;
+                pos.z += (dz / dist) * push;
+            }
+        }
+    }
+}
+
+// Compute obstacle-aware steering direction for a zombie moving toward target
+function computeZombieSteering(enemy, targetPos) {
+    const ex = enemy.mesh.position.x;
+    const ez = enemy.mesh.position.z;
+    const toTargetX = targetPos.x - ex;
+    const toTargetZ = targetPos.z - ez;
+    const dist = Math.hypot(toTargetX, toTargetZ);
+    if (dist < 0.001) return new THREE.Vector3();
+
+    const baseAngle = Math.atan2(toTargetX, toTargetZ);
+    const probeDist = Math.max(1.3, enemy.radius * 2.1);
+
+    // Check candidate angles around direct path to player so zombies weave around walls, shelves & cover
+    const candidateOffsets = [0, 0.45, -0.45, 0.9, -0.9, 1.35, -1.35, Math.PI * 0.85, -Math.PI * 0.85];
+    let chosenAngle = baseAngle;
+
+    for (let i = 0; i < candidateOffsets.length; i++) {
+        const ang = baseAngle + candidateOffsets[i];
+        const px = ex + Math.sin(ang) * probeDist;
+        const pz = ez + Math.cos(ang) * probeDist;
+        if (!isPointBlocked(px, pz, enemy.radius * 0.95)) {
+            chosenAngle = ang;
+            break;
+        }
+    }
+
+    // Smoothly turn toward chosenAngle
+    let diff = chosenAngle - enemy.navAngle;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    enemy.navAngle += diff * 0.22;
+
+    return new THREE.Vector3(Math.sin(enemy.navAngle), 0, Math.cos(enemy.navAngle));
+}
+
 function spawnZombie() {
     const stats = getWaveStats(state.wave);
     const parts = createChibiZombieMesh(state.wave);
     const mesh = parts.group;
+    const radius = 0.62 * parts.sizeScale;
 
-    let angle = Math.random() * Math.PI * 2;
-    let dist = 24 + Math.random() * 8;
-    let x = state.player.pos.x + Math.cos(angle) * dist;
-    let z = state.player.pos.z + Math.sin(angle) * dist;
-
-    x = Math.max(-state.townBounds + 2, Math.min(state.townBounds - 2, x));
-    z = Math.max(-state.townBounds + 2, Math.min(state.townBounds - 2, z));
+    let x = 0;
+    let z = -34;
+    for (let attempt = 0; attempt < 25; attempt++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 24 + Math.random() * 20;
+        const candX = Math.max(-state.townBounds + 2.5, Math.min(state.townBounds - 2.5, state.player.pos.x + Math.cos(angle) * dist));
+        const candZ = Math.max(-state.townBounds + 2.5, Math.min(state.townBounds - 2.5, state.player.pos.z + Math.sin(angle) * dist));
+        const distToPlayer = Math.hypot(candX - state.player.pos.x, candZ - state.player.pos.z);
+        if (distToPlayer > 14 && !isPointBlocked(candX, candZ, radius + 0.35)) {
+            x = candX;
+            z = candZ;
+            break;
+        }
+    }
 
     mesh.position.set(x, 0, z);
     scene.add(mesh);
 
     state.enemies.push({
-        parts: parts,
-        mesh: mesh,
+        parts,
+        mesh,
         hp: stats.maxHp,
         maxHp: stats.maxHp,
         walkSpeed: stats.walkSpeed * (0.92 + Math.random() * 0.16),
         mass: stats.mass,
         damage: stats.damage,
         initialKnockback: stats.initialKnockback,
-        radius: 0.65 * parts.sizeScale,
+        radius,
+        navAngle: Math.atan2(state.player.pos.x - x, state.player.pos.z - z),
         bobTime: Math.random() * 100,
-        // Per-zombie attack & swipe state
-        attackCooldown: 0,      // Time remaining before this specific zombie can hurt player again
-        attackCooldownMax: 1.25,// 1.25 seconds timeout per zombie
-        swipeAnimTime: 0        // Controls the visual arm swiping slash
+        attackCooldown: 0,
+        attackCooldownMax: 1.25,
+        swipeAnimTime: 0
     });
 
     playSound('zombie_spawn');
@@ -1090,9 +1499,9 @@ function spawnZombie() {
 function startWave() {
     const stats = getWaveStats(state.wave);
     state.enemiesSpawned = 0;
-    state.totalEnemiesInWave = 4 + state.wave * 3;
+    state.totalEnemiesInWave = 5 + state.wave * 3;
     state.enemiesRemaining = state.totalEnemiesInWave;
-    
+
     document.getElementById('wave-display').innerText = `WAVE ${state.wave}`;
     document.getElementById('zombies-remaining').innerText = `ZOMBIES LEFT: ${state.enemiesRemaining}`;
     document.getElementById('zombie-strength-display').innerText = `ZOMBIE CLASS: ${stats.classLabel}`;
@@ -1107,7 +1516,7 @@ function startWave() {
         waveScreen.classList.add('hidden');
     }, 1600);
 
-    for (let i = 0; i < Math.min(5, state.totalEnemiesInWave); i++) {
+    for (let i = 0; i < Math.min(6, state.totalEnemiesInWave); i++) {
         setTimeout(spawnZombie, i * 400);
         state.enemiesSpawned++;
     }
@@ -1117,16 +1526,16 @@ function createSplat(pos, color = '#ff7597') {
     for (let i = 0; i < 8; i++) {
         const p = new THREE.Mesh(
             new THREE.DodecahedronGeometry(0.08 + Math.random() * 0.08, 0),
-            new THREE.MeshBasicMaterial({ color: color })
+            new THREE.MeshBasicMaterial({ color })
         );
         p.position.copy(pos);
-        
+
         const velocity = new THREE.Vector3(
             (Math.random() - 0.5) * 4,
             (Math.random() * 3) + 1,
             (Math.random() - 0.5) * 4
         );
-        
+
         scene.add(p);
         state.particles.push({
             mesh: p,
@@ -1145,7 +1554,7 @@ function spawnFloatingText(text, x, y, color = '#ff477e') {
     el.style.left = `${x}px`;
     el.style.top = `${y}px`;
     document.getElementById('game-container').appendChild(el);
-    setTimeout(() => el.remove(), 800);
+    setTimeout(() => el.remove(), 850);
 }
 
 // Pointer Lock & Controls
@@ -1227,15 +1636,15 @@ function shootWeapon() {
         new THREE.SphereGeometry(0.12, 6, 6),
         new THREE.MeshBasicMaterial({ color: '#ffea00' })
     );
-    
+
     const startPos = camera.position.clone().add(dir.clone().multiplyScalar(0.6));
     b.position.copy(startPos);
     scene.add(b);
 
     state.bullets.push({
         mesh: b,
-        dir: dir.clone().multiplyScalar(0.9),
-        life: 100
+        dir: dir.clone().multiplyScalar(0.95),
+        life: 110
     });
 }
 
@@ -1259,10 +1668,20 @@ function reloadWeapon() {
     }, 30);
 }
 
+function updateScore(points) {
+    state.score += points;
+    if (state.score > state.bestScore) {
+        state.bestScore = state.score;
+        saveBestScore(state.bestScore);
+        document.getElementById('best-display').innerText = state.bestScore;
+    }
+    document.getElementById('score-display').innerText = `SCORE: ${state.score}`;
+}
+
 function damagePlayer(amount, pushDir, initialKnockback) {
     if (state.gameOver) return;
     state.hp = Math.max(0, state.hp - amount);
-    
+
     const bar = document.getElementById('hp-bar');
     bar.style.width = `${(state.hp / state.maxHp) * 100}%`;
 
@@ -1270,7 +1689,6 @@ function damagePlayer(amount, pushDir, initialKnockback) {
     flash.classList.add('hurt');
     setTimeout(() => flash.classList.remove('hurt'), 160);
 
-    // Apply initial knockback impulse away from the attacking zombie
     state.player.knockbackVel.addScaledVector(pushDir, initialKnockback);
 
     playSound('hurt');
@@ -1284,10 +1702,12 @@ function damagePlayer(amount, pushDir, initialKnockback) {
 
 function triggerGameOver() {
     state.gameOver = true;
+    saveBestScore(state.bestScore);
     document.exitPointerLock();
     document.getElementById('gameover-screen').classList.remove('hidden');
     document.getElementById('final-score').innerText = state.score;
     document.getElementById('final-wave').innerText = state.wave;
+    document.getElementById('final-best').innerText = state.bestScore;
 }
 
 function resetGame() {
@@ -1306,13 +1726,14 @@ function resetGame() {
     state.ammo = 30;
     state.gameOver = false;
     state.started = false;
+    state.healPad.cooldown = 0;
 
     document.getElementById('hp-bar').style.width = '100%';
     document.getElementById('score-display').innerText = `SCORE: 0`;
     document.getElementById('coin-display').innerText = `0`;
     document.getElementById('ammo-display').innerText = `30 / ∞`;
 
-    state.player.pos.set(0, 1.8, 0);
+    state.player.pos.set(0, 1.8, 12);
     state.player.vel.set(0, 0, 0);
     state.player.knockbackVel.set(0, 0, 0);
     state.player.yaw = 0;
@@ -1320,55 +1741,95 @@ function resetGame() {
     camera.rotation.set(0, 0, 0);
 }
 
-// Minimap
+function updateCurrentZone() {
+    const px = state.player.pos.x;
+    const pz = state.player.pos.z;
+    for (let i = 0; i < state.zones.length; i++) {
+        const z = state.zones[i];
+        if (px >= z.minX && px <= z.maxX && pz >= z.minZ && pz <= z.maxZ) {
+            document.getElementById('zone-display').innerText = z.name;
+            return;
+        }
+    }
+    document.getElementById('zone-display').innerText = '🌸 CHERRY BLOSSOM STREETS';
+}
+
+// Minimap showing interiors, cover & enemies
 const minimapCanvas = document.getElementById('minimap');
 const mmCtx = minimapCanvas.getContext('2d');
 
 function drawMinimap() {
-    mmCtx.clearRect(0, 0, 120, 120);
+    const size = 144;
+    const center = size / 2;
+    const scale = 1.25;
+
+    mmCtx.clearRect(0, 0, size, size);
     mmCtx.fillStyle = '#fceef3';
-    mmCtx.fillRect(0, 0, 120, 120);
+    mmCtx.fillRect(0, 0, size, size);
 
-    const center = 60;
-    const scale = 1.3;
-
-    mmCtx.strokeStyle = '#ffccd5';
-    mmCtx.lineWidth = 2;
-    mmCtx.beginPath();
-    mmCtx.arc(center, center, 55, 0, Math.PI * 2);
-    mmCtx.stroke();
-
-    mmCtx.fillStyle = '#ff477e';
-    state.enemies.forEach(e => {
-        const dx = (e.mesh.position.x - state.player.pos.x) * scale;
-        const dz = (e.mesh.position.z - state.player.pos.z) * scale;
-        const dist = Math.hypot(dx, dz);
-        if (dist < 50) {
+    // Draw solid colliders
+    state.colliders.forEach(c => {
+        if (c.type === 'box') {
+            const rx = center + (c.minX - state.player.pos.x) * scale;
+            const rz = center + (c.minZ - state.player.pos.z) * scale;
+            const rw = (c.maxX - c.minX) * scale;
+            const rd = (c.maxZ - c.minZ) * scale;
+            mmCtx.fillStyle = c.tactical ? '#81c784' : '#cdb4db';
+            mmCtx.fillRect(rx, rz, Math.max(2, rw), Math.max(2, rd));
+        } else if (c.type === 'circle') {
+            const cx = center + (c.x - state.player.pos.x) * scale;
+            const cz = center + (c.z - state.player.pos.z) * scale;
+            mmCtx.fillStyle = '#ffb3cb';
             mmCtx.beginPath();
-            mmCtx.arc(center + dx, center + dz, 4, 0, Math.PI * 2);
+            mmCtx.arc(cx, cz, Math.max(2, c.r * scale), 0, Math.PI * 2);
             mmCtx.fill();
         }
     });
 
-    mmCtx.fillStyle = '#41b6e6';
+    // Heal pad indicator
+    const hx = center + (state.healPad.pos.x - state.player.pos.x) * scale;
+    const hz = center + (state.healPad.pos.z - state.player.pos.z) * scale;
+    mmCtx.fillStyle = state.healPad.cooldown <= 0 ? '#ff4d8d' : '#bbb';
     mmCtx.beginPath();
-    mmCtx.arc(center, center, 5, 0, Math.PI * 2);
+    mmCtx.arc(hx, hz, 4, 0, Math.PI * 2);
+    mmCtx.fill();
+
+    // Zombies
+    mmCtx.fillStyle = '#ff3366';
+    state.enemies.forEach(e => {
+        const dx = (e.mesh.position.x - state.player.pos.x) * scale;
+        const dz = (e.mesh.position.z - state.player.pos.z) * scale;
+        if (Math.hypot(dx, dz) < center - 4) {
+            mmCtx.beginPath();
+            mmCtx.arc(center + dx, center + dz, 3.5, 0, Math.PI * 2);
+            mmCtx.fill();
+        }
+    });
+
+    // Player & facing line
+    mmCtx.fillStyle = '#1d7293';
+    mmCtx.beginPath();
+    mmCtx.arc(center, center, 4.5, 0, Math.PI * 2);
     mmCtx.fill();
 
     const angle = state.player.yaw;
     mmCtx.strokeStyle = '#2ec4b6';
-    mmCtx.lineWidth = 3;
+    mmCtx.lineWidth = 2.5;
     mmCtx.beginPath();
     mmCtx.moveTo(center, center);
-    mmCtx.lineTo(center + Math.sin(angle) * 10, center - Math.cos(angle) * 10);
+    mmCtx.lineTo(center + Math.sin(angle) * 11, center - Math.cos(angle) * 11);
     mmCtx.stroke();
 }
 
 // Physics & Solid Collision Resolution
 function resolvePhysics(dt, playerIntendedMove) {
     const p = state.player;
+    const playerFeetY = p.pos.y - p.height;
 
-    // 1. Zombie-to-Zombie solid separation (so zombies form a crowd instead of stacking)
+    // 1. Resolve player against world obstacles first
+    resolveCircleWorldCollisions(p.pos, p.radius, playerFeetY);
+
+    // 2. Zombie-to-Zombie solid separation
     for (let i = 0; i < state.enemies.length; i++) {
         for (let j = i + 1; j < state.enemies.length; j++) {
             const a = state.enemies[i];
@@ -1396,11 +1857,10 @@ function resolvePhysics(dt, playerIntendedMove) {
         }
     }
 
-    // 2. Player-to-Zombie solid collision, mass-based pushing, & swiping attacks
+    // 3. Player-to-Zombie solid collision, mass-based pushing & swiping attacks
     for (let i = 0; i < state.enemies.length; i++) {
         const e = state.enemies[i];
 
-        // Decrement per-zombie attack cooldown
         if (e.attackCooldown > 0) {
             e.attackCooldown = Math.max(0, e.attackCooldown - dt);
         }
@@ -1410,18 +1870,13 @@ function resolvePhysics(dt, playerIntendedMove) {
         const distSq = dx * dx + dz * dz;
         const minDist = p.radius + e.radius;
 
-        // Only collide horizontally when player isn't jumping completely over the zombie
-        if (distSq < minDist * minDist && p.pos.y <= 3.3) {
+        if (distSq < minDist * minDist && playerFeetY < 2.2 * e.parts.sizeScale) {
             const dist = Math.sqrt(distSq) || 0.001;
             const overlap = minDist - dist;
-            // Normal pointing from Zombie -> Player
             const nx = dx / dist;
             const nz = dz / dist;
             const pushAwayDir = new THREE.Vector3(nx, 0, nz);
 
-            // Mass-based positional push ratio:
-            // When zombie mass is low (0.35), zombie absorbs ~74% of overlap (player pushes zombie).
-            // As zombie mass rises (e.g., 3.5+), zombie absorbs almost 0% and pushes player 100%!
             const totalMass = p.mass + e.mass;
             const playerShare = e.mass / totalMass;
             const zombieShare = p.mass / totalMass;
@@ -1432,42 +1887,36 @@ function resolvePhysics(dt, playerIntendedMove) {
             e.mesh.position.x -= nx * overlap * zombieShare;
             e.mesh.position.z -= nz * overlap * zombieShare;
 
-            // Continuous Velocity Interaction:
-            // Zombie walking into player pushes player proportional to zombie strength;
-            // Strong zombies do NOT slow down when pushing the player and eventually push player at full walkSpeed.
-            const strengthFactor = Math.min(1.0, e.mass / 3.0); // 0.11 at wave 1 -> 1.0 when mass >= 3.0
-
-            // Zombie shoves player back along normal
+            const strengthFactor = Math.min(1.0, e.mass / 3.0);
             const zombieShoveSpeed = e.walkSpeed * strengthFactor;
             p.pos.x += nx * zombieShoveSpeed * dt;
             p.pos.z += nz * zombieShoveSpeed * dt;
 
-            // If player is walking into the zombie, apply push resistance or bulldoze:
             const playerIntoZombie = -(playerIntendedMove.x * nx + playerIntendedMove.z * nz);
             if (playerIntoZombie > 0) {
-                // Weak zombies get pushed back by player's momentum;
-                // Strong zombies (strengthFactor -> 1.0) resist player's push completely (0 slowdown)
                 const pushThroughFactor = Math.max(0, (1.0 - strengthFactor) * 0.85);
                 e.mesh.position.x -= nx * playerIntoZombie * pushThroughFactor * dt;
                 e.mesh.position.z -= nz * playerIntoZombie * pushThroughFactor * dt;
 
-                // Block player from walking through heavy zombies
                 p.pos.x += nx * playerIntoZombie * strengthFactor * dt;
                 p.pos.z += nz * playerIntoZombie * strengthFactor * dt;
             }
 
-            // Trigger attack if this specific zombie's timeout is over
             if (e.attackCooldown <= 0) {
                 e.attackCooldown = e.attackCooldownMax;
-                e.swipeAnimTime = 0.42; // Trigger 0.42s swiping slash animation
+                e.swipeAnimTime = 0.42;
                 damagePlayer(e.damage, pushAwayDir, e.initialKnockback);
             }
         }
 
-        // Clamp zombie inside town bounds
+        // Resolve each zombie against buildings, walls, shelves & cover
+        resolveCircleWorldCollisions(e.mesh.position, e.radius, 0);
         e.mesh.position.x = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, e.mesh.position.x));
         e.mesh.position.z = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, e.mesh.position.z));
     }
+
+    // Re-check player against world obstacles after any push/knockback
+    resolveCircleWorldCollisions(p.pos, p.radius, p.pos.y - p.height);
 }
 
 // Game Loop
@@ -1479,8 +1928,7 @@ function animate() {
     const dt = Math.min(clock.getDelta(), 0.05);
 
     if (isLocked && !state.gameOver) {
-        // Snappy player movement
-        const moveSpeed = 10.0;
+        const moveSpeed = 10.2;
         const forwardDir = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
         const rightDir = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
 
@@ -1494,7 +1942,7 @@ function animate() {
         if (inputDir.lengthSq() > 0) {
             intendedMove.copy(inputDir).normalize().multiplyScalar(moveSpeed);
             state.player.pos.addScaledVector(intendedMove, dt);
-            
+
             gunBobTime += 14 * dt;
             gunGroup.position.x = 0.02 * Math.sin(gunBobTime);
             gunGroup.position.y = 0.012 * Math.cos(gunBobTime * 2) - gunRecoil;
@@ -1505,10 +1953,8 @@ function animate() {
             gunGroup.position.z = -gunRecoil;
         }
 
-        // Apply and decay initial attack knockback impulse
         if (state.player.knockbackVel.lengthSq() > 0.001) {
             state.player.pos.addScaledVector(state.player.knockbackVel, dt);
-            // Smooth friction damping on knockback
             state.player.knockbackVel.multiplyScalar(Math.exp(-10.0 * dt));
         } else {
             state.player.knockbackVel.set(0, 0, 0);
@@ -1533,37 +1979,48 @@ function animate() {
             state.player.canJump = true;
         }
 
-        // Move Enemies toward Player
+        // Konbini Healing Pad logic
+        if (state.healPad.cooldown > 0) {
+            state.healPad.cooldown = Math.max(0, state.healPad.cooldown - dt);
+            healPadRing.material.color.set('#b8c0ff');
+        } else {
+            healPadRing.material.color.set('#ff4d8d');
+            const distToPad = Math.hypot(
+                state.player.pos.x - state.healPad.pos.x,
+                state.player.pos.z - state.healPad.pos.z
+            );
+            if (distToPad < state.healPad.radius && state.hp < state.maxHp) {
+                const healed = Math.min(35, state.maxHp - state.hp);
+                state.hp = Math.min(state.maxHp, state.hp + healed);
+                state.healPad.cooldown = state.healPad.cooldownMax;
+                document.getElementById('hp-bar').style.width = `${(state.hp / state.maxHp) * 100}%`;
+                playSound('heal');
+                createSplat(state.healPad.pos.clone().setY(1.0), '#ff7597');
+                spawnFloatingText(`+${healed} HP ❤️`, window.innerWidth / 2, window.innerHeight / 2 - 20, '#2ec4b6');
+            }
+        }
+
+        // Obstacle-aware zombie steering & animation
         state.enemies.forEach(e => {
             e.bobTime += 4.5 * dt;
-
-            const toPlayer = new THREE.Vector3().subVectors(state.player.pos, e.mesh.position);
-            toPlayer.y = 0;
-            const dist = toPlayer.length();
-            if (dist > 0.001) {
-                toPlayer.divideScalar(dist);
-                const angle = Math.atan2(toPlayer.x, toPlayer.z);
-                e.mesh.rotation.y = angle;
-                e.mesh.position.addScaledVector(toPlayer, e.walkSpeed * dt);
+            const steerDir = computeZombieSteering(e, state.player.pos);
+            if (steerDir.lengthSq() > 0.001) {
+                e.mesh.rotation.y = Math.atan2(steerDir.x, steerDir.z);
+                e.mesh.position.addScaledVector(steerDir, e.walkSpeed * dt);
             }
 
-            // Walking & Swiping Animations
             e.parts.legL.rotation.x = 0.45 * Math.sin(e.bobTime);
             e.parts.legR.rotation.x = -0.45 * Math.sin(e.bobTime);
             e.parts.head.position.y = 1.6 + 0.05 * Math.sin(e.bobTime * 2);
 
             if (e.swipeAnimTime > 0) {
                 e.swipeAnimTime = Math.max(0, e.swipeAnimTime - dt);
-                // Progress goes from 0 -> 1 over the 0.42s swipe
                 const progress = 1.0 - (e.swipeAnimTime / 0.42);
-                // Wind up high (-1.4 rad) then slam downward (+1.1 rad)
                 const swipePitch = -1.4 * Math.cos(progress * Math.PI);
                 e.parts.armL.rotation.x = swipePitch;
                 e.parts.armR.rotation.x = swipePitch;
-                // Slight inward claw slash on Z/Y
                 e.parts.armL.rotation.y = 0.35 * Math.sin(progress * Math.PI);
                 e.parts.armR.rotation.y = -0.35 * Math.sin(progress * Math.PI);
-                // Lean torso forward on the strike
                 e.mesh.rotation.x = 0.25 * Math.sin(progress * Math.PI);
             } else {
                 e.parts.armL.rotation.x = 0.25 * Math.sin(e.bobTime);
@@ -1574,18 +2031,17 @@ function animate() {
             }
         });
 
-        // Resolve Solid Collisions, Pushing Physics & Per-Zombie Attack Timers
         resolvePhysics(dt, intendedMove);
 
-        // Player Boundary constraints
         state.player.pos.x = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, state.player.pos.x));
         state.player.pos.z = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, state.player.pos.z));
 
-        // Update Camera (Strictly zero roll)
         camera.position.copy(state.player.pos);
         camera.rotation.set(state.player.pitch, state.player.yaw, 0, 'YXZ');
 
-        // Bullets
+        updateCurrentZone();
+
+        // Bullets (blocked by tall walls/shelves, pass over low tactical cover!)
         for (let i = state.bullets.length - 1; i >= 0; i--) {
             const b = state.bullets[i];
             b.mesh.position.add(b.dir);
@@ -1593,53 +2049,76 @@ function animate() {
 
             let hit = false;
 
-            for (let j = state.enemies.length - 1; j >= 0; j--) {
-                const e = state.enemies[j];
-                const zombieCenter = e.mesh.position.clone().add(new THREE.Vector3(0, 1.1 * e.parts.sizeScale, 0));
-                const dist = b.mesh.position.distanceTo(zombieCenter);
-                if (dist < e.radius + 0.35) {
-                    hit = true;
-                    e.hp--;
-
-                    // Small bullet knockback scaled inversely by zombie mass
-                    const bulletPush = b.dir.clone().setY(0).normalize().multiplyScalar(0.35 / Math.max(0.5, e.mass));
-                    e.mesh.position.add(bulletPush);
-
-                    playSound('zombie_hit');
-                    createSplat(b.mesh.position, '#a8dadc');
-
-                    const hitMarker = document.getElementById('hit-marker');
-                    hitMarker.classList.add('active');
-                    setTimeout(() => hitMarker.classList.remove('active'), 80);
-
-                    if (e.hp <= 0) {
-                        createSplat(e.mesh.position, '#ff7597');
-                        createSplat(e.mesh.position, '#ffd6e0');
-                        scene.remove(e.mesh);
-                        state.enemies.splice(j, 1);
-                        state.enemiesRemaining--;
-                        state.score += 150;
-                        state.coins += 5;
-                        
-                        document.getElementById('score-display').innerText = `SCORE: ${state.score}`;
-                        document.getElementById('coin-display').innerText = state.coins;
-                        document.getElementById('zombies-remaining').innerText = `ZOMBIES LEFT: ${state.enemiesRemaining}`;
-
-                        spawnFloatingText('+150 ✨', window.innerWidth / 2, window.innerHeight / 2 - 40);
-
-                        if (state.enemiesRemaining <= 0) {
-                            state.wave++;
-                            setTimeout(startWave, 1600);
-                        } else if (state.enemiesSpawned < state.totalEnemiesInWave) {
-                            spawnZombie();
-                            state.enemiesSpawned++;
-                        }
+            // Check tall obstacles (height > 1.65)
+            for (let k = 0; k < state.colliders.length; k++) {
+                const c = state.colliders[k];
+                if (c.height <= 1.65 || b.mesh.position.y > c.height) continue;
+                if (c.type === 'box') {
+                    if (
+                        b.mesh.position.x >= c.minX && b.mesh.position.x <= c.maxX &&
+                        b.mesh.position.z >= c.minZ && b.mesh.position.z <= c.maxZ
+                    ) {
+                        hit = true;
+                        createSplat(b.mesh.position, '#ffe5ec');
+                        break;
                     }
-                    break;
+                } else if (c.type === 'circle') {
+                    const dCircle = Math.hypot(b.mesh.position.x - c.x, b.mesh.position.z - c.z);
+                    if (dCircle < c.r + 0.1) {
+                        hit = true;
+                        createSplat(b.mesh.position, '#ffb3cb');
+                        break;
+                    }
                 }
             }
 
-            if (hit || b.life <= 0 || Math.abs(b.mesh.position.x) > 40 || Math.abs(b.mesh.position.z) > 40) {
+            if (!hit) {
+                for (let j = state.enemies.length - 1; j >= 0; j--) {
+                    const e = state.enemies[j];
+                    const zombieCenter = e.mesh.position.clone().add(new THREE.Vector3(0, 1.1 * e.parts.sizeScale, 0));
+                    const dist = b.mesh.position.distanceTo(zombieCenter);
+                    if (dist < e.radius + 0.35) {
+                        hit = true;
+                        e.hp--;
+
+                        const bulletPush = b.dir.clone().setY(0).normalize().multiplyScalar(0.35 / Math.max(0.5, e.mass));
+                        e.mesh.position.add(bulletPush);
+
+                        playSound('zombie_hit');
+                        createSplat(b.mesh.position, '#a8dadc');
+
+                        const hitMarker = document.getElementById('hit-marker');
+                        hitMarker.classList.add('active');
+                        setTimeout(() => hitMarker.classList.remove('active'), 80);
+
+                        if (e.hp <= 0) {
+                            createSplat(e.mesh.position, '#ff7597');
+                            createSplat(e.mesh.position, '#ffd6e0');
+                            scene.remove(e.mesh);
+                            state.enemies.splice(j, 1);
+                            state.enemiesRemaining--;
+                            updateScore(150);
+                            state.coins += 5;
+
+                            document.getElementById('coin-display').innerText = state.coins;
+                            document.getElementById('zombies-remaining').innerText = `ZOMBIES LEFT: ${state.enemiesRemaining}`;
+
+                            spawnFloatingText('+150 ✨', window.innerWidth / 2, window.innerHeight / 2 - 40);
+
+                            if (state.enemiesRemaining <= 0) {
+                                state.wave++;
+                                setTimeout(startWave, 1600);
+                            } else if (state.enemiesSpawned < state.totalEnemiesInWave) {
+                                spawnZombie();
+                                state.enemiesSpawned++;
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+
+            if (hit || b.life <= 0 || Math.abs(b.mesh.position.x) > 56 || Math.abs(b.mesh.position.z) > 56) {
                 scene.remove(b.mesh);
                 state.bullets.splice(i, 1);
             }
@@ -1663,6 +2142,10 @@ function animate() {
 
     renderer.render(scene, camera);
 }
+
+window.addEventListener('pagehide', () => {
+    saveBestScore(state.bestScore);
+});
 
 window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
