@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chibi Zombie Bash! - Expanded Tokyo, Bat Upgrade, Realistic Chibi Guns</title>
+    <title>Chibi Zombie Bash! - Tokyo Skyscrapers, Skyline & Ash Avatar</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap');
@@ -76,15 +76,22 @@
         }
 
         .avatar-box {
-            width: 50px;
-            height: 50px;
-            background: #ffe3ec;
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(180deg, #e0f2fe 0%, #ffe3ec 100%);
             border: 3px solid #ff7597;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .avatar-box svg {
+            width: 48px;
+            height: 48px;
+            display: block;
         }
 
         .bar-container {
@@ -373,12 +380,19 @@
             padding-bottom: 12px;
             margin-bottom: 14px;
             font-family: 'Fredoka One', cursive;
+            gap: 10px;
         }
 
         .shop-header h2 {
             margin: 0;
             color: #ff477e;
             font-size: 24px;
+        }
+
+        .shop-header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .shop-coins {
@@ -388,6 +402,27 @@
             padding: 5px 14px;
             color: #92400e;
             font-size: 15px;
+        }
+
+        .shop-x-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid #ff7597;
+            background: #ffe3ec;
+            color: #ff3366;
+            font-family: 'Fredoka One', cursive;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 0 #ff7597;
+        }
+
+        .shop-x-btn:hover {
+            background: #ffcad4;
         }
 
         .shop-list {
@@ -617,7 +652,7 @@
     <div class="hud-overlay">
         <div class="top-hud">
             <div class="hud-card hp-container">
-                <div class="avatar-box">👦</div>
+                <div class="avatar-box" id="ash-avatar"></div>
                 <div class="bar-container">
                     <div class="bar-label" id="hp-label">LV.1 • HP 100/100</div>
                     <div class="health-bar-bg">
@@ -695,19 +730,22 @@
         <div class="shop-panel">
             <div class="shop-header">
                 <h2 id="shop-title">🏪 CHIBI KONBINI</h2>
-                <div class="shop-coins">🪙 <span id="shop-coin-count">0</span> • LV.<span id="shop-level-count">1</span></div>
+                <div class="shop-header-right">
+                    <div class="shop-coins">🪙 <span id="shop-coin-count">0</span> • LV.<span id="shop-level-count">1</span></div>
+                    <button class="shop-x-btn" id="close-shop-x" title="Close Store">×</button>
+                </div>
             </div>
             <div class="shop-list" id="shop-list"></div>
-            <button class="close-shop-btn" id="close-shop-btn">RESUME GAME (ESC / CLICK)</button>
+            <button class="close-shop-btn" id="close-shop-btn">RESUME GAME</button>
         </div>
     </div>
 
     <!-- Start / Menu Screen -->
     <div class="screen-overlay" id="menu-screen">
         <div class="screen-box">
-            <span class="tag-chibi">🌸 EXPANDED TOKYO • BUYABLE BAT • REGULAR MELEE • DRUMS 🌸</span>
+            <span class="tag-chibi">🌸 TOKYO SKYSCRAPERS • CITY SKYLINE • ASH AVATAR • DRUMS 🌸</span>
             <h1>CHIBI ZOMBIE BASH!</h1>
-            <p>Fight across a larger Tokyo block with clearer storefronts, more debris and fallen sakura leaves, regular melee (<span class="key-badge">V</span>/<span class="key-badge">F</span>), a buyable <b>Baseball Bat</b> (<span class="key-badge">3</span>), and upgraded chibi firearms.</p>
+            <p>Battle across a towering Tokyo block surrounded by a sprawling city skyline, with an Ash-inspired avatar that reacts as you take damage, regular melee (<span class="key-badge">V</span>/<span class="key-badge">F</span>), a buyable <b>Baseball Bat</b> (<span class="key-badge">3</span>), and upgraded chibi firearms.</p>
 
             <div class="controls-info">
                 <div><span class="key-badge">1</span> Rifle  |  <span class="key-badge">2</span> .40 Pistol  |  <span class="key-badge">3</span> Baseball Bat (Buy in Gun Shop)</div>
@@ -745,7 +783,7 @@
 </div>
 
 <script>
-const BEST_SCORE_KEY = 'chibi_zombie_bash_best_v4';
+const BEST_SCORE_KEY = 'chibi_zombie_bash_best_v5';
 
 function seededRandom(seed) {
     let s = seed % 2147483647;
@@ -754,6 +792,85 @@ function seededRandom(seed) {
         s = (s * 16807) % 2147483647;
         return (s - 1) / 2147483646;
     };
+}
+
+// Ash Ketchum-Inspired Avatar Renderer (changes dynamically with HP ratio)
+function renderAshAvatar(hpRatio) {
+    const containerEl = document.getElementById('ash-avatar');
+    if (!containerEl) return;
+
+    let capTilt = 0;
+    let mouthPath = '<path d="M 19 30 Q 24 34 29 30" stroke="#4a2c2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    let browLeft = '<line x1="17" y1="22" x2="22" y2="23.5" stroke="#22223b" stroke-width="2" stroke-linecap="round"/>';
+    let browRight = '<line x1="26" y1="23.5" x2="31" y2="22" stroke="#22223b" stroke-width="2" stroke-linecap="round"/>';
+    let eyeLeft = '<ellipse cx="19.5" cy="25.8" rx="1.7" ry="2.2" fill="#22223b"/><circle cx="19" cy="25" r="0.65" fill="#fff"/>';
+    let eyeRight = '<ellipse cx="28.5" cy="25.8" rx="1.7" ry="2.2" fill="#22223b"/><circle cx="28" cy="25" r="0.65" fill="#fff"/>';
+    let sweatDrop = '';
+    let bandAid = '';
+    let tintFilter = 'none';
+
+    if (hpRatio <= 0.65 && hpRatio > 0.35) {
+        capTilt = -4;
+        browLeft = '<line x1="17" y1="23.5" x2="22" y2="22" stroke="#22223b" stroke-width="2" stroke-linecap="round"/>';
+        browRight = '<line x1="26" y1="22" x2="31" y2="23.5" stroke="#22223b" stroke-width="2" stroke-linecap="round"/>';
+        mouthPath = '<path d="M 19.5 31 Q 24 29.5 28.5 31" stroke="#4a2c2a" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
+        sweatDrop = '<path d="M 33 21 Q 35.2 24.5 33 26.5 Q 30.8 24.5 33 21 Z" fill="#4cc9f0"/>';
+    } else if (hpRatio <= 0.35 && hpRatio > 0.15) {
+        capTilt = -8;
+        tintFilter = 'saturate(0.88)';
+        browLeft = '<line x1="17" y1="24" x2="22" y2="21.5" stroke="#22223b" stroke-width="2.2" stroke-linecap="round"/>';
+        browRight = '<line x1="26" y1="21.5" x2="31" y2="24" stroke="#22223b" stroke-width="2.2" stroke-linecap="round"/>';
+        eyeLeft = '<path d="M 17.5 26 L 21.5 26" stroke="#22223b" stroke-width="2.2" stroke-linecap="round"/>';
+        eyeRight = '<path d="M 26.5 26 L 30.5 26" stroke="#22223b" stroke-width="2.2" stroke-linecap="round"/>';
+        mouthPath = '<path d="M 19 32.5 Q 24 29 29 32.5" stroke="#4a2c2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+        sweatDrop = '<path d="M 33.5 20 Q 36 24 33.5 26.5 Q 31 24 33.5 20 Z" fill="#4cc9f0"/>';
+        bandAid = '<rect x="15.5" y="28" width="5.5" height="2.4" rx="1" transform="rotate(-12 18 29)" fill="#f4a261"/>';
+    } else if (hpRatio <= 0.15) {
+        capTilt = -12;
+        tintFilter = 'grayscale(0.35) contrast(1.06)';
+        browLeft = '<line x1="17" y1="24.5" x2="22" y2="22" stroke="#22223b" stroke-width="2.2" stroke-linecap="round"/>';
+        browRight = '<line x1="26" y1="22" x2="31" y2="24.5" stroke="#22223b" stroke-width="2.2" stroke-linecap="round"/>';
+        eyeLeft = '<path d="M 17.5 24.5 L 21 27.5 M 21 24.5 L 17.5 27.5" stroke="#22223b" stroke-width="1.8" stroke-linecap="round"/>';
+        eyeRight = '<path d="M 27 24.5 L 30.5 27.5 M 30.5 24.5 L 27 27.5" stroke="#22223b" stroke-width="1.8" stroke-linecap="round"/>';
+        mouthPath = '<path d="M 19.5 32.5 Q 24 30 28.5 32.5" stroke="#4a2c2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+        sweatDrop = '<path d="M 14 21 Q 16.5 25 14 27.5 Q 11.5 25 14 21 Z" fill="#4cc9f0"/><path d="M 34 21 Q 36.2 24.5 34 26.5 Q 31.8 24.5 34 21 Z" fill="#4cc9f0"/>';
+        bandAid = '<rect x="15.5" y="28" width="5.5" height="2.4" rx="1" transform="rotate(-12 18 29)" fill="#f4a261"/><rect x="27" y="28.5" width="5" height="2.2" rx="1" transform="rotate(12 29.5 29.5)" fill="#f4a261"/>';
+    }
+
+    containerEl.innerHTML = `
+        <svg viewBox="0 0 48 48" style="filter:${tintFilter};">
+            <!-- Blue jacket shoulders & white collar -->
+            <path d="M 8 47 Q 10 37 24 37 Q 38 37 40 47 Z" fill="#2563eb"/>
+            <path d="M 18 37 L 24 44 L 30 37" fill="#ffffff"/>
+            <path d="M 13 39 L 15 47 M 35 39 L 33 47" stroke="#f8fafc" stroke-width="2"/>
+
+            <!-- Dark spiky hair back/sides -->
+            <path d="M 11 23 L 9 18 L 13 17 L 12 12 L 17 14 L 24 10 L 31 14 L 36 12 L 35 17 L 39 18 L 37 23 Z" fill="#1e1b4b"/>
+
+            <!-- Face -->
+            <rect x="14.5" y="18" width="19" height="16.5" rx="7.5" fill="#fde2c4"/>
+
+            <!-- Ash Z-cheek marks -->
+            <path d="M 15.5 27.5 L 17.2 28.3 L 15.5 29.1" stroke="#334155" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M 32.5 27.5 L 30.8 28.3 L 32.5 29.1" stroke="#334155" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+
+            ${browLeft}
+            ${browRight}
+            ${eyeLeft}
+            ${eyeRight}
+            ${mouthPath}
+            ${sweatDrop}
+            ${bandAid}
+
+            <!-- Red & White Ash Cap with Green Emblem -->
+            <g transform="rotate(${capTilt} 24 15)">
+                <path d="M 12.5 17.5 Q 13 7.5 24 7.5 Q 35 7.5 35.5 17.5 Z" fill="#ef4444"/>
+                <path d="M 12.5 16.5 L 35.5 16.5 L 35.5 19 L 12.5 19 Z" fill="#ffffff"/>
+                <path d="M 24 9.5 L 28.5 13 L 24 16.2 L 19.5 13 Z" fill="#10b981"/>
+                <path d="M 24 15.5 L 40.5 16.8 L 35.5 18.8 L 24 18 Z" fill="#ef4444"/>
+            </g>
+        </svg>
+    `;
 }
 
 // Web Audio API Synthesizer
@@ -967,9 +1084,9 @@ const state = {
     },
     speedBuffTimer: 0,
     weapons: {
-        active: 'rifle', // 'rifle' | 'pistol40' | 'bat'
+        active: 'rifle',
         lastGun: 'rifle',
-        owned: { rifle: true, pistol40: false, bat: false }, // Bat is now buyable!
+        owned: { rifle: true, pistol40: false, bat: false },
         mods: {
             rifle: { autoUnlocked: false, autoEnabled: false, magTier: 'std' },
             pistol40: { autoUnlocked: false, autoEnabled: false, magTier: 'std' }
@@ -1051,9 +1168,12 @@ function getFireCooldownForWeapon(wKey) {
 
 function syncHUD() {
     const activeSlot = state.weapons.active;
+    const hpRatio = Math.max(0, Math.min(1, state.hp / Math.max(1, state.maxHp)));
+
+    renderAshAvatar(hpRatio);
 
     document.getElementById('hp-label').innerText = `LV.${state.level} • HP ${Math.ceil(state.hp)}/${state.maxHp}`;
-    document.getElementById('hp-bar').style.width = `${Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100))}%`;
+    document.getElementById('hp-bar').style.width = `${hpRatio * 100}%`;
 
     const prevLevelXp = (state.level - 1) * state.xpPerLevel;
     const xpProgress = Math.max(0, Math.min(100, ((state.score - prevLevelXp) / state.xpPerLevel) * 100));
@@ -1094,7 +1214,7 @@ function syncHUD() {
 const container = document.getElementById('canvas-container');
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#ffeef8');
-scene.fog = new THREE.FogExp2('#ffeef8', 0.0085);
+scene.fog = new THREE.FogExp2('#f7e3ef', 0.0042);
 
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
 camera.rotation.order = 'YXZ';
@@ -1126,17 +1246,17 @@ scene.add(dirLight);
 const townGroup = new THREE.Group();
 scene.add(townGroup);
 
-// Expanded Ground & Road Network
+// Expansive Ground & Road Network
 const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(190, 190),
-    new THREE.MeshLambertMaterial({ color: '#f3e1e8' })
+    new THREE.PlaneGeometry(460, 460),
+    new THREE.MeshLambertMaterial({ color: '#ead6e2' })
 );
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 townGroup.add(ground);
 
-const roadMat = new THREE.MeshLambertMaterial({ color: '#d3c2cd' });
-const sideRoadMat = new THREE.MeshLambertMaterial({ color: '#dfd0da' });
+const roadMat = new THREE.MeshLambertMaterial({ color: '#cbb8c5' });
+const sideRoadMat = new THREE.MeshLambertMaterial({ color: '#dac8d4' });
 const plazaMat = new THREE.MeshLambertMaterial({ color: '#ffe5ec' });
 
 const centerPlaza = new THREE.Mesh(new THREE.CircleGeometry(11, 24), plazaMat);
@@ -1145,25 +1265,25 @@ centerPlaza.position.set(0, 0.015, 0);
 centerPlaza.receiveShadow = true;
 townGroup.add(centerPlaza);
 
-const mainRoadNS = new THREE.Mesh(new THREE.PlaneGeometry(18, 170), roadMat);
+const mainRoadNS = new THREE.Mesh(new THREE.PlaneGeometry(18, 420), roadMat);
 mainRoadNS.rotation.x = -Math.PI / 2;
 mainRoadNS.position.y = 0.01;
 mainRoadNS.receiveShadow = true;
 townGroup.add(mainRoadNS);
 
-const mainRoadEW = new THREE.Mesh(new THREE.PlaneGeometry(170, 18), roadMat);
+const mainRoadEW = new THREE.Mesh(new THREE.PlaneGeometry(420, 18), roadMat);
 mainRoadEW.rotation.x = -Math.PI / 2;
 mainRoadEW.position.y = 0.01;
 mainRoadEW.receiveShadow = true;
 townGroup.add(mainRoadEW);
 
-const avenueNorth = new THREE.Mesh(new THREE.PlaneGeometry(160, 11), sideRoadMat);
+const avenueNorth = new THREE.Mesh(new THREE.PlaneGeometry(400, 11), sideRoadMat);
 avenueNorth.rotation.x = -Math.PI / 2;
 avenueNorth.position.set(0, 0.008, -48);
 avenueNorth.receiveShadow = true;
 townGroup.add(avenueNorth);
 
-const avenueSouth = new THREE.Mesh(new THREE.PlaneGeometry(160, 11), sideRoadMat);
+const avenueSouth = new THREE.Mesh(new THREE.PlaneGeometry(400, 11), sideRoadMat);
 avenueSouth.rotation.x = -Math.PI / 2;
 avenueSouth.position.set(0, 0.008, 48);
 avenueSouth.receiveShadow = true;
@@ -1203,35 +1323,68 @@ function addWallSegment(cx, cz, width, depth, height, color, castShadow = true) 
     return mesh;
 }
 
-function addTokyoBlockDetails(x, z, w, d, h, upperColor, trimColor) {
-    const upperW = Math.max(5, w * 0.74);
-    const upperD = Math.max(5, d * 0.74);
-    const upperH = 2.8;
+// Skyscraper Tower & Window Grid Builder
+function addSkyscraperTower(x, z, w, d, baseTopY, towerH, towerColor, windowColor = '#fff3b0', spireColor = '#ff477e') {
+    const group = new THREE.Group();
+    group.position.set(x, baseTopY, z);
 
-    const upper = new THREE.Mesh(
-        new THREE.BoxGeometry(upperW, upperH, upperD),
-        new THREE.MeshLambertMaterial({ color: upperColor })
+    const body = new THREE.Mesh(
+        new THREE.BoxGeometry(w, towerH, d),
+        new THREE.MeshLambertMaterial({ color: towerColor })
     );
-    upper.position.set(x, h + 0.55 + upperH / 2, z);
-    upper.castShadow = true;
-    townGroup.add(upper);
+    body.position.y = towerH / 2;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    group.add(body);
 
-    const ac = new THREE.Mesh(
-        new THREE.BoxGeometry(1.6, 1.1, 1.2),
-        new THREE.MeshLambertMaterial({ color: '#adb5bd' })
-    );
-    ac.position.set(x + upperW * 0.25, h + 0.55 + upperH + 0.55, z - upperD * 0.2);
-    townGroup.add(ac);
+    const winMat = new THREE.MeshBasicMaterial({ color: windowColor });
+    const rows = Math.max(3, Math.floor(towerH / 2.6));
+    const colsX = Math.max(2, Math.floor(w / 2.4));
+    const colsZ = Math.max(2, Math.floor(d / 2.4));
 
-    const band = new THREE.Mesh(
-        new THREE.BoxGeometry(w + 0.24, 0.3, d + 0.24),
-        new THREE.MeshLambertMaterial({ color: trimColor })
+    for (let r = 0; r < rows; r++) {
+        const wy = 1.6 + r * ((towerH - 2.4) / rows);
+        for (let c = 0; c < colsX; c++) {
+            const wx = -w * 0.36 + (c / Math.max(1, colsX - 1)) * (w * 0.72);
+            const winFront = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.15), winMat);
+            winFront.position.set(wx, wy, d / 2 + 0.04);
+            const winBack = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.15), winMat);
+            winBack.position.set(wx, wy, -d / 2 - 0.04);
+            winBack.rotation.y = Math.PI;
+            group.add(winFront, winBack);
+        }
+        for (let c = 0; c < colsZ; c++) {
+            const wz = -d * 0.36 + (c / Math.max(1, colsZ - 1)) * (d * 0.72);
+            const winRight = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.15), winMat);
+            winRight.position.set(w / 2 + 0.04, wy, wz);
+            winRight.rotation.y = Math.PI / 2;
+            const winLeft = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.15), winMat);
+            winLeft.position.set(-w / 2 - 0.04, wy, wz);
+            winLeft.rotation.y = -Math.PI / 2;
+            group.add(winRight, winLeft);
+        }
+    }
+
+    const crown = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.4, 0.55, d + 0.4),
+        new THREE.MeshLambertMaterial({ color: spireColor })
     );
-    band.position.set(x, h + 0.15, z);
-    townGroup.add(band);
+    crown.position.y = towerH + 0.25;
+    group.add(crown);
+
+    if (towerH >= 10) {
+        const spire = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.12, 0.35, 3.6, 8),
+            new THREE.MeshLambertMaterial({ color: '#e2e8f0' })
+        );
+        spire.position.y = towerH + 2.2;
+        group.add(spire);
+    }
+
+    townGroup.add(group);
 }
 
-// Walkable building with non-overlapping doors & generous clearance
+// Skyscraper-Style Walkable Interior Building
 function createWalkableInteriorBuilding(opts) {
     const {
         name,
@@ -1239,12 +1392,13 @@ function createWalkableInteriorBuilding(opts) {
         z,
         w,
         d,
-        h = 6.0,
+        h = 6.4,
         wallColor = '#fff3e0',
         floorColor = '#ffedd8',
         roofColor = '#ff8fab',
         accentColor = '#ff7597',
-        upperColor = '#f8edeb',
+        towerColor = '#d8e2dc',
+        towerH = 11,
         openings = [{ side: 'south', center: 0, width: 4.8 }],
         props = [],
         decorBuilder = null
@@ -1332,7 +1486,7 @@ function createWalkableInteriorBuilding(opts) {
     roof.castShadow = true;
     townGroup.add(roof);
 
-    addTokyoBlockDetails(x, z, w, d, h, upperColor, accentColor);
+    addSkyscraperTower(x, z, w * 0.72, d * 0.72, h + 0.7, towerH, towerColor, '#fff3b0', accentColor);
 
     const southOp = openings.find(o => o.side === 'south');
     if (southOp) {
@@ -1595,7 +1749,6 @@ function buildEpidemicStreetClutter(seed) {
         }
     });
 
-    // Scattered debris & fallen cherry blossom leaves across streets
     for (let i = 0; i < 160; i++) {
         const lx = (rng() - 0.5) * 136;
         const lz = (rng() - 0.5) * 136;
@@ -1622,20 +1775,20 @@ function buildEpidemicStreetClutter(seed) {
     }
 }
 
-// Larger Tokyo Buildings arranged so no store door opens onto the back of another building
-// 1. Konbini at (-30, -24): doors on SOUTH (facing road) & EAST (facing plaza corridor)
+// Skyscraper-Crowned Tokyo Buildings (no store door opens into the back of another building)
 createWalkableInteriorBuilding({
     name: '🏪 CHIBI KONBINI [PRESS E TO SHOP]',
     x: -30,
     z: -24,
     w: 22,
     d: 19,
-    h: 6.2,
+    h: 6.4,
     wallColor: '#e8f5e9',
     floorColor: '#f1faee',
     roofColor: '#74c69d',
     accentColor: '#40916c',
-    upperColor: '#d8f3dc',
+    towerColor: '#b7e4c7',
+    towerH: 15,
     openings: [
         { side: 'south', center: 0, width: 5.0 },
         { side: 'east', center: 0, width: 4.4 }
@@ -1652,19 +1805,19 @@ createWalkableInteriorBuilding({
     }
 });
 
-// 2. Matcha Sweet Café at (30, -24): doors on SOUTH (facing road) & WEST (facing plaza corridor)
 createWalkableInteriorBuilding({
     name: '🍵 MATCHA SWEET CAFÉ',
     x: 30,
     z: -24,
     w: 22,
     d: 19,
-    h: 6.2,
+    h: 6.4,
     wallColor: '#fff3e0',
     floorColor: '#ffedd8',
     roofColor: '#ffb74d',
     accentColor: '#fb8500',
-    upperColor: '#ffe8cc',
+    towerColor: '#ffe5b4',
+    towerH: 13,
     openings: [
         { side: 'south', center: 0, width: 5.0 },
         { side: 'west', center: 0, width: 4.4 }
@@ -1681,19 +1834,19 @@ createWalkableInteriorBuilding({
     }
 });
 
-// 3. Kawaii Arcade at (-30, 26): doors on NORTH (facing road) & EAST (facing plaza corridor)
 createWalkableInteriorBuilding({
     name: '🕹️ KAWAII ARCADE',
     x: -30,
     z: 26,
     w: 22,
     d: 19,
-    h: 6.2,
+    h: 6.4,
     wallColor: '#f3e5f5',
     floorColor: '#ede7f6',
     roofColor: '#ba68c8',
     accentColor: '#9d4edd',
-    upperColor: '#e9d8fd',
+    towerColor: '#dec9e9',
+    towerH: 16,
     openings: [
         { side: 'north', center: 0, width: 5.0 },
         { side: 'east', center: 0, width: 4.4 }
@@ -1705,19 +1858,19 @@ createWalkableInteriorBuilding({
     ]
 });
 
-// 4. Manga Lounge at (0, -56): clear standalone building with NORTH/SOUTH openings
 createWalkableInteriorBuilding({
     name: '📚 MANGA LOUNGE',
     x: 0,
     z: -56,
     w: 22,
     d: 16,
-    h: 6.0,
+    h: 6.2,
     wallColor: '#fce4ec',
     floorColor: '#fff0f6',
     roofColor: '#f06292',
     accentColor: '#ff477e',
-    upperColor: '#fadde1',
+    towerColor: '#f8bbd0',
+    towerH: 14,
     openings: [
         { side: 'south', center: 0, width: 5.0 }
     ],
@@ -1727,19 +1880,19 @@ createWalkableInteriorBuilding({
     ]
 });
 
-// 5. Gun Shop at (30, 26): doors on NORTH (facing road) & WEST (facing plaza corridor)
 createWalkableInteriorBuilding({
     name: '🔫 TACTICAL GUN SHOP [PRESS E TO BUY]',
     x: 30,
     z: 26,
     w: 22,
     d: 19,
-    h: 6.4,
+    h: 6.6,
     wallColor: '#e2ece9',
     floorColor: '#dfe7fd',
     roofColor: '#5c6b73',
     accentColor: '#ff477e',
-    upperColor: '#ced4da',
+    towerColor: '#adb5bd',
+    towerH: 17,
     openings: [
         { side: 'north', center: 0, width: 5.0 },
         { side: 'west', center: 0, width: 4.4 }
@@ -1773,19 +1926,69 @@ createWalkableInteriorBuilding({
     }
 });
 
-// Outer Tokyo-inspired perimeter blocks spaced well clear of doors
+// Skyscraper Blocks inside Town Bounds
 [
-    [-64, -60, 18, 15, 7.6, '#e3f2fd', '#bbdefb', '#42a5f5'],
-    [64, -60, 18, 15, 7.6, '#fffde7', '#fff9c4', '#fbc02d'],
-    [-64, 60, 18, 15, 7.6, '#e0f2f1', '#b2dfdb', '#26a69a'],
-    [64, 60, 18, 15, 7.6, '#fce4ec', '#f8bbd0', '#ec407a'],
-    [-64, 0, 16, 18, 7.2, '#ede7f6', '#d1c4e9', '#7e57c2'],
-    [64, 0, 16, 18, 7.2, '#e8f5e9', '#c8e6c9', '#66bb6a'],
-    [0, 64, 20, 14, 7.0, '#fff3e0', '#ffe0b2', '#ffa726']
-].forEach(([bx, bz, bw, bd, bh, col, upCol, trCol]) => {
+    [-64, -60, 18, 15, 7.6, '#e3f2fd', '#90caf9', 18, '#42a5f5'],
+    [64, -60, 18, 15, 7.6, '#fffde7', '#ffe082', 21, '#fbc02d'],
+    [-64, 60, 18, 15, 7.6, '#e0f2f1', '#80cbc4', 16, '#26a69a'],
+    [64, 60, 18, 15, 7.6, '#fce4ec', '#f48fb1', 22, '#ec407a'],
+    [-64, 0, 16, 18, 7.2, '#ede7f6', '#b39ddb', 19, '#7e57c2'],
+    [64, 0, 16, 18, 7.2, '#e8f5e9', '#a5d6a7', 17, '#66bb6a'],
+    [0, 64, 20, 14, 7.0, '#fff3e0', '#ffcc80', 15, '#ffa726']
+].forEach(([bx, bz, bw, bd, bh, col, twCol, twH, trCol]) => {
     addWallSegment(bx, bz, bw, bd, bh, col);
-    addTokyoBlockDetails(bx, bz, bw, bd, bh, upCol, trCol);
+    addSkyscraperTower(bx, bz, bw * 0.78, bd * 0.78, bh, twH, twCol, '#fff3b0', trCol);
 });
+
+// Surrounding Tokyo Cityscape Skyline Beyond Player Bounds (80m+)
+function buildTokyoCityscapeHorizon(seed) {
+    const rng = seededRandom(seed);
+    const skylineGroup = new THREE.Group();
+    const towerColors = ['#cbd5e1', '#b8c4d4', '#d8dee9', '#c9b8d4', '#b8cfd8', '#d8c5cf'];
+    const accentColors = ['#ff7597', '#70d6ff', '#ffd166', '#9d4edd', '#2ec4b6'];
+
+    for (let i = 0; i < 68; i++) {
+        const angle = (i / 68) * Math.PI * 2 + (rng() - 0.5) * 0.06;
+        const dist = 94 + rng() * 92;
+        const sx = Math.cos(angle) * dist;
+        const sz = Math.sin(angle) * dist;
+
+        const sw = 12 + rng() * 14;
+        const sd = 12 + rng() * 14;
+        const sh = 18 + rng() * 34;
+        const tCol = towerColors[Math.floor(rng() * towerColors.length)];
+        const aCol = accentColors[Math.floor(rng() * accentColors.length)];
+
+        const bldg = new THREE.Mesh(
+            new THREE.BoxGeometry(sw, sh, sd),
+            new THREE.MeshLambertMaterial({ color: tCol })
+        );
+        bldg.position.set(sx, sh / 2, sz);
+        bldg.rotation.y = rng() * Math.PI * 0.5;
+        skylineGroup.add(bldg);
+
+        const cap = new THREE.Mesh(
+            new THREE.BoxGeometry(sw + 0.5, 0.7, sd + 0.5),
+            new THREE.MeshLambertMaterial({ color: aCol })
+        );
+        cap.position.set(sx, sh + 0.3, sz);
+        cap.rotation.y = bldg.rotation.y;
+        skylineGroup.add(cap);
+
+        if (sh > 34) {
+            const antenna = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.14, 0.45, 5.5, 8),
+                new THREE.MeshLambertMaterial({ color: '#e2e8f0' })
+            );
+            antenna.position.set(sx, sh + 3.2, sz);
+            skylineGroup.add(antenna);
+        }
+    }
+
+    townGroup.add(skylineGroup);
+}
+
+buildTokyoCityscapeHorizon(2026);
 
 // Tactical Outdoor Cover
 createTacticalCoverBox(-11, -11, 3.0, 1.4, 1.25, '#81c784', '#ff9ebb');
@@ -1831,7 +2034,7 @@ createVendingMachine(5.0, 9.5, Math.PI, '#c77dff');
 createVendingMachine(-16, -34, Math.PI / 2, '#ff9ebb');
 createVendingMachine(16, 34, -Math.PI / 2, '#80ed99');
 
-// Randomized Sakura Trees & Fallen Petals across the larger world
+// Randomized Sakura Trees & Fallen Petals
 const treeCoords = [
     [-48, -12], [48, -12], [-48, 12], [48, 12],
     [-16, -62], [16, -62], [-16, 62], [16, 62],
@@ -1866,13 +2069,12 @@ for (let edge = -state.townBounds; edge <= state.townBounds; edge += 4) {
     registerBoxCollider(state.townBounds - 0.75, state.townBounds + 0.75, edge - 1.9, edge + 1.9, 2.0, false);
 }
 
-// First-Person ViewModel (More Realistic Chibi Rifle, .40 Pistol & Proper Baseball Bat)
+// First-Person ViewModel
 const weaponPivot = new THREE.Group();
 weaponPivot.position.set(0.34, -0.32, -0.68);
 camera.add(weaponPivot);
 scene.add(camera);
 
-// Realistic-Chibi Rifle (buttstock, pistol grip, receiver, top rail/sights, handguard, muzzle, mag & drum)
 const rifleGroup = new THREE.Group();
 const rStock = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.19, 0.32), new THREE.MeshLambertMaterial({ color: '#7f5539' }));
 rStock.position.set(0, -0.02, 0.28);
@@ -1900,7 +2102,6 @@ rDrum.visible = false;
 rifleGroup.add(rStock, rGrip, rReceiver, rTopRail, rFrontSight, rHandguard, rBarrel, rMag, rDrum);
 weaponPivot.add(rifleGroup);
 
-// Realistic-Chibi .40 Caliber Pistol (tapered slide, ejection port/sights, frame, checkered grip, mag & drum)
 const pistolGroup = new THREE.Group();
 pistolGroup.visible = false;
 const pFrame = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.07, 0.36), new THREE.MeshLambertMaterial({ color: '#495057' }));
@@ -1925,7 +2126,6 @@ pDrum.visible = false;
 pistolGroup.add(pFrame, pSlide, pBarrel, pSightF, pGrip, pMag, pDrum);
 weaponPivot.add(pistolGroup);
 
-// Realistic Baseball Bat Model (knob, thin handle, tape wrap, smooth taper & wide hitting barrel)
 const batGroup = new THREE.Group();
 batGroup.visible = false;
 const batKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.045, 0.03, 10), new THREE.MeshLambertMaterial({ color: '#2b2d42' }));
@@ -1996,7 +2196,6 @@ function createChibiZombieMesh(archetype, rng) {
     hair.position.set(0, 2.1, 0);
     zombie.add(hair);
 
-    // Optional randomized chibi hat/cap/horn
     if (rng() > 0.55) {
         const cap = new THREE.Mesh(
             new THREE.BoxGeometry(1.1, 0.22, 1.1),
@@ -2367,7 +2566,7 @@ function addScoreAndXP(points) {
     syncHUD();
 }
 
-// Store System (Higher gun & mod costs/levels + buyable Baseball Bat)
+// Store System
 function getShopCatalog(type) {
     if (type === 'konbini') {
         const barPrice = getProteinBarPrice();
@@ -2607,6 +2806,7 @@ function closeShop() {
 }
 
 document.getElementById('close-shop-btn').addEventListener('click', closeShop);
+document.getElementById('close-shop-x').addEventListener('click', closeShop);
 
 function useHealthProteinBar() {
     if (state.inventory.proteinBars <= 0) return;
@@ -2705,7 +2905,6 @@ function toggleFireMode() {
     syncHUD();
 }
 
-// Regular quick melee (V / F) vs Bat swing (Slot 3 or left-click with Bat equipped)
 function performMeleeStrike(isBat) {
     if (!isLocked || state.gameOver || state.shopOpen) return;
     if (state.player.meleeCooldown > 0) return;
@@ -2757,11 +2956,6 @@ function performMeleeStrike(isBat) {
 
 window.addEventListener('keydown', (e) => {
     state.keys[e.code] = true;
-
-    if (e.code === 'Escape' && state.shopOpen) {
-        closeShop();
-        return;
-    }
 
     if (state.shopOpen) return;
 
@@ -3000,7 +3194,7 @@ function getNearbyStoreStation() {
 function updateCurrentZoneAndPrompts() {
     const px = state.player.pos.x;
     const pz = state.player.pos.z;
-    let zoneName = '🌸 TOKYO CHERRY BLOSSOM STREETS';
+    let zoneName = '🌸 TOKYO SKYSCRAPER DISTRICT';
 
     for (let i = 0; i < state.zones.length; i++) {
         const z = state.zones[i];
@@ -3226,7 +3420,6 @@ function animate() {
             gunRecoil = Math.max(0, gunRecoil - 1.3 * dt);
         }
 
-        // Bat swing sweeps horizontally across in front of the player; regular melee jabs forward
         let meleeOffsetX = 0;
         let meleeOffsetZ = 0;
         let meleeRotX = 0;
