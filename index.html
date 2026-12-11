@@ -11,8 +11,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xombie Boogie!</title>
-    <meta name="description"
-        content="Xombie Boogie! - A thrilling zombie shooter experience!" />
+    <meta name="description" content="Xombie Boogie! - A thrilling zombie shooter experience!" />
     <meta name="author" content="D474designs" />
     <meta name="keywords"
         content="xombie boogie, xombie, boogie, monster bash, monster mash, zombies, shooter, fps, shooter looter, free, online, free game, free online fps, free fps, gamecube, nintendo, psp, emulator, gameboy, playstation, x box, xbox, microsoft, sony, pokemon, tokyo, japan, nipon, kyoto, anime, manga, matcha, energy drinks, protein bars, food, city, cityscape, fun, fun game, no download necessary, no download, save, load, save progress, call of duty zombies, call of duty, counter strike, counter-strike, valve, half life, csgo, cod, pubg, fortnite, services, audio, video, marketing, commercials, photography, editing, promotion, promos, photo edits, photo editing, 3d, vfx, animation, bluetooth, radar, device finder, wireless, technology, innovation, d474, d474media, d474designs, d474th3d357r0y3r, games, video games, free games, online games, browser games, free game, game, miniclip, ugotgames, you got games, yougotgames, flash games, flash, data the destroyer, money, income, passive income, referrals, refer, referrer, ads, links, work from home, steady income, start your own business, graphic design, seo, get paid, job, internet, advertisement, rich, dollars, work, daily, every day, get paid everyday, thathill, emoneyspace, grind, collect, collect money, collect money from home, influencer, how to make money as an influencer, how to create a passive income, part-time job, part time, part time job, how to start a business from home, how to start a business, media company, online media, original content, representation, agent, online media company, promotion, get noticed, post ads, professional, professional advertisement service, professional advertisement firm, ad firm, advertisement firm, promotion firm, go viral, viral promotion, viral promotion firm, media firm, media agency, mass media, worldwide, global, world wide, world-wide advertisement, global advertisement, social media advertisement, social media promotion, social, instagram, facebook, snapchat, tumblr, wordpress, blog, vlog, youtube, youtube channel, youtube channel promotion, youtube channel advertisement, grow my youtube, grow my youtube channel, grow my social media, grow my instagram, datadesigns, datamedia, data, designer, design, designs, sound engineer, sound engineering, audio production, graphics, dj, dj data, dj d474, photo, video work, videography, choreography, director, directing, acting, actor, writer, ghost writer, musician, artist, production, producer, beats, beat, rap, concert, rave, d474forex, that hill" />
@@ -813,19 +812,21 @@
             <div class="screen-box">
                 <span class="tag-chibi">🌸 TOKYO SKYSCRAPER DISTRICT 🌸</span>
                 <h1>CHIBI ZOMBIE BASH!</h1>
-                <p>Defend the neon Tokyo district with caliber-specific firearms (.22, 5.56, .40, & .500 Chrome
-                    Revolver), custom upgrades, protein bars, energy drinks, matcha regen, manga XP, and physics debris.</p>
+                <p>Defend the neon Tokyo district with caliber-specific firearms (.22, 5.56, & .40), custom upgrades,
+                    protein bars, energy drinks, matcha regen, manga XP, and physics debris.</p>
 
                 <div class="controls-info">
-                    <div><span class="key-badge">1</span> .22 Rifle  |  <span class="key-badge">2</span> 5.56 Rifle  | 
-                        <span class="key-badge">3</span> .40 Pistol  |  <span class="key-badge">4</span> .500 Revolver  | 
-                        <span class="key-badge">5</span> Bat</div>
-                    <div><span class="key-badge">H</span> Protein Bar  |  <span class="key-badge">J</span> Energy Drink
-                         |  <span class="key-badge">K</span> Matcha Regen  |  <span class="key-badge">L</span> Read
+                    <div><span class="key-badge">1</span> .22 Rifle | <span class="key-badge">2</span> 5.56 Rifle |
+                        <span class="key-badge">3</span> .40 Pistol | <span class="key-badge">4</span> .500 Revolver |
+                        <span class="key-badge">5</span> Bat
+                    </div>
+                    <div><span class="key-badge">H</span> Protein Bar | <span class="key-badge">J</span> Energy Drink
+                        | <span class="key-badge">K</span> Matcha Regen | <span class="key-badge">L</span> Read
                         Manga</div>
-                    <div><span class="key-badge">T</span> Auto/Semi  |  <span class="key-badge">R</span> Reload  | 
-                        <span class="key-badge">V</span>/<span class="key-badge">F</span> Melee  | 
-                        <span class="key-badge">E</span> Shop  |  <span class="key-badge">F5</span> Quick Save</div>
+                    <div><span class="key-badge">T</span> Auto/Semi | <span class="key-badge">R</span> Reload |
+                        <span class="key-badge">V</span>/<span class="key-badge">F</span> Melee |
+                        <span class="key-badge">E</span> Shop | <span class="key-badge">F5</span> Quick Save
+                    </div>
                 </div>
 
                 <div class="btn-row">
@@ -1163,7 +1164,7 @@
                 icon: '🔫',
                 baseDamage: 1.0,
                 heavyBarrelBonus: 0.35,
-                mags: { std: 20, ext: 35, drum: 60 },
+                mags: { std: 20, ext: 45, drum: 100 },
                 baseCooldown: 215,
                 autoCooldown: 115,
                 bulletSpeed: 1.05
@@ -1317,7 +1318,7 @@
         }
 
         function getMatchaPrice() {
-            return 35 + state.inventory.matchaBought * 15;
+            return 70 + state.inventory.matchaBought * 30;
         }
 
         function getMangaPrice() {
@@ -1422,6 +1423,7 @@
                 document.getElementById('weapon-icon').innerText = def.icon;
                 if (!state.weapons.isReloading) {
                     document.getElementById('ammo-display').innerText = `${state.weapons.ammo[activeSlot]} | ${reserve} ${def.ammoLabel}`;
+                    if (typeof updateR556ScopeAmmoCounter === 'function') updateR556ScopeAmmoCounter();
                 }
                 const modeStr = mods.autoUnlocked ? (mods.autoEnabled ? 'AUTO [T]' : 'SEMI [T]') : 'SEMI';
                 const magTag = mods.magTier === 'drum' ? 'DRUM' : mods.magTier === 'ext' ? 'EXT' : 'STD';
@@ -2385,6 +2387,36 @@
         r556Optic.position.set(0, 0.155, -0.06);
         const r556OpticLens = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.062, 0.21), new THREE.MeshBasicMaterial({ color: '#38bdf8' }));
         r556OpticLens.position.set(0, 0.155, -0.06);
+
+        // 5.56 Scope-Mounted Digital Ammo Counter
+        const r556ScopeCanvas = document.createElement('canvas');
+        r556ScopeCanvas.width = 128;
+        r556ScopeCanvas.height = 64;
+        const r556ScopeCtx = r556ScopeCanvas.getContext('2d');
+        const r556ScopeTex = new THREE.CanvasTexture(r556ScopeCanvas);
+        const r556ScopeDisplay = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.068, 0.036),
+            new THREE.MeshBasicMaterial({ map: r556ScopeTex, side: THREE.DoubleSide })
+        );
+        r556ScopeDisplay.position.set(0, 0.208, -0.06);
+        r556ScopeDisplay.rotation.x = -Math.PI / 2;
+
+        function updateR556ScopeAmmoCounter() {
+            const magCount = state.weapons.ammo.rifle556;
+            const resCount = state.weapons.ammoReserve.rifle_556;
+            r556ScopeCtx.fillStyle = '#07131f';
+            r556ScopeCtx.fillRect(0, 0, 128, 64);
+            r556ScopeCtx.strokeStyle = '#38bdf8';
+            r556ScopeCtx.lineWidth = 4;
+            r556ScopeCtx.strokeRect(2, 2, 124, 60);
+            r556ScopeCtx.fillStyle = magCount > 0 ? '#38bdf8' : '#ff477e';
+            r556ScopeCtx.font = 'bold 26px monospace';
+            r556ScopeCtx.textAlign = 'center';
+            r556ScopeCtx.textBaseline = 'middle';
+            r556ScopeCtx.fillText(state.weapons.isReloading ? 'RLD' : `${magCount}/${resCount}`, 64, 33);
+            r556ScopeTex.needsUpdate = true;
+        }
+        updateR556ScopeAmmoCounter();
         const r556Handguard = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.14, 0.36), new THREE.MeshLambertMaterial({ color: '#475569' }));
         r556Handguard.position.set(0, 0.025, -0.4);
         const r556Barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.28, 10), new THREE.MeshLambertMaterial({ color: '#0f172a' }));
@@ -2401,7 +2433,7 @@
         r556Drum.rotation.z = Math.PI / 2;
         r556Drum.position.set(0, -0.17, -0.15);
         r556Drum.visible = false;
-        rifle556Group.add(r556Stock, r556Grip, r556Receiver, r556Optic, r556OpticLens, r556Handguard, r556Barrel, r556HeavyShroud, r556Mag, r556Drum);
+        rifle556Group.add(r556Stock, r556Grip, r556Receiver, r556Optic, r556OpticLens, r556ScopeDisplay, r556Handguard, r556Barrel, r556HeavyShroud, r556Mag, r556Drum);
         weaponPivot.add(rifle556Group);
 
         // [3] .40 Cal Sidearm
@@ -3137,7 +3169,7 @@
                 return [
                     {
                         id: 'protein_bar',
-                        title: '🍫 Abba Zabba Protein Bar',
+                        title: '🍫 Checkerboard Protein Bar',
                         desc: `Restores +35 HP & raises Max HP by +5. Price rises each buy (Bought: ${state.inventory.barsBought}).`,
                         cost: barPrice,
                         reqLevel: 1,
@@ -3166,7 +3198,7 @@
                     {
                         id: 'buy_matcha',
                         title: '🍵 Ceremonial Matcha Cup [K]',
-                        desc: 'Adds gentle regenerative health (+3 HP/sec for 10s = +30 HP total) without over-healing past max HP.',
+                        desc: 'Adds gentle regenerative health (+3 HP/sec for 20s = +60 HP total) without over-healing past max HP.',
                         cost: matchaPrice,
                         reqLevel: 1,
                         action: () => {
@@ -3285,8 +3317,8 @@
                     },
                     {
                         id: 'rifle_ext_mag',
-                        title: '📦 .22 Rifle: Extended Mag (35)',
-                        desc: 'Upgrades .22 Chibi Carbine magazine capacity from 20 to 35 rounds.',
+                        title: '📦 .22 Rifle: Extended Mag (45)',
+                        desc: 'Upgrades .22 Chibi Carbine magazine capacity from 20 to 45 rounds.',
                         cost: 125,
                         reqLevel: 3,
                         owned: rMods.magTier === 'ext' || rMods.magTier === 'drum',
@@ -3314,8 +3346,8 @@
                     },
                     {
                         id: 'rifle_drum_mag',
-                        title: '🥁 .22 Rifle: Drum Mag (60)',
-                        desc: 'Heavy 60-round drum magazine capacity for the .22 Chibi Carbine.',
+                        title: '🥁 .22 Rifle: Drum Mag (100)',
+                        desc: 'Heavy 100-round drum magazine capacity for the .22 Chibi Carbine.',
                         cost: 220,
                         reqLevel: 6,
                         owned: rMods.magTier === 'drum',
@@ -3662,7 +3694,7 @@
         function useMatchaTea() {
             if (state.inventory.matchaTeas <= 0) return;
             state.inventory.matchaTeas--;
-            state.matchaRegenTimer += 10.0;
+            state.matchaRegenTimer += 20.0;
             playSound('heal');
             spawnFloatingText('MATCHA REGEN (+3 HP/s) 🍵', window.innerWidth / 2, window.innerHeight / 2 - 25, '#40916c');
             syncHUD();
@@ -4294,6 +4326,7 @@
             state.weapons.isReloading = true;
             playSound('reload');
             document.getElementById('ammo-display').innerText = `RELOADING...`;
+            if (typeof updateR556ScopeAmmoCounter === 'function') updateR556ScopeAmmoCounter();
 
             const isRevolver = wKey === 'revolver500';
             const hasSpeedLoader = isRevolver && Boolean(state.weapons.mods.revolver500.speedLoader);
@@ -4782,7 +4815,7 @@
                     } else if (dr.kind === 'protein_bar') {
                         state.inventory.proteinBars += dr.amount;
                         playSound('heal');
-                        spawnFloatingText('+1 ABBA ZABBA BAR 🍫', window.innerWidth / 2, window.innerHeight / 2 - 35, '#d97706');
+                        spawnFloatingText('+1 CHECKERBOARD BAR 🍫', window.innerWidth / 2, window.innerHeight / 2 - 35, '#d97706');
                     } else if (dr.kind === 'energy_drink') {
                         state.inventory.energyDrinks += dr.amount;
                         playSound('heal');
