@@ -383,7 +383,7 @@
             border: 6px solid #ff9ebb;
             border-radius: 28px;
             padding: 22px 26px;
-            max-width: 720px;
+            max-width: 740px;
             width: 100%;
             max-height: 86vh;
             overflow-y: auto;
@@ -446,7 +446,7 @@
 
         .shop-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
             gap: 12px;
         }
 
@@ -540,7 +540,7 @@
             border-radius: 32px;
             padding: 24px 34px;
             box-shadow: 0 12px 0 #ff7597, 0 18px 36px rgba(0, 0, 0, 0.28);
-            max-width: 630px;
+            max-width: 660px;
             width: 100%;
             animation: bounceIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -627,7 +627,7 @@
             margin: 10px 0 14px 0;
             text-align: left;
             border: 2px dashed #ff9ebb;
-            font-size: 12.2px;
+            font-size: 12px;
             color: #614655;
         }
 
@@ -782,9 +782,9 @@
                     <div class="hud-card ammo-box">
                         <div class="ammo-top">
                             <span id="weapon-icon">🔫</span>
-                            <span class="ammo-text" id="ammo-display">20 / 60</span>
+                            <span class="ammo-text" id="ammo-display">20 | 60 .22</span>
                         </div>
-                        <div class="weapon-sub" id="weapon-name">[1] Chibi Budget Rifle • SEMI • STD</div>
+                        <div class="weapon-sub" id="weapon-name">[1] .22 Chibi Carbine • SEMI • STD</div>
                     </div>
                 </div>
             </div>
@@ -813,26 +813,27 @@
             <div class="screen-box">
                 <span class="tag-chibi">🌸 TOKYO SKYSCRAPER DISTRICT 🌸</span>
                 <h1>CHIBI ZOMBIE BASH!</h1>
-                <p>Defend the neon Tokyo district with caliber-specific ammo, heavy barrels, Abba Zabba-style protein
-                    bars, energy drinks, matcha regen, manga XP, and physics debris.</p>
+                <p>Defend the neon Tokyo district with caliber-specific firearms (.22, 5.56, .40, & .500 Chrome
+                    Revolver), custom upgrades, protein bars, energy drinks, matcha regen, manga XP, and physics debris.</p>
 
                 <div class="controls-info">
-                    <div><span class="key-badge">1</span> Rifle (5.56)  |  <span class="key-badge">2</span> .40 Pistol
-                        (.40)  |  <span class="key-badge">3</span> Bat  |  <span class="key-badge">V</span>/<span
-                            class="key-badge">F</span> Melee</div>
-                    <div><span class="key-badge">H</span> Protein Bar  |  <span class="key-badge">J</span> Energy Drink
-                         |  <span class="key-badge">K</span> Matcha Regen  |  <span class="key-badge">L</span> Read
+                    <div><span class="key-badge">1</span> .22 Rifle  |  <span class="key-badge">2</span> 5.56 Rifle  | 
+                        <span class="key-badge">3</span> .40 Pistol  |  <span class="key-badge">4</span> .500 Revolver  | 
+                        <span class="key-badge">5</span> Bat</div>
+                    <div><span class="key-badge">H</span> Protein Bar  |  <span class="key-badge">J</span> Energy Drink
+                         |  <span class="key-badge">K</span> Matcha Regen  |  <span class="key-badge">L</span> Read
                         Manga</div>
-                    <div><span class="key-badge">T</span> Auto/Semi  |  <span class="key-badge">R</span> Reload  | 
-                        <span class="key-badge">E</span> Shop  |  <span class="key-badge">F5</span>/<span
-                            class="key-badge">F9</span> Save/Load</div>
+                    <div><span class="key-badge">T</span> Auto/Semi  |  <span class="key-badge">R</span> Reload  | 
+                        <span class="key-badge">V</span>/<span class="key-badge">F</span> Melee  | 
+                        <span class="key-badge">E</span> Shop  |  <span class="key-badge">F5</span> Quick Save</div>
                 </div>
 
                 <div class="btn-row">
                     <button class="btn" id="start-btn">PLAY NOW! 🎮</button>
                     <button class="btn btn-secondary" id="load-save-btn">LOAD SAVE 💾</button>
-                    <button class="btn btn-tertiary" id="export-save-btn">EXPORT JSON</button>
+                    <button class="btn btn-tertiary" id="download-save-btn">DOWNLOAD SAVE</button>
                 </div>
+                <input type="file" id="load-save-file-input" accept=".json,application/json" class="hidden" />
                 <div class="save-status-note" id="save-status-msg"></div>
             </div>
         </div>
@@ -871,7 +872,7 @@
     <script>
         const BEST_SCORE_KEY = 'chibi_zombie_bash_best_v6';
         const SAVE_GAME_KEY = 'chibi_zombie_bash_save_universal';
-        const SAVE_SCHEMA_VERSION = 1;
+        const SAVE_SCHEMA_VERSION = 2;
 
         function seededRandom(seed) {
             let s = seed % 2147483647;
@@ -979,12 +980,20 @@
 
             if (type === 'shoot') {
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(720, now);
-                osc.frequency.exponentialRampToValueAtTime(140, now + 0.11);
-                gain.gain.setValueAtTime(0.22, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+                osc.frequency.setValueAtTime(760, now);
+                osc.frequency.exponentialRampToValueAtTime(160, now + 0.1);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
                 osc.start(now);
-                osc.stop(now + 0.11);
+                osc.stop(now + 0.1);
+            } else if (type === 'rifle556_shoot') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(640, now);
+                osc.frequency.exponentialRampToValueAtTime(95, now + 0.15);
+                gain.gain.setValueAtTime(0.28, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.15);
             } else if (type === 'pistol_shoot') {
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(520, now);
@@ -993,6 +1002,14 @@
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
                 osc.start(now);
                 osc.stop(now + 0.14);
+            } else if (type === 'revolver_shoot') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(380, now);
+                osc.frequency.exponentialRampToValueAtTime(48, now + 0.24);
+                gain.gain.setValueAtTime(0.36, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+                osc.start(now);
+                osc.stop(now + 0.24);
             } else if (type === 'dry_fire') {
                 osc.type = 'square';
                 osc.frequency.setValueAtTime(190, now);
@@ -1140,9 +1157,9 @@
         const WEAPON_DEFS = {
             rifle: {
                 slot: '1',
-                ammoKey: 'rifle_556',
-                ammoLabel: '5.56',
-                name: 'Chibi Budget Rifle',
+                ammoKey: 'rifle_22',
+                ammoLabel: '.22',
+                name: '.22 Chibi Carbine',
                 icon: '🔫',
                 baseDamage: 1.0,
                 heavyBarrelBonus: 0.35,
@@ -1151,8 +1168,21 @@
                 autoCooldown: 115,
                 bulletSpeed: 1.05
             },
-            pistol40: {
+            rifle556: {
                 slot: '2',
+                ammoKey: 'rifle_556',
+                ammoLabel: '5.56',
+                name: '5.56 Tactical Rifle',
+                icon: '🎯',
+                baseDamage: 3.2,
+                heavyBarrelBonus: 0.85,
+                mags: { std: 25, ext: 40, drum: 65 },
+                baseCooldown: 195,
+                autoCooldown: 105,
+                bulletSpeed: 1.25
+            },
+            pistol40: {
+                slot: '3',
                 ammoKey: 'pistol_40',
                 ammoLabel: '.40',
                 name: '.40 Cal Sidearm',
@@ -1163,6 +1193,19 @@
                 baseCooldown: 265,
                 autoCooldown: 150,
                 bulletSpeed: 1.15
+            },
+            revolver500: {
+                slot: '4',
+                ammoKey: 'revolver_500',
+                ammoLabel: '.500',
+                name: '.500 Chrome Revolver',
+                icon: '🤠',
+                baseDamage: 4.8,
+                heavyBarrelBonus: 0,
+                mags: { std: 6 },
+                baseCooldown: 360,
+                autoCooldown: 210,
+                bulletSpeed: 1.32
             }
         };
 
@@ -1207,18 +1250,24 @@
             weapons: {
                 active: 'rifle',
                 lastGun: 'rifle',
-                owned: { rifle: true, pistol40: false, bat: false },
+                owned: { rifle: true, rifle556: false, pistol40: false, revolver500: false, bat: false },
                 mods: {
                     rifle: { autoUnlocked: false, autoEnabled: false, magTier: 'std', heavyBarrel: false },
-                    pistol40: { autoUnlocked: false, autoEnabled: false, magTier: 'std', heavyBarrel: false }
+                    rifle556: { autoUnlocked: false, autoEnabled: false, magTier: 'std', heavyBarrel: false },
+                    pistol40: { autoUnlocked: false, autoEnabled: false, magTier: 'std', heavyBarrel: false },
+                    revolver500: { skeletonHammer: false, speedLoader: false, spurExtension: false }
                 },
                 ammoReserve: {
-                    rifle_556: 60,
-                    pistol_40: 36
+                    rifle_22: 60,
+                    rifle_556: 0,
+                    pistol_40: 36,
+                    revolver_500: 0
                 },
                 ammo: {
                     rifle: 20,
-                    pistol40: 12
+                    rifle556: 25,
+                    pistol40: 12,
+                    revolver500: 6
                 },
                 isReloading: false
             },
@@ -1236,7 +1285,9 @@
                 lastShot: 0,
                 meleeCooldown: 0,
                 meleeAnim: 0,
-                meleeIsBat: false
+                meleeIsBat: false,
+                revolverHammerAnim: 0,
+                revolverSpurAnim: 0
             },
             townBounds: 80,
             healPad: {
@@ -1288,22 +1339,32 @@
         function getWeaponDamage(wKey) {
             const def = WEAPON_DEFS[wKey];
             const mods = state.weapons.mods[wKey];
-            return def.baseDamage + (mods.heavyBarrel ? def.heavyBarrelBonus : 0);
+            return def.baseDamage + (mods && mods.heavyBarrel ? def.heavyBarrelBonus : 0);
         }
 
         function getMaxMagForWeapon(wKey) {
             const def = WEAPON_DEFS[wKey];
+            if (wKey === 'revolver500') return def.mags.std;
             const tier = state.weapons.mods[wKey].magTier;
             return def.mags[tier] || def.mags.std;
         }
 
         function isAutoActiveForWeapon(wKey) {
             const m = state.weapons.mods[wKey];
+            if (!m) return false;
+            if (wKey === 'revolver500') return Boolean(m.spurExtension);
             return Boolean(m.autoUnlocked && m.autoEnabled);
         }
 
         function getFireCooldownForWeapon(wKey) {
             const def = WEAPON_DEFS[wKey];
+            if (wKey === 'revolver500') {
+                const m = state.weapons.mods.revolver500;
+                let cd = def.baseCooldown;
+                if (m.skeletonHammer) cd *= 0.62;
+                if (m.spurExtension) cd *= 0.85;
+                return Math.round(cd);
+            }
             return isAutoActiveForWeapon(wKey) ? def.autoCooldown : def.baseCooldown;
         }
 
@@ -1339,7 +1400,21 @@
             if (activeSlot === 'bat') {
                 document.getElementById('weapon-icon').innerText = '🏏';
                 document.getElementById('ammo-display').innerText = 'BAT';
-                document.getElementById('weapon-name').innerText = '[3] Baseball Bat • WIDE SWING & REACH';
+                document.getElementById('weapon-name').innerText = '[5] Baseball Bat • WIDE SWING & REACH';
+            } else if (activeSlot === 'revolver500') {
+                const def = WEAPON_DEFS.revolver500;
+                const mods = state.weapons.mods.revolver500;
+                const reserve = state.weapons.ammoReserve[def.ammoKey] || 0;
+                document.getElementById('weapon-icon').innerText = def.icon;
+                if (!state.weapons.isReloading) {
+                    document.getElementById('ammo-display').innerText = `${state.weapons.ammo.revolver500} | ${reserve} ${def.ammoLabel}`;
+                }
+                const modTags = [];
+                if (mods.skeletonHammer) modTags.push('SKEL-HAMMER');
+                if (mods.speedLoader) modTags.push('SPD-LOADER');
+                if (mods.spurExtension) modTags.push('SPUR-FAN');
+                const subMods = modTags.length ? modTags.join(' • ') : 'SINGLE/DOUBLE ACTION';
+                document.getElementById('weapon-name').innerText = `[${def.slot}] ${def.name} • ${subMods}`;
             } else {
                 const def = WEAPON_DEFS[activeSlot];
                 const mods = state.weapons.mods[activeSlot];
@@ -2257,12 +2332,14 @@
             registerBoxCollider(state.townBounds - 0.75, state.townBounds + 0.75, edge - 1.9, edge + 1.9, 2.0, false);
         }
 
-        // First-Person ViewModel (with Heavy Barrel upgrade visual)
+        // First-Person ViewModel (Hidden on Start Screen)
         const weaponPivot = new THREE.Group();
         weaponPivot.position.set(0.34, -0.32, -0.68);
+        weaponPivot.visible = false;
         camera.add(weaponPivot);
         scene.add(camera);
 
+        // [1] .22 Chibi Carbine
         const rifleGroup = new THREE.Group();
         const rStock = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.19, 0.32), new THREE.MeshLambertMaterial({ color: '#7f5539' }));
         rStock.position.set(0, -0.02, 0.28);
@@ -2294,6 +2371,40 @@
         rifleGroup.add(rStock, rGrip, rReceiver, rTopRail, rFrontSight, rHandguard, rBarrel, rHeavyShroud, rMag, rDrum);
         weaponPivot.add(rifleGroup);
 
+        // [2] 5.56 Tactical Rifle
+        const rifle556Group = new THREE.Group();
+        rifle556Group.visible = false;
+        const r556Stock = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.2, 0.34), new THREE.MeshLambertMaterial({ color: '#1e293b' }));
+        r556Stock.position.set(0, -0.02, 0.29);
+        const r556Grip = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.17, 0.105), new THREE.MeshLambertMaterial({ color: '#0f172a' }));
+        r556Grip.position.set(0, -0.11, 0.08);
+        r556Grip.rotation.x = -0.25;
+        const r556Receiver = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.165, 0.42), new THREE.MeshLambertMaterial({ color: '#334155' }));
+        r556Receiver.position.set(0, 0.025, -0.05);
+        const r556Optic = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.085, 0.2), new THREE.MeshLambertMaterial({ color: '#0f172a' }));
+        r556Optic.position.set(0, 0.155, -0.06);
+        const r556OpticLens = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.062, 0.21), new THREE.MeshBasicMaterial({ color: '#38bdf8' }));
+        r556OpticLens.position.set(0, 0.155, -0.06);
+        const r556Handguard = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.14, 0.36), new THREE.MeshLambertMaterial({ color: '#475569' }));
+        r556Handguard.position.set(0, 0.025, -0.4);
+        const r556Barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.28, 10), new THREE.MeshLambertMaterial({ color: '#0f172a' }));
+        r556Barrel.rotation.x = Math.PI / 2;
+        r556Barrel.position.set(0, 0.03, -0.68);
+        const r556HeavyShroud = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.3, 12), new THREE.MeshLambertMaterial({ color: '#38bdf8' }));
+        r556HeavyShroud.rotation.x = Math.PI / 2;
+        r556HeavyShroud.position.set(0, 0.03, -0.68);
+        r556HeavyShroud.visible = false;
+        const r556Mag = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.27, 0.135), new THREE.MeshLambertMaterial({ color: '#1e293b' }));
+        r556Mag.position.set(0, -0.16, -0.14);
+        r556Mag.rotation.x = 0.26;
+        const r556Drum = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.14, 14), new THREE.MeshLambertMaterial({ color: '#0f172a' }));
+        r556Drum.rotation.z = Math.PI / 2;
+        r556Drum.position.set(0, -0.17, -0.15);
+        r556Drum.visible = false;
+        rifle556Group.add(r556Stock, r556Grip, r556Receiver, r556Optic, r556OpticLens, r556Handguard, r556Barrel, r556HeavyShroud, r556Mag, r556Drum);
+        weaponPivot.add(rifle556Group);
+
+        // [3] .40 Cal Sidearm
         const pistolGroup = new THREE.Group();
         pistolGroup.visible = false;
         const pFrame = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.07, 0.36), new THREE.MeshLambertMaterial({ color: '#495057' }));
@@ -2321,6 +2432,88 @@
         pistolGroup.add(pFrame, pSlide, pBarrel, pHeavyComp, pSightF, pGrip, pMag, pDrum);
         weaponPivot.add(pistolGroup);
 
+        // [4] .500 Chrome Revolver (with Skeleton Hammer, Speed Loader & Spur Extension upgrades)
+        const revolverGroup = new THREE.Group();
+        revolverGroup.visible = false;
+        const chromeMat = new THREE.MeshStandardMaterial({ color: '#f1f5f9', metalness: 0.88, roughness: 0.16 });
+        const darkChromeMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.82, roughness: 0.22 });
+        const woodGripMat = new THREE.MeshLambertMaterial({ color: '#6b3e26' });
+
+        const r500Grip = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.24, 0.135), woodGripMat);
+        r500Grip.position.set(0, -0.11, 0.03);
+        r500Grip.rotation.x = -0.28;
+
+        const r500Frame = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.13, 0.26), chromeMat);
+        r500Frame.position.set(0, 0.045, -0.12);
+
+        const r500CylinderPivot = new THREE.Group();
+        r500CylinderPivot.position.set(0, 0.045, -0.13);
+        const r500Cylinder = new THREE.Mesh(new THREE.CylinderGeometry(0.076, 0.076, 0.15, 16), darkChromeMat);
+        r500Cylinder.rotation.x = Math.PI / 2;
+        r500CylinderPivot.add(r500Cylinder);
+
+        // Speed Loader visual ring + rear cap
+        const r500SpeedLoaderRing = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.032, 16), new THREE.MeshStandardMaterial({ color: '#ff477e', metalness: 0.65, roughness: 0.25 }));
+        r500SpeedLoaderRing.rotation.x = Math.PI / 2;
+        r500SpeedLoaderRing.position.set(0, 0, 0.068);
+        r500SpeedLoaderRing.visible = false;
+        r500CylinderPivot.add(r500SpeedLoaderRing);
+
+        const r500Barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.048, 0.38, 14), chromeMat);
+        r500Barrel.rotation.x = Math.PI / 2;
+        r500Barrel.position.set(0, 0.078, -0.42);
+
+        const r500Underlug = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.055, 0.36), chromeMat);
+        r500Underlug.position.set(0, 0.032, -0.41);
+
+        const r500TopRib = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.025, 0.4), darkChromeMat);
+        r500TopRib.position.set(0, 0.125, -0.41);
+
+        const r500FrontSight = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.04, 0.035), new THREE.MeshLambertMaterial({ color: '#ff477e' }));
+        r500FrontSight.position.set(0, 0.15, -0.58);
+
+        // Trigger (hidden/unused visually when Spur Extension is equipped)
+        const r500Trigger = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.055, 0.025), darkChromeMat);
+        r500Trigger.position.set(0, -0.035, -0.07);
+        r500Trigger.rotation.x = 0.25;
+
+        // Animated Hammer Pivot
+        const r500HammerPivot = new THREE.Group();
+        r500HammerPivot.position.set(0, 0.075, 0.01);
+
+        const r500StandardHammer = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.085, 0.045), darkChromeMat);
+        r500StandardHammer.position.set(0, 0.042, 0.015);
+        r500StandardHammer.rotation.x = -0.35;
+
+        // Skeleton Hammer upgrade mesh (open frame + lightweight gold/rose core)
+        const r500SkeletonHammer = new THREE.Group();
+        r500SkeletonHammer.visible = false;
+        const skelTop = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.022, 0.06), chromeMat);
+        skelTop.position.set(0, 0.078, 0.022);
+        const skelBack = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.075, 0.018), chromeMat);
+        skelBack.position.set(0, 0.045, 0.042);
+        const skelFront = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.075, 0.018), chromeMat);
+        skelFront.position.set(0, 0.045, 0.005);
+        const skelAccent = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.024, 0.024), new THREE.MeshStandardMaterial({ color: '#ffd166', metalness: 0.85, roughness: 0.2 }));
+        skelAccent.position.set(0, 0.046, 0.024);
+        r500SkeletonHammer.add(skelTop, skelBack, skelFront, skelAccent);
+
+        // Spur Extension upgrade mesh (extended swept thumb spur for fanning/hammer-firing)
+        const r500SpurExtension = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.026, 0.085), chromeMat);
+        r500SpurExtension.position.set(0, 0.092, 0.055);
+        r500SpurExtension.rotation.x = -0.45;
+        r500SpurExtension.visible = false;
+
+        r500HammerPivot.add(r500StandardHammer, r500SkeletonHammer, r500SpurExtension);
+
+        revolverGroup.add(
+            r500Grip, r500Frame, r500CylinderPivot,
+            r500Barrel, r500Underlug, r500TopRib, r500FrontSight,
+            r500Trigger, r500HammerPivot
+        );
+        weaponPivot.add(revolverGroup);
+
+        // [5] Baseball Bat
         const batGroup = new THREE.Group();
         batGroup.visible = false;
         const batKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.045, 0.03, 10), new THREE.MeshLambertMaterial({ color: '#2b2d42' }));
@@ -2345,13 +2538,22 @@
         viewHand.position.set(0.03, -0.1, 0.06);
         weaponPivot.add(viewHand);
 
+        // Off-hand thumb mesh used when firing the .500 Revolver via the Spur Extension
+        const spurThumbHand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), new THREE.MeshLambertMaterial({ color: '#ffe5d9' }));
+        spurThumbHand.position.set(-0.18, 0.06, 0.14);
+        spurThumbHand.visible = false;
+        weaponPivot.add(spurThumbHand);
+
         function updateWeaponModelVisuals() {
             const active = state.weapons.active;
             rifleGroup.visible = active === 'rifle';
+            rifle556Group.visible = active === 'rifle556';
             pistolGroup.visible = active === 'pistol40';
+            revolverGroup.visible = active === 'revolver500';
             batGroup.visible = active === 'bat';
 
             rHeavyShroud.visible = Boolean(state.weapons.mods.rifle.heavyBarrel);
+            r556HeavyShroud.visible = Boolean(state.weapons.mods.rifle556.heavyBarrel);
             pHeavyComp.visible = Boolean(state.weapons.mods.pistol40.heavyBarrel);
 
             const rTier = state.weapons.mods.rifle.magTier;
@@ -2360,17 +2562,30 @@
             rMag.scale.y = rTier === 'ext' ? 1.55 : 1.0;
             rMag.position.y = rTier === 'ext' ? -0.21 : -0.15;
 
+            const r556Tier = state.weapons.mods.rifle556.magTier;
+            r556Drum.visible = r556Tier === 'drum';
+            r556Mag.visible = r556Tier !== 'drum';
+            r556Mag.scale.y = r556Tier === 'ext' ? 1.55 : 1.0;
+            r556Mag.position.y = r556Tier === 'ext' ? -0.22 : -0.16;
+
             const pTier = state.weapons.mods.pistol40.magTier;
             pDrum.visible = pTier === 'drum';
             pMag.visible = pTier !== 'drum';
             pMag.scale.y = pTier === 'ext' ? 1.5 : 1.0;
             pMag.position.y = pTier === 'ext' ? -0.18 : -0.14;
+
+            const revMods = state.weapons.mods.revolver500;
+            r500StandardHammer.visible = !revMods.skeletonHammer;
+            r500SkeletonHammer.visible = Boolean(revMods.skeletonHammer);
+            r500SpeedLoaderRing.visible = Boolean(revMods.speedLoader);
+            r500SpurExtension.visible = Boolean(revMods.spurExtension);
+            spurThumbHand.visible = active === 'revolver500' && Boolean(revMods.spurExtension);
         }
 
         let gunBobTime = 0;
         let gunRecoil = 0;
 
-        // Floating World Drops (Coins, 5.56 Ammo, .40 Ammo, Abba Zabba Protein Bar, Energy Drink, Matcha, Manga)
+        // Floating World Drops (Coins, .22 Ammo, 5.56 Ammo, .40 Ammo, .500 Ammo, Protein Bar, Energy Drink, Matcha, Manga)
         function createDropMesh(kind) {
             const g = new THREE.Group();
             if (kind === 'coin') {
@@ -2380,14 +2595,24 @@
                 );
                 coin.rotation.x = Math.PI / 2;
                 g.add(coin);
-            } else if (kind === 'ammo_rifle') {
+            } else if (kind === 'ammo_rifle22') {
                 const box = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.46, 0.26, 0.3),
-                    new THREE.MeshLambertMaterial({ color: '#4ea8de' })
+                    new THREE.BoxGeometry(0.42, 0.22, 0.26),
+                    new THREE.MeshLambertMaterial({ color: '#60a5fa' })
                 );
                 const stripe = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.48, 0.07, 0.32),
-                    new THREE.MeshLambertMaterial({ color: '#ffd166' })
+                    new THREE.BoxGeometry(0.44, 0.06, 0.28),
+                    new THREE.MeshLambertMaterial({ color: '#fef08a' })
+                );
+                g.add(box, stripe);
+            } else if (kind === 'ammo_rifle556') {
+                const box = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.48, 0.28, 0.32),
+                    new THREE.MeshLambertMaterial({ color: '#0284c7' })
+                );
+                const stripe = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.5, 0.08, 0.34),
+                    new THREE.MeshLambertMaterial({ color: '#38bdf8' })
                 );
                 g.add(box, stripe);
             } else if (kind === 'ammo_pistol') {
@@ -2400,8 +2625,17 @@
                     new THREE.MeshLambertMaterial({ color: '#fff3b0' })
                 );
                 g.add(box, stripe);
+            } else if (kind === 'ammo_revolver500') {
+                const box = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.42, 0.28, 0.3),
+                    new THREE.MeshLambertMaterial({ color: '#e2e8f0' })
+                );
+                const stripe = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.44, 0.08, 0.32),
+                    new THREE.MeshLambertMaterial({ color: '#ff477e' })
+                );
+                g.add(box, stripe);
             } else if (kind === 'protein_bar') {
-                // Abba Zabba-style striped peanut-butter & white taffy bar
                 const outer = new THREE.Mesh(
                     new THREE.BoxGeometry(0.56, 0.16, 0.24),
                     new THREE.MeshLambertMaterial({ color: '#fef9c3' })
@@ -2476,18 +2710,26 @@
                 spawnWorldDrop('coin', deathPos.x + (Math.random() - 0.5) * 0.6, deathPos.z + (Math.random() - 0.5) * 0.6, coinGain);
             }
 
-            // Moderate ammo drops (not too frequent)
             const ammoRoll = Math.random();
-            if (ammoRoll < 0.24) {
-                const usePistol = state.weapons.owned.pistol40 && (state.weapons.active === 'pistol40' || Math.random() < 0.35);
-                if (usePistol) {
+            if (ammoRoll < 0.26) {
+                const active = state.weapons.active;
+                if (active === 'revolver500' && state.weapons.owned.revolver500) {
+                    spawnWorldDrop('ammo_revolver500', deathPos.x + 0.35, deathPos.z - 0.25, 6);
+                } else if (active === 'rifle556' && state.weapons.owned.rifle556) {
+                    spawnWorldDrop('ammo_rifle556', deathPos.x + 0.35, deathPos.z - 0.25, 15);
+                } else if (active === 'pistol40' && state.weapons.owned.pistol40) {
                     spawnWorldDrop('ammo_pistol', deathPos.x + 0.35, deathPos.z - 0.25, 8);
                 } else {
-                    spawnWorldDrop('ammo_rifle', deathPos.x + 0.35, deathPos.z - 0.25, 14);
+                    const ownedPool = ['ammo_rifle22'];
+                    if (state.weapons.owned.rifle556) ownedPool.push('ammo_rifle556');
+                    if (state.weapons.owned.pistol40) ownedPool.push('ammo_pistol');
+                    if (state.weapons.owned.revolver500) ownedPool.push('ammo_revolver500');
+                    const pick = ownedPool[Math.floor(Math.random() * ownedPool.length)];
+                    const qty = pick === 'ammo_revolver500' ? 6 : pick === 'ammo_pistol' ? 8 : pick === 'ammo_rifle556' ? 15 : 14;
+                    spawnWorldDrop(pick, deathPos.x + 0.35, deathPos.z - 0.25, qty);
                 }
             }
 
-            // Rare utility & specialty drops
             const rareRoll = Math.random();
             if (rareRoll < 0.045) {
                 spawnWorldDrop('protein_bar', deathPos.x - 0.35, deathPos.z + 0.3, 1);
@@ -2954,17 +3196,34 @@
 
             if (type === 'gunshop') {
                 const rMods = state.weapons.mods.rifle;
+                const r556Mods = state.weapons.mods.rifle556;
                 const pMods = state.weapons.mods.pistol40;
+                const revMods = state.weapons.mods.revolver500;
+                const hasRifle556 = state.weapons.owned.rifle556;
                 const hasPistol = state.weapons.owned.pistol40;
+                const hasRevolver = state.weapons.owned.revolver500;
                 const hasBat = state.weapons.owned.bat;
 
                 return [
+                    // Ammo Packs
+                    {
+                        id: 'ammo_22_pack',
+                        title: '🔹 .22 Carbine Ammo (+30)',
+                        desc: 'Adds 30 rounds of .22 reserve ammo for the .22 Chibi Carbine.',
+                        cost: 25,
+                        reqLevel: 1,
+                        action: () => {
+                            state.weapons.ammoReserve.rifle_22 += 30;
+                        }
+                    },
                     {
                         id: 'ammo_556_pack',
-                        title: '🔹 5.56 Rifle Ammo (+30)',
-                        desc: 'Adds 30 rounds of 5.56 reserve ammo for the Chibi Budget Rifle.',
-                        cost: 30,
-                        reqLevel: 1,
+                        title: '💠 5.56 Tactical Ammo (+30)',
+                        desc: 'Adds 30 rounds of 5.56 reserve ammo for the 5.56 Tactical Rifle.',
+                        cost: 45,
+                        reqLevel: 4,
+                        reqNote: !hasRifle556 ? 'Buy 5.56 Tactical Rifle first' : null,
+                        disabledOverride: !hasRifle556,
                         action: () => {
                             state.weapons.ammoReserve.rifle_556 += 30;
                         }
@@ -2982,9 +3241,38 @@
                         }
                     },
                     {
+                        id: 'ammo_500_pack',
+                        title: '⚪ .500 Magnum Ammo (+12)',
+                        desc: 'Adds 12 rounds of heavy .500 caliber ammo for the .500 Chrome Revolver.',
+                        cost: 60,
+                        reqLevel: 6,
+                        reqNote: !hasRevolver ? 'Buy .500 Chrome Revolver first' : null,
+                        disabledOverride: !hasRevolver,
+                        action: () => {
+                            state.weapons.ammoReserve.revolver_500 += 12;
+                        }
+                    },
+
+                    // Melee Bat
+                    {
+                        id: 'buy_bat',
+                        title: '🏏 Baseball Bat [5]',
+                        desc: 'Melee bat with wide baseball swing & extended reach (3.8m) plus strong pushback.',
+                        cost: 110,
+                        reqLevel: 2,
+                        owned: hasBat,
+                        action: () => {
+                            state.weapons.owned.bat = true;
+                            state.weapons.active = 'bat';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+
+                    // [1] .22 Carbine Mods
+                    {
                         id: 'rifle_heavy_barrel',
-                        title: '🔩 Rifle: Heavy Barrel (+0.35 DMG)',
-                        desc: 'Thickened barrel boosts Chibi Budget Rifle damage slightly (+0.35).',
+                        title: '🔩 .22 Rifle: Heavy Barrel (+0.35 DMG)',
+                        desc: 'Thickened barrel boosts .22 Chibi Carbine damage (+0.35).',
                         cost: 120,
                         reqLevel: 2,
                         owned: rMods.heavyBarrel,
@@ -2996,37 +3284,22 @@
                         }
                     },
                     {
-                        id: 'pistol40_heavy_barrel',
-                        title: '🔩 .40 Cal: Heavy Barrel (+0.75 DMG)',
-                        desc: 'Heavy compensator barrel boosts .40 Cal Sidearm damage slightly (+0.75).',
-                        cost: 175,
-                        reqLevel: 5,
-                        reqNote: !hasPistol ? 'Buy .40 Cal Sidearm first' : null,
-                        disabledOverride: !hasPistol,
-                        owned: pMods.heavyBarrel,
+                        id: 'rifle_ext_mag',
+                        title: '📦 .22 Rifle: Extended Mag (35)',
+                        desc: 'Upgrades .22 Chibi Carbine magazine capacity from 20 to 35 rounds.',
+                        cost: 125,
+                        reqLevel: 3,
+                        owned: rMods.magTier === 'ext' || rMods.magTier === 'drum',
                         action: () => {
-                            pMods.heavyBarrel = true;
-                            state.weapons.active = 'pistol40';
-                            state.weapons.lastGun = 'pistol40';
-                            updateWeaponModelVisuals();
-                        }
-                    },
-                    {
-                        id: 'buy_bat',
-                        title: '🏏 Baseball Bat [3]',
-                        desc: 'Melee bat with wide baseball swing & extended reach (3.8m) plus strong pushback.',
-                        cost: 110,
-                        reqLevel: 2,
-                        owned: hasBat,
-                        action: () => {
-                            state.weapons.owned.bat = true;
-                            state.weapons.active = 'bat';
+                            rMods.magTier = 'ext';
+                            state.weapons.active = 'rifle';
+                            state.weapons.lastGun = 'rifle';
                             updateWeaponModelVisuals();
                         }
                     },
                     {
                         id: 'rifle_auto',
-                        title: '⚡ Rifle: Automatic Mod',
+                        title: '⚡ .22 Rifle: Automatic Mod',
                         desc: 'Unlocks full-auto fire & toggles AUTO/SEMI with [T].',
                         cost: 140,
                         reqLevel: 4,
@@ -3040,23 +3313,9 @@
                         }
                     },
                     {
-                        id: 'rifle_ext_mag',
-                        title: '📦 Rifle: Extended Mag (35)',
-                        desc: 'Upgrades Chibi Budget Rifle magazine capacity from 20 to 35 rounds.',
-                        cost: 125,
-                        reqLevel: 3,
-                        owned: rMods.magTier === 'ext' || rMods.magTier === 'drum',
-                        action: () => {
-                            rMods.magTier = 'ext';
-                            state.weapons.active = 'rifle';
-                            state.weapons.lastGun = 'rifle';
-                            updateWeaponModelVisuals();
-                        }
-                    },
-                    {
                         id: 'rifle_drum_mag',
-                        title: '🥁 Rifle: Drum Mag (60)',
-                        desc: 'Heavy 60-round drum magazine capacity for the Chibi Budget Rifle.',
+                        title: '🥁 .22 Rifle: Drum Mag (60)',
+                        desc: 'Heavy 60-round drum magazine capacity for the .22 Chibi Carbine.',
                         cost: 220,
                         reqLevel: 6,
                         owned: rMods.magTier === 'drum',
@@ -3067,15 +3326,49 @@
                             updateWeaponModelVisuals();
                         }
                     },
+
+                    // [3] .40 Cal Sidearm & Mods
                     {
                         id: 'buy_pistol40',
-                        title: '💥 .40 Cal Sidearm [2]',
+                        title: '💥 .40 Cal Sidearm [3]',
                         desc: 'High-impact .40 caliber sidearm (2.5 base damage, 12-round mag).',
                         cost: 210,
-                        reqLevel: 5,
+                        reqLevel: 3,
                         owned: hasPistol,
                         action: () => {
                             state.weapons.owned.pistol40 = true;
+                            state.weapons.active = 'pistol40';
+                            state.weapons.lastGun = 'pistol40';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'pistol40_heavy_barrel',
+                        title: '🔩 .40 Cal: Heavy Barrel (+0.75 DMG)',
+                        desc: 'Heavy compensator barrel boosts .40 Cal Sidearm damage (+0.75).',
+                        cost: 175,
+                        reqLevel: 4,
+                        reqNote: !hasPistol ? 'Buy .40 Cal Sidearm first' : null,
+                        disabledOverride: !hasPistol,
+                        owned: pMods.heavyBarrel,
+                        action: () => {
+                            pMods.heavyBarrel = true;
+                            state.weapons.active = 'pistol40';
+                            state.weapons.lastGun = 'pistol40';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'pistol40_ext_mag',
+                        title: '📦 .40 Cal: Extended Mag (18)',
+                        desc: 'Expands .40 Cal Sidearm magazine capacity from 12 to 18 rounds.',
+                        cost: 195,
+                        reqLevel: 5,
+                        reqNote: !hasPistol ? 'Buy .40 Cal Sidearm first' : null,
+                        disabledOverride: !hasPistol,
+                        owned: pMods.magTier === 'ext' || pMods.magTier === 'drum',
+                        action: () => {
+                            pMods.magTier = 'ext';
                             state.weapons.active = 'pistol40';
                             state.weapons.lastGun = 'pistol40';
                             updateWeaponModelVisuals();
@@ -3099,22 +3392,6 @@
                         }
                     },
                     {
-                        id: 'pistol40_ext_mag',
-                        title: '📦 .40 Cal: Extended Mag (18)',
-                        desc: 'Expands .40 Cal Sidearm magazine capacity from 12 to 18 rounds.',
-                        cost: 195,
-                        reqLevel: 6,
-                        reqNote: !hasPistol ? 'Buy .40 Cal Sidearm first' : null,
-                        disabledOverride: !hasPistol,
-                        owned: pMods.magTier === 'ext' || pMods.magTier === 'drum',
-                        action: () => {
-                            pMods.magTier = 'ext';
-                            state.weapons.active = 'pistol40';
-                            state.weapons.lastGun = 'pistol40';
-                            updateWeaponModelVisuals();
-                        }
-                    },
-                    {
                         id: 'pistol40_drum_mag',
                         title: '🥁 .40 Cal: Drum Mag (32)',
                         desc: 'High-capacity 32-round drum magazine capacity for the .40 Cal Sidearm.',
@@ -3127,6 +3404,153 @@
                             pMods.magTier = 'drum';
                             state.weapons.active = 'pistol40';
                             state.weapons.lastGun = 'pistol40';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+
+                    // [2] 5.56 Tactical Rifle & Mods (More damage than .40)
+                    {
+                        id: 'buy_rifle556',
+                        title: '🎯 5.56 Tactical Rifle [2]',
+                        desc: 'Military 5.56 rifle with holographic optic (3.2 base damage—stronger than .40—25-round mag + 50 starter rounds).',
+                        cost: 340,
+                        reqLevel: 4,
+                        owned: hasRifle556,
+                        action: () => {
+                            state.weapons.owned.rifle556 = true;
+                            state.weapons.ammoReserve.rifle_556 += 50;
+                            state.weapons.active = 'rifle556';
+                            state.weapons.lastGun = 'rifle556';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'rifle556_heavy_barrel',
+                        title: '🔩 5.56 Rifle: Heavy Barrel (+0.85 DMG)',
+                        desc: 'Fluted heavy barrel shroud boosts 5.56 Tactical Rifle damage to 4.05.',
+                        cost: 240,
+                        reqLevel: 5,
+                        reqNote: !hasRifle556 ? 'Buy 5.56 Tactical Rifle first' : null,
+                        disabledOverride: !hasRifle556,
+                        owned: r556Mods.heavyBarrel,
+                        action: () => {
+                            r556Mods.heavyBarrel = true;
+                            state.weapons.active = 'rifle556';
+                            state.weapons.lastGun = 'rifle556';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'rifle556_ext_mag',
+                        title: '📦 5.56 Rifle: Extended Mag (40)',
+                        desc: 'Upgrades 5.56 Tactical Rifle magazine from 25 to 40 rounds.',
+                        cost: 230,
+                        reqLevel: 5,
+                        reqNote: !hasRifle556 ? 'Buy 5.56 Tactical Rifle first' : null,
+                        disabledOverride: !hasRifle556,
+                        owned: r556Mods.magTier === 'ext' || r556Mods.magTier === 'drum',
+                        action: () => {
+                            r556Mods.magTier = 'ext';
+                            state.weapons.active = 'rifle556';
+                            state.weapons.lastGun = 'rifle556';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'rifle556_auto',
+                        title: '⚡ 5.56 Rifle: Automatic Mod',
+                        desc: 'Unlocks rapid full-auto fire & toggles AUTO/SEMI with [T].',
+                        cost: 290,
+                        reqLevel: 6,
+                        reqNote: !hasRifle556 ? 'Buy 5.56 Tactical Rifle first' : null,
+                        disabledOverride: !hasRifle556,
+                        owned: r556Mods.autoUnlocked,
+                        action: () => {
+                            r556Mods.autoUnlocked = true;
+                            r556Mods.autoEnabled = true;
+                            state.weapons.active = 'rifle556';
+                            state.weapons.lastGun = 'rifle556';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'rifle556_drum_mag',
+                        title: '🥁 5.56 Rifle: Drum Mag (65)',
+                        desc: 'Massive 65-round twin drum magazine for the 5.56 Tactical Rifle.',
+                        cost: 360,
+                        reqLevel: 7,
+                        reqNote: !hasRifle556 ? 'Buy 5.56 Tactical Rifle first' : null,
+                        disabledOverride: !hasRifle556,
+                        owned: r556Mods.magTier === 'drum',
+                        action: () => {
+                            r556Mods.magTier = 'drum';
+                            state.weapons.active = 'rifle556';
+                            state.weapons.lastGun = 'rifle556';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+
+                    // [4] .500 Chrome Revolver & Custom Revolver Upgrades (More damage than 5.56)
+                    {
+                        id: 'buy_revolver500',
+                        title: '🤠 .500 Chrome Revolver [4]',
+                        desc: 'Mirror-chrome .500 magnum revolver (4.8 base damage—highest power—6-round cylinder + 18 starter rounds).',
+                        cost: 460,
+                        reqLevel: 6,
+                        owned: hasRevolver,
+                        action: () => {
+                            state.weapons.owned.revolver500 = true;
+                            state.weapons.ammoReserve.revolver_500 += 18;
+                            state.weapons.active = 'revolver500';
+                            state.weapons.lastGun = 'revolver500';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'rev500_skeleton_hammer',
+                        title: '🔨 .500 Revolver: Skeleton Hammer',
+                        desc: 'Lightweight skeletonized hammer increases shooting speed by +38% and updates the hammer assembly.',
+                        cost: 260,
+                        reqLevel: 6,
+                        reqNote: !hasRevolver ? 'Buy .500 Chrome Revolver first' : null,
+                        disabledOverride: !hasRevolver,
+                        owned: revMods.skeletonHammer,
+                        action: () => {
+                            revMods.skeletonHammer = true;
+                            state.weapons.active = 'revolver500';
+                            state.weapons.lastGun = 'revolver500';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'rev500_speed_loader',
+                        title: '🔄 .500 Revolver: Speed Loader',
+                        desc: 'Quick-release cylinder loader cuts reload time in half with an upgraded speed-loader cylinder ring.',
+                        cost: 240,
+                        reqLevel: 6,
+                        reqNote: !hasRevolver ? 'Buy .500 Chrome Revolver first' : null,
+                        disabledOverride: !hasRevolver,
+                        owned: revMods.speedLoader,
+                        action: () => {
+                            revMods.speedLoader = true;
+                            state.weapons.active = 'revolver500';
+                            state.weapons.lastGun = 'revolver500';
+                            updateWeaponModelVisuals();
+                        }
+                    },
+                    {
+                        id: 'rev500_spur_extension',
+                        title: '⚡ .500 Revolver: Spur Extension',
+                        desc: 'Extended thumb spur lets you fan & fire directly using the hammer instead of the trigger (hold fire to fan!).',
+                        cost: 320,
+                        reqLevel: 7,
+                        reqNote: !hasRevolver ? 'Buy .500 Chrome Revolver first' : null,
+                        disabledOverride: !hasRevolver,
+                        owned: revMods.spurExtension,
+                        action: () => {
+                            revMods.spurExtension = true;
+                            state.weapons.active = 'revolver500';
+                            state.weapons.lastGun = 'revolver500';
                             updateWeaponModelVisuals();
                         }
                     }
@@ -3247,9 +3671,10 @@
         function useMangaBook() {
             if (state.inventory.mangaBooks <= 0) return;
             state.inventory.mangaBooks--;
+            state.score += 320;
             playSound('heal');
             spawnFloatingText('+320 XP MANGA 📚', window.innerWidth / 2, window.innerHeight / 2 - 25, '#9d4edd');
-            addScoreAndXP(320);
+            addScoreAndXP(0);
         }
 
         // Forward-Compatible Save & Load System Across Future Versions
@@ -3283,7 +3708,9 @@
                         lastGun: state.weapons.lastGun || 'rifle',
                         owned: {
                             rifle: true,
+                            rifle556: Boolean(state.weapons.owned.rifle556),
                             pistol40: Boolean(state.weapons.owned.pistol40),
+                            revolver500: Boolean(state.weapons.owned.revolver500),
                             bat: Boolean(state.weapons.owned.bat)
                         },
                         mods: {
@@ -3293,20 +3720,35 @@
                                 magTier: state.weapons.mods.rifle.magTier || 'std',
                                 heavyBarrel: Boolean(state.weapons.mods.rifle.heavyBarrel)
                             },
+                            rifle556: {
+                                autoUnlocked: Boolean(state.weapons.mods.rifle556.autoUnlocked),
+                                autoEnabled: Boolean(state.weapons.mods.rifle556.autoEnabled),
+                                magTier: state.weapons.mods.rifle556.magTier || 'std',
+                                heavyBarrel: Boolean(state.weapons.mods.rifle556.heavyBarrel)
+                            },
                             pistol40: {
                                 autoUnlocked: Boolean(state.weapons.mods.pistol40.autoUnlocked),
                                 autoEnabled: Boolean(state.weapons.mods.pistol40.autoEnabled),
                                 magTier: state.weapons.mods.pistol40.magTier || 'std',
                                 heavyBarrel: Boolean(state.weapons.mods.pistol40.heavyBarrel)
+                            },
+                            revolver500: {
+                                skeletonHammer: Boolean(state.weapons.mods.revolver500.skeletonHammer),
+                                speedLoader: Boolean(state.weapons.mods.revolver500.speedLoader),
+                                spurExtension: Boolean(state.weapons.mods.revolver500.spurExtension)
                             }
                         },
                         ammoReserve: {
+                            rifle_22: Number(state.weapons.ammoReserve.rifle_22) || 0,
                             rifle_556: Number(state.weapons.ammoReserve.rifle_556) || 0,
-                            pistol_40: Number(state.weapons.ammoReserve.pistol_40) || 0
+                            pistol_40: Number(state.weapons.ammoReserve.pistol_40) || 0,
+                            revolver_500: Number(state.weapons.ammoReserve.revolver_500) || 0
                         },
                         ammo: {
                             rifle: Number(state.weapons.ammo.rifle) || 0,
-                            pistol40: Number(state.weapons.ammo.pistol40) || 0
+                            rifle556: Number(state.weapons.ammo.rifle556) || 0,
+                            pistol40: Number(state.weapons.ammo.pistol40) || 0,
+                            revolver500: Number(state.weapons.ammo.revolver500) || 0
                         }
                     },
                     playerPos: {
@@ -3326,10 +3768,29 @@
             const owned = wep.owned || {};
             const mods = wep.mods || {};
             const rMod = mods.rifle || {};
+            const r556Mod = mods.rifle556 || {};
             const pMod = mods.pistol40 || {};
+            const revMod = mods.revolver500 || {};
             const res = wep.ammoReserve || {};
             const mag = wep.ammo || {};
             const pos = src.playerPos || {};
+            const rawVersion = Number(raw && raw.version) || 1;
+
+            const validActives = ['rifle', 'rifle556', 'pistol40', 'revolver500', 'bat'];
+            let activeW = validActives.includes(wep.active) ? wep.active : 'rifle';
+            if (activeW !== 'rifle' && !owned[activeW]) activeW = 'rifle';
+
+            const validGuns = ['rifle', 'rifle556', 'pistol40', 'revolver500'];
+            let lastG = validGuns.includes(wep.lastGun) ? wep.lastGun : 'rifle';
+            if (lastG !== 'rifle' && !owned[lastG]) lastG = 'rifle';
+
+            // Migrate v1 rifle_556 reserve into v2 rifle_22 if coming from an older v1 save
+            const rifle22Reserve = rawVersion < 2
+                ? Math.max(0, Number(res.rifle_22 ?? res.rifle_556 ?? res.rifle) || 0)
+                : Math.max(0, Number(res.rifle_22 ?? res.rifle) || 0);
+            const rifle556Reserve = rawVersion < 2
+                ? 0
+                : Math.max(0, Number(res.rifle_556) || 0);
 
             return {
                 score: Math.max(0, Number(src.score) || 0),
@@ -3352,11 +3813,13 @@
                     mangaBought: Math.max(0, Number(inv.mangaBought) || 0)
                 },
                 weapons: {
-                    active: wep.active === 'bat' && owned.bat ? 'bat' : (wep.active === 'pistol40' && owned.pistol40 ? 'pistol40' : 'rifle'),
-                    lastGun: wep.lastGun === 'pistol40' && owned.pistol40 ? 'pistol40' : 'rifle',
+                    active: activeW,
+                    lastGun: lastG,
                     owned: {
                         rifle: true,
+                        rifle556: Boolean(owned.rifle556),
                         pistol40: Boolean(owned.pistol40),
+                        revolver500: Boolean(owned.revolver500),
                         bat: Boolean(owned.bat)
                     },
                     mods: {
@@ -3366,20 +3829,35 @@
                             magTier: ['std', 'ext', 'drum'].includes(rMod.magTier) ? rMod.magTier : 'std',
                             heavyBarrel: Boolean(rMod.heavyBarrel)
                         },
+                        rifle556: {
+                            autoUnlocked: Boolean(r556Mod.autoUnlocked),
+                            autoEnabled: Boolean(r556Mod.autoEnabled),
+                            magTier: ['std', 'ext', 'drum'].includes(r556Mod.magTier) ? r556Mod.magTier : 'std',
+                            heavyBarrel: Boolean(r556Mod.heavyBarrel)
+                        },
                         pistol40: {
                             autoUnlocked: Boolean(pMod.autoUnlocked),
                             autoEnabled: Boolean(pMod.autoEnabled),
                             magTier: ['std', 'ext', 'drum'].includes(pMod.magTier) ? pMod.magTier : 'std',
                             heavyBarrel: Boolean(pMod.heavyBarrel)
+                        },
+                        revolver500: {
+                            skeletonHammer: Boolean(revMod.skeletonHammer),
+                            speedLoader: Boolean(revMod.speedLoader),
+                            spurExtension: Boolean(revMod.spurExtension)
                         }
                     },
                     ammoReserve: {
-                        rifle_556: Math.max(0, Number(res.rifle_556 ?? res.rifle) || 0),
-                        pistol_40: Math.max(0, Number(res.pistol_40 ?? res.pistol40) || 0)
+                        rifle_22: rifle22Reserve,
+                        rifle_556: rifle556Reserve,
+                        pistol_40: Math.max(0, Number(res.pistol_40 ?? res.pistol40) || 0),
+                        revolver_500: Math.max(0, Number(res.revolver_500) || 0)
                     },
                     ammo: {
                         rifle: Math.max(0, Number(mag.rifle) ?? 20),
-                        pistol40: Math.max(0, Number(mag.pistol40) ?? 12)
+                        rifle556: Math.max(0, Number(mag.rifle556) ?? 25),
+                        pistol40: Math.max(0, Number(mag.pistol40) ?? 12),
+                        revolver500: Math.max(0, Number(mag.revolver500) ?? 6)
                     }
                 },
                 playerPos: {
@@ -3433,7 +3911,9 @@
             state.weapons.owned = { ...migrated.weapons.owned };
             state.weapons.mods = {
                 rifle: { ...migrated.weapons.mods.rifle },
-                pistol40: { ...migrated.weapons.mods.pistol40 }
+                rifle556: { ...migrated.weapons.mods.rifle556 },
+                pistol40: { ...migrated.weapons.mods.pistol40 },
+                revolver500: { ...migrated.weapons.mods.revolver500 }
             };
             state.weapons.ammoReserve = { ...migrated.weapons.ammoReserve };
             state.weapons.ammo = { ...migrated.weapons.ammo };
@@ -3451,37 +3931,70 @@
             syncHUD();
         }
 
-        function loadSavedProgressIntoGame() {
+        function loadSavedProgressFromRawText(rawText) {
             try {
-                const rawText = localStorage.getItem(SAVE_GAME_KEY);
-                if (!rawText) {
-                    const noteEl = document.getElementById('save-status-msg');
-                    if (noteEl) noteEl.innerText = 'No saved game found yet.';
-                    return false;
-                }
                 const parsed = JSON.parse(rawText);
                 const migrated = migrateSavePayload(parsed);
                 applyMigratedSave(migrated);
+                localStorage.setItem(SAVE_GAME_KEY, JSON.stringify(buildUniversalSavePayload()));
                 state.started = true;
                 document.getElementById('menu-screen').classList.add('hidden');
                 document.getElementById('gameover-screen').classList.add('hidden');
+                const noteEl = document.getElementById('save-status-msg');
+                if (noteEl) noteEl.innerText = `Loaded Wave ${state.wave} • LV.${state.level} • 🪙${state.coins}`;
                 container.requestPointerLock();
                 startWave();
                 return true;
             } catch (_) {
                 const noteEl = document.getElementById('save-status-msg');
-                if (noteEl) noteEl.innerText = 'Could not read save data.';
+                if (noteEl) noteEl.innerText = 'Invalid or unreadable save file.';
                 return false;
             }
         }
 
+        function loadSavedProgressIntoGame() {
+            try {
+                const rawText = localStorage.getItem(SAVE_GAME_KEY);
+                if (!rawText) {
+                    const noteEl = document.getElementById('save-status-msg');
+                    if (noteEl) noteEl.innerText = 'No local save found — select a save file.';
+                    return false;
+                }
+                return loadSavedProgressFromRawText(rawText);
+            } catch (_) {
+                return false;
+            }
+        }
+
+        const loadSaveFileInput = document.getElementById('load-save-file-input');
         document.getElementById('load-save-btn').addEventListener('click', () => {
-            loadSavedProgressIntoGame();
+            loadSaveFileInput.value = '';
+            loadSaveFileInput.click();
         });
 
-        document.getElementById('export-save-btn').addEventListener('click', () => {
+        loadSaveFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const text = ev.target && ev.target.result;
+                if (typeof text === 'string') {
+                    loadSavedProgressFromRawText(text);
+                }
+            };
+            reader.onerror = () => {
+                const noteEl = document.getElementById('save-status-msg');
+                if (noteEl) noteEl.innerText = 'Failed to read uploaded save file.';
+            };
+            reader.readAsText(file);
+        });
+
+        document.getElementById('download-save-btn').addEventListener('click', () => {
             const payload = buildUniversalSavePayload();
             const jsonStr = JSON.stringify(payload, null, 2);
+            try {
+                localStorage.setItem(SAVE_GAME_KEY, jsonStr);
+            } catch (_) { }
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(jsonStr).catch(() => { });
             }
@@ -3493,7 +4006,7 @@
             a.click();
             URL.revokeObjectURL(url);
             const noteEl = document.getElementById('save-status-msg');
-            if (noteEl) noteEl.innerText = 'Exported cross-version JSON save file.';
+            if (noteEl) noteEl.innerText = 'Downloaded save file (chibi_zombie_bash_save.json).';
         });
 
         // Pointer Lock & Input Controls
@@ -3511,6 +4024,7 @@
         document.addEventListener('pointerlockchange', () => {
             if (document.pointerLockElement === container) {
                 isLocked = true;
+                weaponPivot.visible = true;
                 document.getElementById('menu-screen').classList.add('hidden');
                 document.getElementById('gameover-screen').classList.add('hidden');
                 document.getElementById('shop-modal').classList.add('hidden');
@@ -3523,6 +4037,7 @@
             } else {
                 isLocked = false;
                 state.mouseDown = false;
+                weaponPivot.visible = false;
                 if (!state.gameOver && !state.shopOpen) {
                     document.getElementById('menu-screen').classList.remove('hidden');
                 }
@@ -3540,7 +4055,7 @@
         function switchWeapon(slotKey) {
             if (slotKey === 'bat') {
                 if (!state.weapons.owned.bat) return;
-                if (state.weapons.active !== 'bat' && (state.weapons.active === 'rifle' || state.weapons.active === 'pistol40')) {
+                if (state.weapons.active !== 'bat' && WEAPON_DEFS[state.weapons.active]) {
                     state.weapons.lastGun = state.weapons.active;
                 }
                 state.weapons.active = 'bat';
@@ -3561,6 +4076,7 @@
 
         function toggleFireMode() {
             const wKey = state.weapons.active === 'bat' ? state.weapons.lastGun : state.weapons.active;
+            if (wKey === 'revolver500') return;
             const mods = state.weapons.mods[wKey];
             if (!mods || !mods.autoUnlocked) return;
             mods.autoEnabled = !mods.autoEnabled;
@@ -3640,8 +4156,10 @@
             if (state.shopOpen) return;
 
             if (e.code === 'Digit1') switchWeapon('rifle');
-            if (e.code === 'Digit2') switchWeapon('pistol40');
-            if (e.code === 'Digit3') switchWeapon('bat');
+            if (e.code === 'Digit2') switchWeapon('rifle556');
+            if (e.code === 'Digit3') switchWeapon('pistol40');
+            if (e.code === 'Digit4') switchWeapon('revolver500');
+            if (e.code === 'Digit5') switchWeapon('bat');
             if (e.code === 'KeyV' || e.code === 'KeyF') {
                 performMeleeStrike(false);
             }
@@ -3719,15 +4237,35 @@
             state.player.lastShot = now;
             syncHUD();
 
-            playSound(wKey === 'pistol40' ? 'pistol_shoot' : 'shoot');
-            gunRecoil = wKey === 'pistol40' ? 0.22 : 0.14;
+            if (wKey === 'revolver500') {
+                playSound('revolver_shoot');
+                gunRecoil = 0.3;
+                state.player.revolverHammerAnim = 0.18;
+                if (state.weapons.mods.revolver500.spurExtension) {
+                    state.player.revolverSpurAnim = 0.2;
+                }
+                // Rotate cylinder index on each shot
+                r500CylinderPivot.rotation.z += Math.PI / 3;
+            } else if (wKey === 'rifle556') {
+                playSound('rifle556_shoot');
+                gunRecoil = 0.18;
+            } else if (wKey === 'pistol40') {
+                playSound('pistol_shoot');
+                gunRecoil = 0.22;
+            } else {
+                playSound('shoot');
+                gunRecoil = 0.14;
+            }
 
             const dir = new THREE.Vector3();
             camera.getWorldDirection(dir);
 
+            const bulletSize = wKey === 'revolver500' ? 0.16 : wKey === 'rifle556' ? 0.13 : wKey === 'pistol40' ? 0.14 : 0.11;
+            const bulletColor = wKey === 'revolver500' ? '#ffffff' : wKey === 'rifle556' ? '#38bdf8' : wKey === 'pistol40' ? '#ff7597' : '#ffea00';
+
             const b = new THREE.Mesh(
-                new THREE.SphereGeometry(wKey === 'pistol40' ? 0.14 : 0.11, 6, 6),
-                new THREE.MeshBasicMaterial({ color: wKey === 'pistol40' ? '#ff7597' : '#ffea00' })
+                new THREE.SphereGeometry(bulletSize, 6, 6),
+                new THREE.MeshBasicMaterial({ color: bulletColor })
             );
 
             const startPos = camera.position.clone().add(dir.clone().multiplyScalar(0.65));
@@ -3757,16 +4295,32 @@
             playSound('reload');
             document.getElementById('ammo-display').innerText = `RELOADING...`;
 
+            const isRevolver = wKey === 'revolver500';
+            const hasSpeedLoader = isRevolver && Boolean(state.weapons.mods.revolver500.speedLoader);
+            const stepIncrement = isRevolver ? (hasSpeedLoader ? 0.11 : 0.055) : 0.06;
+
             let t = 0;
             const reloadInterval = setInterval(() => {
-                t += 0.06;
-                weaponPivot.position.y = -0.32 - 0.22 * Math.sin(t * Math.PI);
+                t += stepIncrement;
+                const wave = Math.sin(Math.min(1, t) * Math.PI);
+                if (isRevolver) {
+                    // Swing-out cylinder & speed-loader tilt animation
+                    weaponPivot.position.y = -0.32 - 0.14 * wave;
+                    weaponPivot.rotation.z = (hasSpeedLoader ? 0.72 : 0.55) * wave;
+                    r500CylinderPivot.position.x = -0.075 * wave;
+                    r500CylinderPivot.rotation.z += hasSpeedLoader ? 0.48 : 0.25;
+                } else {
+                    weaponPivot.position.y = -0.32 - 0.22 * wave;
+                }
+
                 if (t >= 1) {
                     clearInterval(reloadInterval);
                     state.weapons.ammoReserve[def.ammoKey] -= transfer;
                     state.weapons.ammo[wKey] += transfer;
                     state.weapons.isReloading = false;
                     weaponPivot.position.y = -0.32;
+                    weaponPivot.rotation.z = 0;
+                    r500CylinderPivot.position.x = 0;
                     syncHUD();
                 }
             }, 28);
@@ -3865,13 +4419,15 @@
 
             state.weapons.active = 'rifle';
             state.weapons.lastGun = 'rifle';
-            state.weapons.owned = { rifle: true, pistol40: false, bat: false };
+            state.weapons.owned = { rifle: true, rifle556: false, pistol40: false, revolver500: false, bat: false };
             state.weapons.mods = {
                 rifle: { autoUnlocked: false, autoEnabled: false, magTier: 'std', heavyBarrel: false },
-                pistol40: { autoUnlocked: false, autoEnabled: false, magTier: 'std', heavyBarrel: false }
+                rifle556: { autoUnlocked: false, autoEnabled: false, magTier: 'std', heavyBarrel: false },
+                pistol40: { autoUnlocked: false, autoEnabled: false, magTier: 'std', heavyBarrel: false },
+                revolver500: { skeletonHammer: false, speedLoader: false, spurExtension: false }
             };
-            state.weapons.ammoReserve = { rifle_556: 60, pistol_40: 36 };
-            state.weapons.ammo = { rifle: 20, pistol40: 12 };
+            state.weapons.ammoReserve = { rifle_22: 60, rifle_556: 0, pistol_40: 36, revolver_500: 0 };
+            state.weapons.ammo = { rifle: 20, rifle556: 25, pistol40: 12, revolver500: 6 };
             state.weapons.isReloading = false;
             updateWeaponModelVisuals();
 
@@ -3971,7 +4527,6 @@
             mmCtx.arc(healPt.x, healPt.y, 4.5, 0, Math.PI * 2);
             mmCtx.fill();
 
-            // Drops on radar
             mmCtx.fillStyle = '#fbbf24';
             state.drops.forEach(dr => {
                 const pt = worldToRadar(dr.mesh.position.x, dr.mesh.position.z, center, scale);
@@ -3980,7 +4535,6 @@
                 }
             });
 
-            // Zombies on radar
             mmCtx.fillStyle = '#ff3366';
             state.enemies.forEach(e => {
                 const pt = worldToRadar(e.mesh.position.x, e.mesh.position.z, center, scale);
@@ -3991,7 +4545,6 @@
                 }
             });
 
-            // Player at center pointing straight UP (-Y in canvas)
             mmCtx.fillStyle = '#1d7293';
             mmCtx.beginPath();
             mmCtx.moveTo(center, center - 7);
@@ -4009,7 +4562,6 @@
 
             resolveCircleWorldCollisions(p.pos, p.radius, playerFeetY);
 
-            // Movable debris pushed by player and zombies
             for (let i = 0; i < state.movableProps.length; i++) {
                 const pr = state.movableProps[i];
                 const px = pr.mesh.position.x;
@@ -4058,7 +4610,6 @@
                 pr.mesh.position.z = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, pr.mesh.position.z));
             }
 
-            // Soccer ball kicked according to impact speed
             if (state.soccerBall) {
                 const sb = state.soccerBall;
                 const bx = sb.mesh.position.x;
@@ -4212,14 +4763,22 @@
                         state.coins += dr.amount;
                         playSound('coin');
                         spawnFloatingText(`+${dr.amount} 🪙`, window.innerWidth / 2, window.innerHeight / 2 - 35, '#d97706');
-                    } else if (dr.kind === 'ammo_rifle') {
+                    } else if (dr.kind === 'ammo_rifle22') {
+                        state.weapons.ammoReserve.rifle_22 += dr.amount;
+                        playSound('coin');
+                        spawnFloatingText(`+${dr.amount} .22 AMMO`, window.innerWidth / 2, window.innerHeight / 2 - 35, '#2563eb');
+                    } else if (dr.kind === 'ammo_rifle556') {
                         state.weapons.ammoReserve.rifle_556 += dr.amount;
                         playSound('coin');
-                        spawnFloatingText(`+${dr.amount} 5.56 AMMO`, window.innerWidth / 2, window.innerHeight / 2 - 35, '#2563eb');
+                        spawnFloatingText(`+${dr.amount} 5.56 AMMO`, window.innerWidth / 2, window.innerHeight / 2 - 35, '#0284c7');
                     } else if (dr.kind === 'ammo_pistol') {
                         state.weapons.ammoReserve.pistol_40 += dr.amount;
                         playSound('coin');
                         spawnFloatingText(`+${dr.amount} .40 AMMO`, window.innerWidth / 2, window.innerHeight / 2 - 35, '#ea580c');
+                    } else if (dr.kind === 'ammo_revolver500') {
+                        state.weapons.ammoReserve.revolver_500 += dr.amount;
+                        playSound('coin');
+                        spawnFloatingText(`+${dr.amount} .500 AMMO`, window.innerWidth / 2, window.innerHeight / 2 - 35, '#ff477e');
                     } else if (dr.kind === 'protein_bar') {
                         state.inventory.proteinBars += dr.amount;
                         playSound('heal');
@@ -4227,253 +4786,241 @@
                     } else if (dr.kind === 'energy_drink') {
                         state.inventory.energyDrinks += dr.amount;
                         playSound('heal');
-                        spawnFloatingText('+1 ENERGY DRINK ⚡', window.innerWidth / 2, window.innerHeight / 2 - 35, '#0d9488');
+                        spawnFloatingText('+1 ENERGY DRINK ⚡', window.innerWidth / 2, window.innerHeight / 2 - 35, '#2ec4b6');
                     } else if (dr.kind === 'matcha') {
                         state.inventory.matchaTeas += dr.amount;
                         playSound('heal');
-                        spawnFloatingText('+1 MATCHA 🍵', window.innerWidth / 2, window.innerHeight / 2 - 35, '#40916c');
+                        spawnFloatingText('+1 MATCHA CUP 🍵', window.innerWidth / 2, window.innerHeight / 2 - 35, '#40916c');
                     } else if (dr.kind === 'manga') {
                         state.inventory.mangaBooks += dr.amount;
                         playSound('heal');
-                        spawnFloatingText('+1 MANGA 📚', window.innerWidth / 2, window.innerHeight / 2 - 35, '#9d4edd');
+                        spawnFloatingText('+1 MANGA VOL 📚', window.innerWidth / 2, window.innerHeight / 2 - 35, '#9d4edd');
                     }
 
+                    syncHUD();
                     scene.remove(dr.mesh);
                     state.drops.splice(i, 1);
-                    syncHUD();
+                } else if (dr.age > 55) {
+                    scene.remove(dr.mesh);
+                    state.drops.splice(i, 1);
                 }
             }
         }
 
-        // Game Loop
+        // Main Game Loop
         const clock = new THREE.Clock();
-        let idleOrbitAngle = 0.65;
+        let introOrbitAngle = 0.6;
 
         function animate() {
             requestAnimationFrame(animate);
-
             const dt = Math.min(clock.getDelta(), 0.05);
 
-            // Live Tokyo cityscape camera preview on start screen
-            if (!state.started && !isLocked) {
-                idleOrbitAngle += 0.14 * dt;
-                const r = 42;
-                camera.position.set(Math.cos(idleOrbitAngle) * r, 15, Math.sin(idleOrbitAngle) * r);
-                camera.lookAt(0, 6, 0);
+            // Live Panoramic Tokyo Skyline Camera on Start Screen (elevated above rooftops so it never clips)
+            if (!isLocked && !state.started && !state.gameOver && !state.shopOpen) {
+                weaponPivot.visible = false;
+                introOrbitAngle += 0.14 * dt;
+                const camRadius = 46;
+                camera.position.set(
+                    Math.cos(introOrbitAngle) * camRadius,
+                    26,
+                    Math.sin(introOrbitAngle) * camRadius
+                );
+                camera.lookAt(0, 8, 0);
                 renderer.render(scene, camera);
                 return;
             }
 
             if (isLocked && !state.gameOver && !state.shopOpen) {
+                weaponPivot.visible = true;
+                const p = state.player;
+                let hudDirty = false;
+
                 if (state.speedBuffTimer > 0) {
                     state.speedBuffTimer = Math.max(0, state.speedBuffTimer - dt);
-                    syncHUD();
+                    hudDirty = true;
                 }
 
+                // Matcha Gentle Regeneration (+3 HP/sec without over-healing)
                 if (state.matchaRegenTimer > 0) {
                     state.matchaRegenTimer = Math.max(0, state.matchaRegenTimer - dt);
                     state.matchaRegenAccum += 3.0 * dt;
                     if (state.matchaRegenAccum >= 1.0) {
-                        const healTick = Math.floor(state.matchaRegenAccum);
-                        state.matchaRegenAccum -= healTick;
-                        state.hp = Math.min(state.maxHp, state.hp + healTick);
+                        const healTicks = Math.floor(state.matchaRegenAccum);
+                        state.matchaRegenAccum -= healTicks;
+                        if (state.hp < state.maxHp) {
+                            state.hp = Math.min(state.maxHp, state.hp + healTicks);
+                        }
                     }
+                    hudDirty = true;
+                }
+
+                if (hudDirty) {
                     syncHUD();
                 }
 
-                if (state.player.meleeCooldown > 0) {
-                    state.player.meleeCooldown = Math.max(0, state.player.meleeCooldown - dt);
+                if (p.meleeCooldown > 0) {
+                    p.meleeCooldown = Math.max(0, p.meleeCooldown - dt);
+                }
+                if (p.meleeAnim > 0) {
+                    p.meleeAnim = Math.max(0, p.meleeAnim - dt);
+                }
+                if (p.revolverHammerAnim > 0) {
+                    p.revolverHammerAnim = Math.max(0, p.revolverHammerAnim - dt);
+                }
+                if (p.revolverSpurAnim > 0) {
+                    p.revolverSpurAnim = Math.max(0, p.revolverSpurAnim - dt);
                 }
 
-                const activeW = state.weapons.active;
-                if (state.mouseDown && activeW !== 'bat' && isAutoActiveForWeapon(activeW)) {
-                    shootWeapon();
-                }
-
-                const moveSpeed = getPlayerSpeed();
-                const forwardDir = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
-                const rightDir = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.player.yaw);
-
-                let inputDir = new THREE.Vector3();
-                if (state.keys['KeyW']) inputDir.add(forwardDir);
-                if (state.keys['KeyS']) inputDir.sub(forwardDir);
-                if (state.keys['KeyA']) inputDir.sub(rightDir);
-                if (state.keys['KeyD']) inputDir.add(rightDir);
-
-                let intendedMove = new THREE.Vector3();
-                if (inputDir.lengthSq() > 0) {
-                    intendedMove.copy(inputDir).normalize().multiplyScalar(moveSpeed);
-                    state.player.pos.addScaledVector(intendedMove, dt);
-                    gunBobTime += 14 * dt;
-                }
-
-                if (state.player.knockbackVel.lengthSq() > 0.001) {
-                    state.player.pos.addScaledVector(state.player.knockbackVel, dt);
-                    state.player.knockbackVel.multiplyScalar(Math.exp(-10.0 * dt));
-                } else {
-                    state.player.knockbackVel.set(0, 0, 0);
-                }
-
-                if (gunRecoil > 0) {
-                    gunRecoil = Math.max(0, gunRecoil - 1.3 * dt);
-                }
-
-                let meleeOffsetX = 0;
-                let meleeOffsetZ = 0;
-                let meleeRotX = 0;
-                let meleeRotY = 0;
-                let meleeRotZ = 0;
-                if (state.player.meleeAnim > 0) {
-                    const dur = state.player.meleeIsBat ? 0.3 : 0.22;
-                    state.player.meleeAnim = Math.max(0, state.player.meleeAnim - dt);
-                    const mProg = 1.0 - state.player.meleeAnim / dur;
-                    const wave = Math.sin(mProg * Math.PI);
-                    if (state.player.meleeIsBat) {
-                        meleeOffsetX = -0.45 * wave;
-                        meleeOffsetZ = -0.35 * wave;
-                        meleeRotY = 1.35 * (0.5 - mProg);
-                        meleeRotZ = -0.75 * wave;
-                    } else {
-                        meleeOffsetZ = -0.45 * wave;
-                        meleeRotX = 0.55 * wave;
+                if (state.mouseDown && state.weapons.active !== 'bat') {
+                    if (isAutoActiveForWeapon(state.weapons.active)) {
+                        shootWeapon();
                     }
                 }
 
+                const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), p.yaw);
+                const right = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), p.yaw);
+
+                const moveDir = new THREE.Vector3();
+                if (state.keys['KeyW'] || state.keys['ArrowUp']) moveDir.add(forward);
+                if (state.keys['KeyS'] || state.keys['ArrowDown']) moveDir.sub(forward);
+                if (state.keys['KeyA'] || state.keys['ArrowLeft']) moveDir.sub(right);
+                if (state.keys['KeyD'] || state.keys['ArrowRight']) moveDir.add(right);
+
+                const effectiveSpeed = getPlayerSpeed();
+                if (moveDir.lengthSq() > 0) {
+                    moveDir.normalize().multiplyScalar(effectiveSpeed);
+                    gunBobTime += 10 * dt;
+                } else {
+                    gunBobTime += 2 * dt;
+                }
+
+                p.pos.x += moveDir.x * dt;
+                p.pos.z += moveDir.z * dt;
+
+                if (p.knockbackVel.lengthSq() > 0.001) {
+                    p.pos.x += p.knockbackVel.x * dt;
+                    p.pos.z += p.knockbackVel.z * dt;
+                    p.knockbackVel.multiplyScalar(Math.exp(-8.5 * dt));
+                } else {
+                    p.knockbackVel.set(0, 0, 0);
+                }
+
+                if (state.keys['Space'] && p.canJump) {
+                    p.vel.y = 8.4;
+                    p.canJump = false;
+                }
+
+                p.vel.y -= 22.0 * dt;
+                p.pos.y += p.vel.y * dt;
+
+                if (p.pos.y <= p.height) {
+                    p.pos.y = p.height;
+                    p.vel.y = 0;
+                    p.canJump = true;
+                }
+
+                p.pos.x = Math.max(-state.townBounds + 2, Math.min(state.townBounds - 2, p.pos.x));
+                p.pos.z = Math.max(-state.townBounds + 2, Math.min(state.townBounds - 2, p.pos.z));
+
+                camera.position.copy(p.pos);
+                camera.rotation.y = p.yaw;
+                camera.rotation.x = p.pitch;
+
+                // Weapon Viewmodel & Custom Revolver Hammer/Spur Animations
                 if (!state.weapons.isReloading) {
-                    const bobX = intendedMove.lengthSq() > 0 ? 0.02 * Math.sin(gunBobTime) : 0;
-                    const bobY = intendedMove.lengthSq() > 0 ? 0.012 * Math.cos(gunBobTime * 2) : 0;
-                    weaponPivot.position.set(
-                        0.34 + bobX + meleeOffsetX,
-                        -0.32 + bobY - gunRecoil * 0.4,
-                        -0.68 + gunRecoil + meleeOffsetZ
-                    );
-                    weaponPivot.rotation.set(gunRecoil * 0.65 + meleeRotX, meleeRotY, meleeRotZ);
+                    const isMoving = moveDir.lengthSq() > 0.1;
+                    const bobY = isMoving ? Math.sin(gunBobTime) * 0.015 : Math.sin(gunBobTime) * 0.004;
+                    const bobX = isMoving ? Math.cos(gunBobTime * 0.5) * 0.012 : 0;
+
+                    if (p.meleeAnim > 0) {
+                        if (p.meleeIsBat) {
+                            const prog = 1 - p.meleeAnim / 0.3;
+                            const swing = Math.sin(prog * Math.PI);
+                            weaponPivot.position.set(0.1 - swing * 0.48, -0.26 + swing * 0.06, -0.78 - swing * 0.12);
+                            weaponPivot.rotation.set(0.28 * swing, 1.35 * swing, 0.55 * swing);
+                        } else {
+                            const swing = Math.sin((1 - p.meleeAnim / 0.22) * Math.PI);
+                            weaponPivot.position.set(0.34 - swing * 0.22, -0.32 + swing * 0.08, -0.68 - swing * 0.26);
+                            weaponPivot.rotation.set(-0.35 * swing, 0.45 * swing, 0.25 * swing);
+                        }
+                    } else {
+                        weaponPivot.position.set(0.34 + bobX, -0.32 + bobY, -0.68 + gunRecoil);
+                        weaponPivot.rotation.set(gunRecoil * 0.65, 0, 0);
+                    }
+                    gunRecoil = Math.max(0, gunRecoil - 1.6 * dt);
                 }
 
-                if (state.keys['Space'] && state.player.canJump) {
-                    state.player.vel.y = 6.2;
-                    state.player.canJump = false;
+                // Revolver Hammer & Spur Extension Animation
+                if (state.weapons.active === 'revolver500') {
+                    const revMods = state.weapons.mods.revolver500;
+                    if (p.revolverHammerAnim > 0) {
+                        const tH = 1 - p.revolverHammerAnim / 0.18;
+                        // Pull back sharply then snap forward onto firing pin
+                        const hammerAngle = tH < 0.45
+                            ? -(tH / 0.45) * 0.85
+                            : -0.85 * (1 - (tH - 0.45) / 0.55);
+                        r500HammerPivot.rotation.x = hammerAngle;
+                    } else {
+                        r500HammerPivot.rotation.x = 0;
+                    }
+
+                    if (revMods.spurExtension) {
+                        if (p.revolverSpurAnim > 0) {
+                            const tS = 1 - p.revolverSpurAnim / 0.2;
+                            const fanSweep = Math.sin(tS * Math.PI);
+                            spurThumbHand.position.set(-0.04 + fanSweep * 0.06, 0.14 - fanSweep * 0.08, 0.04);
+                        } else {
+                            spurThumbHand.position.set(-0.14, 0.09, 0.09);
+                        }
+                    }
                 }
 
-                state.player.vel.y -= 19.8 * dt;
-                state.player.pos.y += state.player.vel.y * dt;
-
-                if (state.player.pos.y <= state.player.height) {
-                    state.player.pos.y = state.player.height;
-                    state.player.vel.y = 0;
-                    state.player.canJump = true;
-                }
-
-                healPadHeart.rotation.y += 1.6 * dt;
+                // Center Health Pad
+                healPadRing.rotation.z += 1.4 * dt;
+                healPadHeart.rotation.y += 2.0 * dt;
                 if (state.healPad.cooldown > 0) {
                     state.healPad.cooldown = Math.max(0, state.healPad.cooldown - dt);
-                    healPadRing.material.color.set('#b8c0ff');
+                    healPadRing.material.color.set('#b8b8d1');
                 } else {
                     healPadRing.material.color.set('#ff4d8d');
-                    const distToPad = Math.hypot(
-                        state.player.pos.x - state.healPad.pos.x,
-                        state.player.pos.z - state.healPad.pos.z
-                    );
-                    if (distToPad < state.healPad.radius && state.hp < state.maxHp) {
-                        const healed = Math.min(35, state.maxHp - state.hp);
-                        state.hp = Math.min(state.maxHp, state.hp + healed);
+                    const distToPad = Math.hypot(p.pos.x - state.healPad.pos.x, p.pos.z - state.healPad.pos.z);
+                    if (distToPad <= state.healPad.radius && state.hp < state.maxHp) {
+                        const healAmt = Math.min(45, state.maxHp - state.hp);
+                        state.hp += healAmt;
                         state.healPad.cooldown = state.healPad.cooldownMax;
                         syncHUD();
                         playSound('heal');
-                        createSplat(state.healPad.pos.clone().setY(1.0), '#ff7597');
-                        spawnFloatingText(`+${healed} HP ❤️`, window.innerWidth / 2, window.innerHeight / 2 - 20, '#2ec4b6');
+                        spawnFloatingText(`+${Math.round(healAmt)} HP ❤️`, window.innerWidth / 2, window.innerHeight / 2 - 40, '#ff4d8d');
                     }
                 }
 
-                state.enemies.forEach(e => {
-                    e.bobTime += 4.5 * dt;
-                    const steerDir = computeZombieSteering(e, state.player.pos);
-                    if (steerDir.lengthSq() > 0.001) {
-                        e.mesh.rotation.y = Math.atan2(steerDir.x, steerDir.z);
-                        e.mesh.position.addScaledVector(steerDir, e.walkSpeed * dt);
-                    }
-
-                    e.parts.legL.rotation.x = 0.45 * Math.sin(e.bobTime);
-                    e.parts.legR.rotation.x = -0.45 * Math.sin(e.bobTime);
-                    e.parts.head.position.y = 1.6 + 0.05 * Math.sin(e.bobTime * 2);
-
-                    if (e.swipeAnimTime > 0) {
-                        e.swipeAnimTime = Math.max(0, e.swipeAnimTime - dt);
-                        const progress = 1.0 - (e.swipeAnimTime / 0.42);
-                        const swipePitch = -1.4 * Math.cos(progress * Math.PI);
-                        e.parts.armL.rotation.x = swipePitch;
-                        e.parts.armR.rotation.x = swipePitch;
-                        e.parts.armL.rotation.y = 0.35 * Math.sin(progress * Math.PI);
-                        e.parts.armR.rotation.y = -0.35 * Math.sin(progress * Math.PI);
-                        e.mesh.rotation.x = 0.25 * Math.sin(progress * Math.PI);
-                    } else {
-                        e.parts.armL.rotation.x = 0.25 * Math.sin(e.bobTime);
-                        e.parts.armR.rotation.x = -0.25 * Math.sin(e.bobTime);
-                        e.parts.armL.rotation.y = 0;
-                        e.parts.armR.rotation.y = 0;
-                        e.mesh.rotation.x = 0;
-                    }
-                });
-
-                resolvePhysics(dt, intendedMove);
-                updateWorldDrops(dt);
-
-                state.player.pos.x = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, state.player.pos.x));
-                state.player.pos.z = Math.max(-state.townBounds + 1.5, Math.min(state.townBounds - 1.5, state.player.pos.z));
-
-                camera.position.copy(state.player.pos);
-                camera.rotation.set(state.player.pitch, state.player.yaw, 0, 'YXZ');
-
-                updateCurrentZoneAndPrompts();
-
+                // Bullets
                 for (let i = state.bullets.length - 1; i >= 0; i--) {
                     const b = state.bullets[i];
                     b.mesh.position.add(b.dir);
                     b.life--;
 
+                    let hitWall = isPointBlocked(b.mesh.position.x, b.mesh.position.z, 0.12) && b.mesh.position.y < 6.4;
+
                     let hit = false;
-
-                    for (let k = 0; k < state.colliders.length; k++) {
-                        const c = state.colliders[k];
-                        if (c.height <= 1.65 || b.mesh.position.y > c.height) continue;
-                        if (c.type === 'box') {
-                            if (
-                                b.mesh.position.x >= c.minX && b.mesh.position.x <= c.maxX &&
-                                b.mesh.position.z >= c.minZ && b.mesh.position.z <= c.maxZ
-                            ) {
-                                hit = true;
-                                createSplat(b.mesh.position, '#ffe5ec');
-                                break;
-                            }
-                        } else if (c.type === 'circle') {
-                            const dCircle = Math.hypot(b.mesh.position.x - c.x, b.mesh.position.z - c.z);
-                            if (dCircle < c.r + 0.1) {
-                                hit = true;
-                                createSplat(b.mesh.position, '#ffb3cb');
-                                break;
-                            }
-                        }
-                    }
-
-                    if (!hit) {
+                    if (!hitWall) {
                         for (let j = state.enemies.length - 1; j >= 0; j--) {
                             const e = state.enemies[j];
-                            const zombieCenter = e.mesh.position.clone().add(new THREE.Vector3(0, 1.1 * e.parts.sizeScale, 0));
-                            const dist = b.mesh.position.distanceTo(zombieCenter);
-                            if (dist < e.radius + 0.35) {
-                                hit = true;
+                            const dist = b.mesh.position.distanceTo(e.mesh.position.clone().add(new THREE.Vector3(0, 1.35 * e.parts.sizeScale, 0)));
+                            if (dist < 1.15 * e.parts.sizeScale) {
                                 e.hp -= b.damage;
+                                hit = true;
 
-                                const knockMult = b.weaponKey === 'pistol40' ? 0.55 : 0.35;
-                                const bulletPush = b.dir.clone().setY(0).normalize().multiplyScalar(knockMult / Math.max(0.5, e.mass));
-                                e.mesh.position.add(bulletPush);
-
+                                const hitColor = b.weaponKey === 'revolver500' ? '#ffffff' : b.weaponKey === 'rifle556' ? '#38bdf8' : b.weaponKey === 'pistol40' ? '#ff7597' : '#ffea00';
+                                createSplat(b.mesh.position, hitColor);
                                 playSound('zombie_hit');
-                                createSplat(b.mesh.position, '#a8dadc');
 
                                 const hitMarker = document.getElementById('hit-marker');
                                 hitMarker.classList.add('active');
                                 setTimeout(() => hitMarker.classList.remove('active'), 80);
+
+                                const pushFactor = b.weaponKey === 'revolver500' ? 0.62 : b.weaponKey === 'rifle556' ? 0.45 : b.weaponKey === 'pistol40' ? 0.5 : 0.25;
+                                e.mesh.position.addScaledVector(b.dir, pushFactor / Math.max(0.4, e.mass));
 
                                 if (e.hp <= 0) {
                                     handleZombieKilled(j, e.mesh.position);
@@ -4483,36 +5030,74 @@
                         }
                     }
 
-                    if (hit || b.life <= 0 || Math.abs(b.mesh.position.x) > 86 || Math.abs(b.mesh.position.z) > 86) {
+                    if (hit || hitWall || b.life <= 0) {
                         scene.remove(b.mesh);
                         state.bullets.splice(i, 1);
                     }
                 }
 
-                for (let i = state.particles.length - 1; i >= 0; i--) {
-                    const p = state.particles[i];
-                    p.mesh.position.addScaledVector(p.vel, dt);
-                    p.vel.y -= 9.8 * dt;
-                    p.life -= p.decay;
-                    p.mesh.scale.setScalar(p.life);
-                    if (p.life <= 0) {
-                        scene.remove(p.mesh);
-                        state.particles.splice(i, 1);
+                // Zombies AI & Animations
+                for (let i = state.enemies.length - 1; i >= 0; i--) {
+                    const e = state.enemies[i];
+                    const steerDir = computeZombieSteering(e, p.pos);
+                    const flatDist = Math.hypot(p.pos.x - e.mesh.position.x, p.pos.z - e.mesh.position.z);
+
+                    if (flatDist > p.radius + e.radius - 0.05) {
+                        e.mesh.position.addScaledVector(steerDir, e.walkSpeed * dt);
+                    }
+
+                    const lookTargetX = e.mesh.position.x + steerDir.x;
+                    const lookTargetZ = e.mesh.position.z + steerDir.z;
+                    e.mesh.lookAt(lookTargetX, 0, lookTargetZ);
+
+                    e.bobTime += (7 + e.walkSpeed * 1.1) * dt;
+                    e.mesh.position.y = Math.abs(Math.sin(e.bobTime)) * 0.14;
+                    e.parts.head.rotation.z = Math.sin(e.bobTime * 0.5) * 0.08;
+                    e.parts.legL.rotation.x = Math.sin(e.bobTime) * 0.55;
+                    e.parts.legR.rotation.x = -Math.sin(e.bobTime) * 0.55;
+
+                    if (e.swipeAnimTime > 0) {
+                        e.swipeAnimTime = Math.max(0, e.swipeAnimTime - dt);
+                        const progress = 1 - (e.swipeAnimTime / 0.42);
+                        const swing = Math.sin(progress * Math.PI * 2);
+                        e.parts.armR.rotation.x = -0.8 + swing * 1.1;
+                        e.parts.armL.rotation.x = -0.8 - swing * 1.1;
+                        e.parts.armR.rotation.y = -swing * 0.45;
+                        e.parts.armL.rotation.y = swing * 0.45;
+                    } else {
+                        e.parts.armL.rotation.x = Math.sin(e.bobTime * 0.5) * 0.12;
+                        e.parts.armR.rotation.x = -Math.sin(e.bobTime * 0.5) * 0.12;
+                        e.parts.armL.rotation.y = 0;
+                        e.parts.armR.rotation.y = 0;
                     }
                 }
 
+                resolvePhysics(dt, moveDir);
+                updateWorldDrops(dt);
+                camera.position.copy(p.pos);
+                updateCurrentZoneAndPrompts();
+            }
+
+            // Splat Particles
+            for (let i = state.particles.length - 1; i >= 0; i--) {
+                const pt = state.particles[i];
+                pt.mesh.position.addScaledVector(pt.vel, dt);
+                pt.vel.y -= 10 * dt;
+                pt.life -= pt.decay;
+                pt.mesh.scale.setScalar(Math.max(0.01, pt.life));
+
+                if (pt.life <= 0) {
+                    scene.remove(pt.mesh);
+                    state.particles.splice(i, 1);
+                }
+            }
+
+            if (state.started && !state.gameOver) {
                 drawMinimap();
             }
 
             renderer.render(scene, camera);
         }
-
-        window.addEventListener('pagehide', () => {
-            saveBestScore(state.bestScore);
-            if (state.started && !state.gameOver) {
-                saveProgress(false);
-            }
-        });
 
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
