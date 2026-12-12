@@ -10,13 +10,25 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xombie Boogie!</title>
-    <meta name="claude:search"
-        content="Xombie Boogie is a first-person zombie shooter set in a chibi-style Tokyo district. Survive waves of citizen zombies, shop for guns, melee weapons and ammo, and play with a soccer ball. Looks like a colorful low-poly arcade shooter." />
-    <meta name="description" content="Xombie Boogie! - A thrilling zombie shooter experience!" />
+    <title>Xombie Boogie! – Free Chibi Tokyo Zombie Survival FPS</title>
+    <meta name="description"
+        content="Play Xombie Boogie!, a free browser-based chibi zombie survival FPS set in a neon-lit Tokyo district. Fight escalating zombie waves, unlock colorful weapons, collect upgrades and explore the arcade city." />
     <meta name="author" content="D474designs" />
-    <meta name="keywords"
-        content="xombie boogie, xombie, boogie, monster bash, monster mash, zombies, shooter, fps, shooter looter, free, online, free game, free online fps, free fps, gamecube, nintendo, psp, emulator, gameboy, playstation, x box, xbox, microsoft, sony, pokemon, tokyo, japan, nipon, kyoto, anime, manga, matcha, energy drinks, protein bars, food, city, cityscape, fun, fun game, no download necessary, no download, save, load, save progress, call of duty zombies, call of duty, counter strike, counter-strike, valve, half life, csgo, cod, pubg, fortnite" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="theme-color" content="#231942" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Xombie Boogie!" />
+    <meta property="og:title" content="Xombie Boogie! – Chibi Tokyo Zombie Survival FPS" />
+    <meta property="og:description"
+        content="Survive the neon streets of Tokyo in this free chibi-style zombie shooter. Battle escalating waves, upgrade your arsenal and explore." />
+    <meta property="og:image" content="./favicon.ico" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Xombie Boogie! – Chibi Tokyo Zombie Survival FPS" />
+    <meta name="twitter:description" content="A free browser-based chibi zombie survival FPS by D474designs." />
+    <link rel="canonical" href="https://d474service.github.io/" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"VideoGame","name":"Xombie Boogie!","genre":["Action","Shooter","Survival"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"author":{"@type":"Organization","name":"D474designs"},"description":"A free chibi-style first-person zombie survival shooter set in a neon-lit Tokyo district. Survive escalating waves, unlock weapons and explore the city."}
+    </script>
     <link rel="icon" href="./favicon.ico" type="image/x-icon" />
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -389,6 +401,9 @@
 
         .ammo-text {
             color: #1d7293;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.25px;
+            white-space: nowrap;
         }
 
         .crosshair {
@@ -952,6 +967,40 @@
             flex: 0 0 38%;
             font-size: 0.82em;
         }
+
+        /* Neon Tokyo / pastel-metal finish */
+        .shop-panel,
+        .screen-box {
+            backdrop-filter: blur(10px);
+        }
+
+        .shop-item-thumb {
+            box-shadow: inset 0 0 16px rgba(112, 214, 255, .22), 0 0 12px rgba(255, 158, 187, .16);
+        }
+
+        .zone-pill {
+            box-shadow: 0 3px 0 #ff7597, 0 0 18px rgba(255, 71, 126, .18);
+        }
+
+        .ammo-box {
+            border-color: #9b8cff;
+            box-shadow: 0 6px 0 #7464cf, 0 0 18px rgba(112, 214, 255, .22);
+        }
+
+        .buy-btn,
+        .btn {
+            letter-spacing: .35px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
     </style>
 </head>
 
@@ -1074,9 +1123,9 @@
         <div class="screen-overlay" id="menu-screen">
             <div class="screen-box">
                 <span class="tag-chibi">🌸 EXPANDED TOKYO DISTRICT & TACTICAL OUTFITTERS 🌸</span>
-                <h1>CHIBI ZOMBIE BASH!</h1>
-                <p>Explore realistic Tokyo streets with crosswalks, neon kanji billboards, Mont-Kiba Outdoor Armor
-                    Outfitters, glowing arcade cabinets, Bazooka rockets, Frag Grenades, Molotovs, and 5 melee tiers!
+                <h1>XOMBIE BOOGIE!</h1>
+                <p>Explore a neon-lit Tokyo district, battle evolving waves of chibi zombies, upgrade a pastel-metal
+                    arsenal, and discover konbini shops, arcades and hidden city details. Free to play in your browser.
                 </p>
 
                 <div class="controls-info">
@@ -1222,12 +1271,13 @@
             <path d="M 16.5 36.6 L 21.8 47 M 32.5 36.6 L 27.2 47" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
             <path d="M 35.5 37.2 L 16.5 47" stroke="#475569" stroke-width="3.2" stroke-linecap="round"/>
             <g>
-                <rect x="1.5" y="39" width="10" height="9" rx="2.5" fill="#2a2118"/>
-                <rect x="1.5" y="44.4" width="10" height="2" fill="#111827"/>
+                <rect x="1.5" y="39" width="10" height="9" rx="2.5" fill="#2563eb" stroke="#172554" stroke-width="0.7"/>
+                <rect x="1.5" y="44.4" width="10" height="2" fill="#172554"/>
                 <rect x="2.3" y="35.6" width="1.9" height="4" rx="0.9" fill="#e8b894"/>
                 <rect x="4.6" y="35" width="1.9" height="4.4" rx="0.9" fill="#e8b894"/>
                 <rect x="6.9" y="35.4" width="1.9" height="4" rx="0.9" fill="#e8b894"/>
                 <rect x="9.1" y="36.4" width="1.8" height="3.2" rx="0.9" fill="#e8b894"/>
+                <path d="M2 40.2 H11 M2.5 42.1 H10.5" stroke="#93c5fd" stroke-width="0.65" opacity="0.95"/>
             </g>
             <rect x="27.2" y="40.4" width="3.4" height="2.4" rx="0.8" transform="rotate(-26 28.9 41.6)" fill="#fbbf24"/>
 
@@ -1270,7 +1320,7 @@
             masterGain: null
         };
 
-        const CHIBI_TEMPO_BPM = 118;
+        const CHIBI_TEMPO_BPM = 122;
         const STEP_DURATION = (60 / CHIBI_TEMPO_BPM) / 2;
 
         function buildComplexTokyoScore() {
@@ -1445,7 +1495,7 @@
 
             if (!musicState.masterGain) {
                 musicState.masterGain = audioCtx.createGain();
-                musicState.masterGain.gain.setValueAtTime(0.21, audioCtx.currentTime);
+                musicState.masterGain.gain.setValueAtTime(0.185, audioCtx.currentTime);
                 musicState.masterGain.connect(audioCtx.destination);
             }
 
@@ -1511,6 +1561,25 @@
 
                 arpOsc.start(now);
                 arpOsc.stop(now + STEP_DURATION * 1.15);
+            }
+
+            // A quiet, rounded bell accent gives the arcade groove a little sparkle without a harsh transient.
+            if (data.arp && musicState.step % 4 === 2) {
+                const bell = audioCtx.createOscillator();
+                const bellGain = audioCtx.createGain();
+                const bellFilter = audioCtx.createBiquadFilter();
+                bell.type = 'sine';
+                bell.frequency.setValueAtTime(data.arp * 1.5, now);
+                bellFilter.type = 'lowpass';
+                bellFilter.frequency.setValueAtTime(4200, now);
+                bell.connect(bellFilter);
+                bellFilter.connect(bellGain);
+                bellGain.connect(musicState.masterGain);
+                bellGain.gain.setValueAtTime(0.0001, now);
+                bellGain.gain.linearRampToValueAtTime(0.022, now + 0.025);
+                bellGain.gain.exponentialRampToValueAtTime(0.0005, now + STEP_DURATION * 1.35);
+                bell.start(now);
+                bell.stop(now + STEP_DURATION * 1.4);
             }
 
             if (data.bass) {
@@ -2081,9 +2150,12 @@
                 }
             }
 
-            ctx.fillStyle = '#1e293b';
-            ctx.fillRect(0, 0, c.width, 18);
-            ctx.fillRect(0, c.height - 18, c.width, 18);
+            // No solid latitude bands: they wrap to the poles and can look like a dark spot at the sphere seam.
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            for (let y = 24; y < c.height; y += 32) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke();
+            }
 
             for (let i = 0; i <= 5; i++) {
                 const x1 = i * 102.4;
@@ -2823,7 +2895,9 @@
 
         const asphaltMat = new THREE.MeshLambertMaterial({ color: '#4a4e69' });
         const sideRoadMat = new THREE.MeshLambertMaterial({ color: '#5c607c' });
-        const sidewalkMat = new THREE.MeshLambertMaterial({ color: '#cbd5e1' });
+        const sidewalkMat = new THREE.MeshStandardMaterial({ color: '#cbd1d8', roughness: 0.92 });
+        const curbMat = new THREE.MeshStandardMaterial({ color: '#8d99a6', roughness: 0.86 });
+        const sidewalkJointMat = new THREE.MeshBasicMaterial({ color: '#aab4bf', transparent: true, opacity: 0.52 });
         const plazaMat = new THREE.MeshLambertMaterial({ color: '#ffe5ec' });
 
         // Raised concrete sidewalks flanking the main avenues
@@ -2837,6 +2911,17 @@
             swMesh.position.set(sx, 0.07, sz);
             swMesh.receiveShadow = true;
             townGroup.add(swMesh);
+            // Narrow raised curb at the street-facing edge.
+            const curb = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.12, 0.16), curbMat);
+            curb.position.set(sx, 0.12, sz + (sz < 0 ? 1 : -1) * (sd / 2 - 0.08));
+            curb.castShadow = true; curb.receiveShadow = true; townGroup.add(curb);
+            // Concrete expansion joints make the pavement read as individual poured slabs.
+            const count = Math.max(2, Math.floor(sd / 8));
+            for (let j = 1; j < count; j++) {
+                const joint = new THREE.Mesh(new THREE.BoxGeometry(sw - 0.25, 0.004, 0.025), sidewalkJointMat);
+                joint.position.set(sx, 0.143, sz - sd / 2 + j * (sd / count));
+                townGroup.add(joint);
+            }
         });
 
         const centerPlaza = new THREE.Mesh(new THREE.CylinderGeometry(17, 17.4, 0.1, 56), plazaMat);
@@ -4432,9 +4517,9 @@
         const pMag = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.2, 0.11), new THREE.MeshLambertMaterial({ color: '#6c757d' }));
         pMag.position.set(0, -0.14, 0.03);
         pMag.rotation.x = -0.24;
-        const pDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.11, 14), new THREE.MeshLambertMaterial({ color: '#1b263b' }));
+        const pDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.095, 18), new THREE.MeshStandardMaterial({ color: '#64748b', metalness: 0.68, roughness: 0.3 }));
         pDrum.rotation.z = Math.PI / 2;
-        pDrum.position.set(0, -0.15, -0.02);
+        pDrum.position.set(0, -0.205, 0.015);
         pDrum.visible = false;
         pistolGroup.add(pFrame, pSlide, pBarrel, pHeavyComp, pSightF, pGrip, pMag, pDrum);
         weaponPivot.add(pistolGroup);
@@ -4509,7 +4594,7 @@
 
         const bazBellFront = new THREE.Mesh(
             new THREE.CylinderGeometry(0.125, 0.095, 0.14, 16),
-            new THREE.MeshLambertMaterial({ color: '#1e293b' })
+            new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.72, roughness: 0.28 })
         );
         bazBellFront.rotation.x = Math.PI / 2;
         bazBellFront.position.set(0, 0.08, -0.78);
@@ -4526,7 +4611,7 @@
             new THREE.MeshLambertMaterial({ color: '#ef4444' })
         );
         bazWarhead.rotation.x = -Math.PI / 2;
-        bazWarhead.position.set(0, 0.08, -0.84);
+        bazWarhead.position.set(0, 0.08, -0.99);
 
         const bazGrip = new THREE.Mesh(
             new THREE.BoxGeometry(0.075, 0.22, 0.11),
@@ -4598,6 +4683,18 @@
         qsTip.position.y = 0.42;
         quickstickModel.add(qsShaft, qsHandle, qsTip);
 
+        // Reusable bevelled blade profile: tapered point, visible edge geometry and a subtle curve.
+        function makeForgedBlade(length, width, curve = 0, bevel = 0.012) {
+            const shape = new THREE.Shape();
+            shape.moveTo(-width * 0.48, 0);
+            shape.lineTo(width * 0.5, 0);
+            shape.lineTo(width * 0.47 + curve * 0.35, length * 0.72);
+            shape.quadraticCurveTo(width * 0.38 + curve, length * 0.91, curve, length);
+            shape.quadraticCurveTo(-width * 0.24 + curve * 0.2, length * 0.94, -width * 0.4, length * 0.72);
+            shape.closePath();
+            return new THREE.ExtrudeGeometry(shape, { depth: 0.035, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: bevel, bevelThickness: bevel, curveSegments: 8 });
+        }
+
         // 3. Hunting Machete (Heavy full-tang steel chopping blade + riveted hardwood handle)
         const macheteModel = new THREE.Group();
         macheteModel.visible = false;
@@ -4607,10 +4704,10 @@
         );
         machHandle.position.y = -0.22;
         const machBlade = new THREE.Mesh(
-            new THREE.BoxGeometry(0.014, 0.68, 0.088),
-            new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.85, roughness: 0.2 })
+            makeForgedBlade(0.68, 0.105, 0.018),
+            new THREE.MeshStandardMaterial({ color: '#dbeafe', metalness: 0.91, roughness: 0.19 })
         );
-        machBlade.position.set(0, 0.24, -0.012);
+        machBlade.position.set(0, -0.10, -0.03);
         const machSpine = new THREE.Mesh(
             new THREE.BoxGeometry(0.018, 0.68, 0.018),
             new THREE.MeshLambertMaterial({ color: '#1e293b' })
@@ -4631,13 +4728,16 @@
             new THREE.MeshStandardMaterial({ color: '#facc15', metalness: 0.8, roughness: 0.25 })
         );
         katTsuba.position.y = -0.06;
+        const katWrap = new THREE.Mesh(new THREE.TorusGeometry(0.027, 0.006, 6, 12), new THREE.MeshStandardMaterial({ color: '#f9a8d4', metalness: 0.35, roughness: 0.5 }));
+        katWrap.rotation.x = Math.PI / 2;
+        katWrap.position.y = -0.19;
         const katBlade = new THREE.Mesh(
-            new THREE.BoxGeometry(0.012, 0.96, 0.042),
-            new THREE.MeshStandardMaterial({ color: '#f8fafc', metalness: 0.92, roughness: 0.14 })
+            makeForgedBlade(0.96, 0.068, 0.026),
+            new THREE.MeshStandardMaterial({ color: '#f1f5f9', metalness: 0.96, roughness: 0.13 })
         );
-        katBlade.position.set(0, 0.42, -0.01);
+        katBlade.position.set(0, -0.06, -0.035);
         katBlade.rotation.x = -0.04;
-        katanaModel.add(katTsuka, katTsuba, katBlade);
+        katanaModel.add(katTsuka, katTsuba, katWrap, katBlade);
 
         // 5. Grand Dai Katana / Odachi (Long two-handed tsuka + sweeping extended blade)
         const daikatanaModel = new THREE.Group();
@@ -4653,16 +4753,16 @@
         );
         daiTsuba.position.y = -0.05;
         const daiBlade = new THREE.Mesh(
-            new THREE.BoxGeometry(0.015, 1.32, 0.052),
-            new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 0.95, roughness: 0.12 })
+            makeForgedBlade(1.32, 0.086, 0.035),
+            new THREE.MeshStandardMaterial({ color: '#e0f2fe', metalness: 0.97, roughness: 0.12 })
         );
-        daiBlade.position.set(0, 0.61, -0.018);
+        daiBlade.position.set(0, -0.05, -0.04);
         daiBlade.rotation.x = -0.055;
         const daiFuller = new THREE.Mesh(
-            new THREE.BoxGeometry(0.018, 1.15, 0.014),
-            new THREE.MeshBasicMaterial({ color: '#ff477e' })
+            new THREE.BoxGeometry(0.009, 1.08, 0.008),
+            new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.95, roughness: 0.2 })
         );
-        daiFuller.position.set(0, 0.56, 0.004);
+        daiFuller.position.set(0, 0.49, 0.006);
         daiFuller.rotation.x = -0.055;
         daikatanaModel.add(daiTsuka, daiTsuba, daiBlade, daiFuller);
 
@@ -5108,9 +5208,11 @@
                 );
                 g.add(bar, innerLabel);
             } else if (type === 'energy_drink') {
-                const can = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.44, 12), new THREE.MeshLambertMaterial({ color: '#2ec4b6' }));
-                const label = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.18, 12), new THREE.MeshLambertMaterial({ color: '#ffbe0b' }));
-                g.add(can, label);
+                const can = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.44, 12), new THREE.MeshStandardMaterial({ color: '#7c3aed', metalness: 0.58, roughness: 0.28, emissive: '#32105f', emissiveIntensity: 0.22 }));
+                const label = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.18, 12), new THREE.MeshStandardMaterial({ color: '#22d3ee', metalness: 0.42, roughness: 0.24, emissive: '#087c9a', emissiveIntensity: 0.2 }));
+                const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.025, 12), new THREE.MeshStandardMaterial({ color: '#dbeafe', metalness: 0.9, roughness: 0.18 }));
+                rim.position.y = 0.22;
+                g.add(can, label, rim);
             } else if (type === 'manga_book') {
                 const cover = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.5, 0.12), new THREE.MeshLambertMaterial({ color: '#ff7597' }));
                 const pages = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.46, 0.1), new THREE.MeshLambertMaterial({ color: '#ffffff' }));
@@ -5318,7 +5420,8 @@
 
         // Permanent 3D Bullet Holes on Walls/Floors/Buildings
         const bulletHoleMat = new THREE.MeshBasicMaterial({
-            color: '#1e1b24',
+            color: '#17131f',
+            side: THREE.DoubleSide,
             transparent: true,
             opacity: 0.85,
             depthWrite: false,
@@ -5326,7 +5429,8 @@
             polygonOffsetFactor: -4
         });
         const bulletHoleRingMat = new THREE.MeshBasicMaterial({
-            color: '#64748b',
+            color: '#94a3b8',
+            side: THREE.DoubleSide,
             transparent: true,
             opacity: 0.65,
             depthWrite: false,
@@ -5342,16 +5446,17 @@
             const scorch = new THREE.Mesh(new THREE.RingGeometry(0.052 * holeScale, 0.095 * holeScale, 10), bulletHoleRingMat);
             holeGroup.add(core, scorch);
 
-            holeGroup.position.copy(hitPos).addScaledVector(normal, 0.015);
-            const lookTarget = holeGroup.position.clone().add(normal);
-            holeGroup.lookAt(lookTarget);
-
-            townGroup.add(holeGroup);
+            const safeNormal = normal.clone().normalize();
+            holeGroup.position.copy(hitPos).addScaledVector(safeNormal, 0.022);
+            holeGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), safeNormal);
+            holeGroup.renderOrder = 5;
+            // Use the scene root rather than townGroup: ray hits may belong to props, arcade pieces or other groups.
+            scene.add(holeGroup);
             state.bulletHoles.push(holeGroup);
 
             if (state.bulletHoles.length > MAX_BULLET_HOLES) {
                 const oldest = state.bulletHoles.shift();
-                if (oldest) townGroup.remove(oldest);
+                if (oldest && oldest.parent) oldest.parent.remove(oldest);
             }
         }
 
@@ -5602,7 +5707,7 @@
 
                 if (t.fuse <= 0) {
                     if (t.kind === 'grenade') {
-                        detonateExplosion(t.mesh.position.clone(), 8.6, 30.0, 25);
+                        detonateExplosion(t.mesh.position.clone(), 10.2, 58.0, 34);
                     } else {
                         spawnMolotovFirePool(t.mesh.position);
                     }
@@ -5830,7 +5935,7 @@
             revolver500: { damage: 1.5, reach: 2.7, minDot: 0.3, cooldown: 0.5, knockback: 8, sound: 'swipe' },
             bazooka: { damage: 2.6, reach: 3.7, minDot: 0.2, cooldown: 0.85, knockback: 14, sound: 'swipe' }
         };
-        function triggerMeleeSwing(forceWeaponKey = null) {
+        function triggerMeleeSwing(forceWeaponKey = null, heavyAttack = false) {
             if (!state.started || state.paused || state.gameOver || state.shopOpen) return;
             if (state.player.meleeCooldown > 0) return;
 
@@ -5841,7 +5946,10 @@
             state.player.gunMelee = !heldMelee;
 
             state.player.meleeWeaponKey = weaponKey;
-            state.player.meleeCooldown = mDef.cooldown;
+            state.player.heavyMelee = Boolean(heavyAttack && heldMelee);
+            const attackDamage = heavyAttack && heldMelee ? mDef.damage * 1.85 : mDef.damage;
+            const attackReach = heavyAttack && heldMelee ? mDef.reach * 1.08 : mDef.reach;
+            state.player.meleeCooldown = heavyAttack ? mDef.cooldown * 1.28 : mDef.cooldown * 0.68;
             state.player.meleeAnim = 1.0;
 
             if (heldMelee) {
@@ -5853,6 +5961,7 @@
                 meleeGroup.visible = true;
             }
             playSound(mDef.sound);
+            if (heavyAttack && heldMelee) spawnFloatingText('HEAVY STRIKE!', window.innerWidth / 2, window.innerHeight / 2 + 58, '#f59e0b');
 
             const forward = new THREE.Vector3();
             camera.getWorldDirection(forward);
@@ -5869,7 +5978,7 @@
                     state.soccerBall.mesh.position.z - state.player.pos.z
                 );
                 const ballDist = toBall.length();
-                if (ballDist < mDef.reach + 0.5 && ballDist > 0.001) {
+                if (ballDist < attackReach + 0.5 && ballDist > 0.001) {
                     toBall.normalize();
                     if (forward.dot(toBall) > mDef.minDot) {
                         state.soccerBall.vel.addScaledVector(forward, 19.5 * pushPower);
@@ -5887,7 +5996,7 @@
                     prop.mesh.position.z - state.player.pos.z
                 );
                 const pDist = toProp.length();
-                if (pDist < mDef.reach + 0.4 && pDist > 0.001) {
+                if (pDist < attackReach + 0.4 && pDist > 0.001) {
                     toProp.normalize();
                     if (forward.dot(toProp) > mDef.minDot) {
                         prop.vel.addScaledVector(forward, (15.5 * pushPower) / prop.mass);
@@ -5907,13 +6016,13 @@
                     e.mesh.position.z - state.player.pos.z
                 );
                 const dist = toEnemy.length();
-                if (dist > mDef.reach + e.radius * 0.4 || dist < 0.001) continue;
+                if (dist > attackReach + e.radius * 0.4 || dist < 0.001) continue;
 
                 toEnemy.normalize();
                 if (forward.dot(toEnemy) > mDef.minDot) {
                     hitSomething = true;
                     e.knockbackVel.addScaledVector(forward, (mDef.knockback * 0.3 * pushPower) / Math.max(0.55, e.mass));
-                    damageZombie(e, mDef.damage, e.mesh.position.clone().add(new THREE.Vector3(0, 1.35, 0)));
+                    damageZombie(e, attackDamage, e.mesh.position.clone().add(new THREE.Vector3(0, 1.35, 0)));
                 }
             }
 
@@ -6106,6 +6215,11 @@
 
         function chooseZombieArchetypeForWave() {
             const r = Math.random();
+            // Introduce tougher silhouettes progressively instead of mixing every tier in wave one.
+            if (state.wave <= 1) return r < 0.78 ? 'normal' : 'fast';
+            if (state.wave <= 2) return r < 0.48 ? 'normal' : r < 0.88 ? 'fast' : 'tank';
+            if (state.wave <= 4) return r < 0.34 ? 'normal' : r < 0.62 ? 'fast' : 'tank';
+            if (state.wave <= 6) return r < 0.25 ? 'normal' : r < 0.48 ? 'fast' : r < 0.82 ? 'tank' : 'heavy';
             if (state.wave === 1) {
                 if (r < 0.25) return 'fast';
                 if (r < 0.85) return 'normal';
@@ -6130,7 +6244,7 @@
 
             document.getElementById('wave-display').innerText = `WAVE ${state.wave}`;
             document.getElementById('zombies-remaining').innerText = `ZOMBIES LEFT: ${state.enemiesRemaining}`;
-            document.getElementById('zombie-strength-display').innerText = `SPRINTERS • WALKERS • BRUISERS • JUGGERNAUTS`;
+            document.getElementById('zombie-strength-display').innerText = state.wave <= 1 ? 'WALKERS • SPRINTERS' : state.wave <= 2 ? 'WALKERS • SPRINTERS • BRUISERS' : 'MIXED HORDE • ALL TIERS';
 
             const waveScreen = document.getElementById('wave-screen');
             const stickerWrap = document.getElementById('wave-sticker-wrap');
@@ -6810,8 +6924,8 @@
                     {
                         id: 'energy_drink',
                         thumbKey: 'energy_drink',
-                        title: `⚡ Sakura Energy Drink (Owned: ${state.inventory.energyDrinks})`,
-                        desc: 'Press [J] for +28% Sprint Speed, +15% Zombie Push & +15 HP for 18 seconds.',
+                        title: `⚡ Sakura Neon Energy Drink (Owned: ${state.inventory.energyDrinks})`,
+                        desc: 'A chilled purple-and-cyan neon can. Press [J] for +28% Sprint Speed, +15% Zombie Push & +15 HP for 18 seconds.',
                         reqLevel: 1,
                         cost: drinkPrice,
                         bought: false
@@ -7277,10 +7391,15 @@
                 state.inventory.molotovs += 2;
             } else if (item.id === 'buy_bazooka') {
                 state.weapons.owned.bazooka = true;
-                state.weapons.ammo.bazooka = 1;
+                state.weapons.ammo.bazooka = Math.max(1, state.weapons.ammo.bazooka || 0);
                 state.weapons.ammoReserve.rocket += 2;
             } else if (item.id === 'ammo_rocket_pack') {
                 state.weapons.ammoReserve.rocket += 3;
+                // The launcher is single-shot: a purchased pack should visibly feed an empty tube.
+                if (state.weapons.owned.bazooka && state.weapons.ammo.bazooka <= 0) {
+                    state.weapons.ammo.bazooka = 1;
+                    state.weapons.ammoReserve.rocket = Math.max(0, state.weapons.ammoReserve.rocket - 1);
+                }
             } else if (item.id === 'buy_quickstick') {
                 state.weapons.owned.quickstick = true;
             } else if (item.id === 'buy_machete') {
@@ -7399,7 +7518,7 @@
                     if (state.coins >= c) { w.ammoReserve[k] += r; state.coins -= c; progress = true; bought = true; }
                 }
             }
-            if (bought) { playSound('coin'); renderShopItems(); }
+            if (bought) { playSound('coin'); refreshWeaponViewmodel(); syncHUD(); renderShopItems(); }
         }
 
         // Player Movement & First-Person Animations
@@ -7422,15 +7541,20 @@
             if (state.keys['KeyA'] || state.keys['ArrowLeft']) moveDir.sub(right);
             if (moveDir.lengthSq() > 0) moveDir.normalize();
 
-            state.player.vel.x = moveDir.x * speed;
-            state.player.vel.z = moveDir.z * speed;
+            const grounded = state.player.canJump;
+            const moveControl = grounded ? 1 : 0.72;
+            const desiredVX = moveDir.x * speed * moveControl;
+            const desiredVZ = moveDir.z * speed * moveControl;
+            const accel = grounded ? 13 : 5.5;
+            state.player.vel.x += (desiredVX - state.player.vel.x) * Math.min(1, accel * dt);
+            state.player.vel.z += (desiredVZ - state.player.vel.z) * Math.min(1, accel * dt);
 
             if (state.keys['Space'] && state.player.canJump) {
-                state.player.vel.y = 8.4;
+                state.player.vel.y = 7.25;
                 state.player.canJump = false;
             }
 
-            state.player.vel.y -= 21 * dt;
+            state.player.vel.y -= 19.5 * dt;
             state.player.pos.y += state.player.vel.y * dt;
 
             if (state.player.pos.y <= state.player.height) {
@@ -7490,6 +7614,10 @@
             if (state.player.meleeCooldown > 0) {
                 state.player.meleeCooldown = Math.max(0, state.player.meleeCooldown - dt);
             }
+            // Holding left mouse with a melee weapon chains the quicker light attack at its tuned cadence.
+            if (state.mouseDown && MELEE_DEFS[state.weapons.active] && state.player.meleeCooldown <= 0) {
+                triggerMeleeSwing(null, false);
+            }
             if (state.player.meleeAnim > 0) {
                 state.player.meleeAnim = Math.max(0, state.player.meleeAnim - dt * 3.8);
                 const swingCurve = Math.sin((1 - state.player.meleeAnim) * Math.PI);
@@ -7500,12 +7628,17 @@
                         weaponPivot.rotation.z = 0.5 * swingCurve;
                         weaponPivot.position.x = 0.34 - 0.35 * swingCurve;
                     } else if (ga === 'pistol40' || ga === 'revolver500') {
-                        weaponPivot.rotation.x = -0.95 * swingCurve;
-                        weaponPivot.position.x = 0.34 - 0.12 * swingCurve;
+                        // Short forward barrel jab for the sidearms.
+                        weaponPivot.rotation.x = -0.72 * swingCurve;
+                        weaponPivot.rotation.y = 0.12 * swingCurve;
+                        weaponPivot.position.z = -0.68 - 0.34 * swingCurve;
+                        weaponPivot.position.x = 0.34 - 0.08 * swingCurve;
                     } else {
-                        weaponPivot.rotation.y = -2.4 * swingCurve;
-                        weaponPivot.rotation.z = 0.25 * swingCurve;
-                        weaponPivot.position.x = 0.34 - 0.18 * swingCurve;
+                        // Rifle stock / butt-end strike: rotate the receiver across the body.
+                        weaponPivot.rotation.y = -2.05 * swingCurve;
+                        weaponPivot.rotation.z = 0.42 * swingCurve;
+                        weaponPivot.position.x = 0.34 - 0.22 * swingCurve;
+                        weaponPivot.position.z = -0.68 + 0.12 * swingCurve;
                     }
                     if (state.player.meleeAnim === 0) {
                         weaponPivot.rotation.y = 0;
@@ -7680,8 +7813,10 @@
 
         document.addEventListener('mousemove', (e) => {
             if (document.pointerLockElement === renderer.domElement && state.started && !state.paused && !state.gameOver && !state.shopOpen) {
-                state.player.yaw -= e.movementX * 0.0022;
-                state.player.pitch -= e.movementY * 0.0022;
+                const mx = THREE.MathUtils.clamp(e.movementX || 0, -180, 180);
+                const my = THREE.MathUtils.clamp(e.movementY || 0, -140, 140);
+                state.player.yaw -= mx * 0.00185;
+                state.player.pitch -= my * 0.00185;
                 state.player.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, state.player.pitch));
             }
         });
@@ -7693,11 +7828,12 @@
                     if (document.pointerLockElement !== renderer.domElement) {
                         renderer.domElement.requestPointerLock();
                     }
-                    shoot();
+                    if (MELEE_DEFS[state.weapons.active]) triggerMeleeSwing(null, false);
+                    else shoot();
                 }
             } else if (e.button === 2) {
                 if (state.started && !state.paused && !state.gameOver && !state.shopOpen) {
-                    triggerMeleeSwing();
+                    triggerMeleeSwing(null, Boolean(MELEE_DEFS[state.weapons.active]));
                 }
             }
         });
@@ -7987,7 +8123,7 @@
             state.throwables = [];
             state.firePools.forEach(fp => scene.remove(fp.mesh));
             state.firePools = [];
-            state.bulletHoles.forEach(h => townGroup.remove(h));
+            state.bulletHoles.forEach(h => { if (h.parent) h.parent.remove(h); });
             state.bulletHoles = [];
             state.particles.forEach(p => scene.remove(p.mesh));
             state.particles = [];
@@ -8238,13 +8374,13 @@
                 drawMinimap();
             } else if (!state.started && !state.gameOver) {
                 const orbitAngle = now * 0.00018;
-                const orbitRadius = 46;
+                const orbitRadius = 68;
                 camera.position.set(
                     Math.cos(orbitAngle) * orbitRadius,
-                    19.5,
+                    27,
                     Math.sin(orbitAngle) * orbitRadius
                 );
-                camera.lookAt(0, 7.5, 0);
+                camera.lookAt(0, 9.5, 0);
             }
 
             renderer.render(scene, camera);
@@ -8254,6 +8390,36 @@
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+
+        // Visual polish pass: softly tint arcade emissives and give neon-lit storefronts a gentle bloom-like halo.
+        function applyTokyoNeonPolish() {
+            townGroup.traverse((obj) => {
+                if (!obj.isMesh || !obj.material) return;
+                const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                mats.forEach((mat) => {
+                    if (!mat || !mat.color) return;
+                    const name = `${mat.name || ''} ${obj.name || ''}`.toLowerCase();
+                    if (name.includes('arcade') || name.includes('neon') || name.includes('sign')) {
+                        if ('emissive' in mat) {
+                            mat.emissive = mat.emissive || new THREE.Color('#000000');
+                            mat.emissiveIntensity = Math.max(mat.emissiveIntensity || 0, 0.32);
+                        }
+                    }
+                });
+            });
+        }
+        applyTokyoNeonPolish();
+        [
+            { x: -41.5, y: 2.5, z: 25.5, color: '#67e8f9' },
+            { x: -38.5, y: 2.1, z: 25.5, color: '#f0abfc' },
+            { x: -35.5, y: 2.4, z: 25.5, color: '#a78bfa' },
+            { x: -32.5, y: 2.2, z: 25.5, color: '#5eead4' }
+        ].forEach(({ x, y, z, color }) => {
+            const glow = new THREE.PointLight(color, 0.42, 8, 2);
+            glow.position.set(x, y, z);
+            scene.add(glow);
         });
 
         animate();
