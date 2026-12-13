@@ -6939,6 +6939,37 @@
             return false;
         }
 
+        // Height of the highest low obstacle top under the player's feet (0 = street level)
+        function playerSupportHeight(x, z, r, feet) {
+            let best = 0;
+            const rr = r * 0.85;
+            for (let i = 0; i < state.colliders.length; i++) {
+                const col = state.colliders[i];
+                if (col.height > 1.5 || col.height <= best || col.height > feet + 0.35) continue;
+                if (col.type === 'circle') {
+                    const dx = x - col.x, dz = z - col.z;
+                    if (dx * dx + dz * dz < (rr + col.r) * (rr + col.r)) best = col.height;
+                } else {
+                    const cx = Math.max(col.minX, Math.min(x, col.maxX));
+                    const cz = Math.max(col.minZ, Math.min(z, col.maxZ));
+                    const dx = x - cx, dz = z - cz;
+                    if (dx * dx + dz * dz < rr * rr) best = col.height;
+                }
+            }
+            return best;
+        }
+
+        function unstickPlayer(stepH) {
+            const P = state.player;
+            for (let d = 0.4; d <= 5; d += 0.4) {
+                for (let k = 0; k < 12; k++) {
+                    const ang = (k / 12) * Math.PI * 2;
+                    const x = P.pos.x + Math.cos(ang) * d, z = P.pos.z + Math.sin(ang) * d;
+                    if (!checkEntityCollision(x, z, P.radius, stepH)) { P.pos.x = x; P.pos.z = z; return; }
+                }
+            }
+        }
+
         function isPointBlocked(x, z, r = 0.25) {
             return checkEntityCollision(x, z, r, 0);
         }
@@ -8029,10 +8060,10 @@
 
                     const pNewX = state.player.pos.x - nx * overlap * playerShare;
                     const pNewZ = state.player.pos.z - nz * overlap * playerShare;
-                    if (!checkEntityCollision(pNewX, state.player.pos.z, playerRadius, 1.15)) {
+                    if (!checkEntityCollision(pNewX, state.player.pos.z, playerRadius, state.player.pos.y - state.player.height + 0.35)) {
                         state.player.pos.x = pNewX;
                     }
-                    if (!checkEntityCollision(state.player.pos.x, pNewZ, playerRadius, 1.15)) {
+                    if (!checkEntityCollision(state.player.pos.x, pNewZ, playerRadius, state.player.pos.y - state.player.height + 0.35)) {
                         state.player.pos.z = pNewZ;
                     }
                 }
@@ -9193,28 +9224,33 @@
                 state.player.canJump = false;
             }
 
-            state.player.vel.y -= 19.5 * dt;
-            state.player.pos.y += state.player.vel.y * dt;
+            const P = state.player;
+            const feet0 = P.pos.y - P.height;
+            const stepH = feet0 + 0.35; // obstacles whose top is within reach of the feet can be stepped/jumped onto
 
-            if (state.player.pos.y <= state.player.height) {
-                state.player.pos.y = state.player.height;
-                state.player.vel.y = 0;
-                state.player.canJump = true;
-            }
+            const totalStepX = (P.vel.x + P.knockbackVel.x) * dt;
+            const totalStepZ = (P.vel.z + P.knockbackVel.z) * dt;
+            P.knockbackVel.multiplyScalar(Math.pow(0.05, dt));
 
-            const totalStepX = (state.player.vel.x + state.player.knockbackVel.x) * dt;
-            const totalStepZ = (state.player.vel.z + state.player.knockbackVel.z) * dt;
-            state.player.knockbackVel.multiplyScalar(Math.pow(0.05, dt));
+            const nextX = P.pos.x + totalStepX;
+            const nextZ = P.pos.z + totalStepZ;
+            if (!checkEntityCollision(nextX, P.pos.z, P.radius, stepH)) P.pos.x = nextX;
+            if (!checkEntityCollision(P.pos.x, nextZ, P.radius, stepH)) P.pos.z = nextZ;
 
-            const stepClearance = state.player.pos.y > state.player.height + 0.15 ? 1.15 : 0;
-            const nextX = state.player.pos.x + totalStepX;
-            const nextZ = state.player.pos.z + totalStepZ;
+            // Never stay embedded in an obstacle: pop out to the nearest free spot
+            if (checkEntityCollision(P.pos.x, P.pos.z, P.radius, stepH)) unstickPlayer(stepH);
 
-            if (!checkEntityCollision(nextX, state.player.pos.z, state.player.radius, stepClearance)) {
-                state.player.pos.x = nextX;
-            }
-            if (!checkEntityCollision(state.player.pos.x, nextZ, state.player.radius, stepClearance)) {
-                state.player.pos.z = nextZ;
+            // Vertical motion with real obstacle tops to land and stand on
+            P.vel.y -= 19.5 * dt;
+            const newY = P.pos.y + P.vel.y * dt;
+            const groundY = playerSupportHeight(P.pos.x, P.pos.z, P.radius, feet0) + P.height;
+            if (newY <= groundY) {
+                P.pos.y = groundY;
+                P.vel.y = 0;
+                P.canJump = true;
+            } else {
+                P.pos.y = newY;
+                P.canJump = false;
             }
 
             camera.position.copy(state.player.pos);
