@@ -8296,6 +8296,7 @@
 
         function tryRequestPointerLock() {
             try {
+                if (document.pointerLockElement === renderer.domElement) return;
                 const res = renderer.domElement.requestPointerLock && renderer.domElement.requestPointerLock();
                 if (res && typeof res.catch === 'function') res.catch(() => { });
             } catch (_) { }
@@ -9324,6 +9325,10 @@
             }
         });
 
+        document.addEventListener('pointerlockerror', () => {
+            // Ignore transient browser pointer-lock cooldown errors cleanly
+        });
+
         // Pause / Resume / Quit Workflow
         function pauseGame() {
             if (!state.started || state.gameOver || state.paused) return;
@@ -9904,9 +9909,3 @@
         if (new URLSearchParams(window.location.search).get('autostart') === '1') {
             startGame(null);
         }
-
-        animate();
-    </script>
-</body>
-
-</html>
