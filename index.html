@@ -2076,28 +2076,28 @@
                 secondaryMetal: '#f7c5d0',
                 grip: '#f6d6c2',
                 accent: '#fde68a',
-                upgrades: { heavyBarrel: '#7fe3c4', extMag: '#a7f3d0', drumMag: '#b5b8ff' }
+                upgrades: { heavyBarrel: '#5eead4', extMag: '#86efac', drumMag: '#7dd3fc' }
             },
             rifle556: {
                 baseMetal: '#93d5fa',
                 secondaryMetal: '#bae6fd',
                 grip: '#dbeafe',
                 accent: '#c4b5fd',
-                upgrades: { heavyBarrel: '#fda4af', extMag: '#fdba8c', drumMag: '#fde68a' }
+                upgrades: { heavyBarrel: '#fdba74', extMag: '#fca5a5', drumMag: '#fde047' }
             },
             pistol40: {
                 baseMetal: '#c9b1ff',
                 secondaryMetal: '#ddd6fe',
                 grip: '#f5c2dc',
                 accent: '#99f6e4',
-                upgrades: { heavyBarrel: '#6ee7b7', extMag: '#a5f3fc', drumMag: '#fdba74' }
+                upgrades: { heavyBarrel: '#bef264', extMag: '#fde68a', drumMag: '#6ee7b7' }
             },
             revolver500: {
-                baseMetal: '#e9d5ff',
-                secondaryMetal: '#bae6fd',
-                grip: '#eab8a8',
-                accent: '#f9a8d4',
-                upgrades: { extendedBarrel: '#f9a8d4', speedLoader: '#86efac', skeletonHammer: '#7dd3fc', spurExtension: '#fde047' }
+                baseMetal: '#fcd88a',
+                secondaryMetal: '#fdebc0',
+                grip: '#c98a62',
+                accent: '#fb923c',
+                upgrades: { extendedBarrel: '#a78bfa', speedLoader: '#38bdf8', skeletonHammer: '#e879f9', spurExtension: '#818cf8' }
             },
             bazooka: {
                 baseMetal: '#9ae6b4',
@@ -2355,21 +2355,141 @@
             return tex;
         }
 
+        // ---- Store promo posters: every poster is unique (copy, art, layout, colours, badge, decoration) and draws the same drop that sits above the shop ----
+        const _posterKindCount = {};
+        let _posterSerial = 0;
+        const POSTER_COPY = {
+            konbini: [
+                { head: 'CHIBI KONBINI', title: 'NEON VOLT DRINK', l2: '+28% SPD • +15 HP', l3: 'PROTEIN BAR +45 HP', art: 'both' },
+                { head: '24H SNACK RUSH', title: 'PROTEIN BAR', l2: 'CHECKERED CRUNCH', l3: '+45 HP INSTANTLY', art: 'bar' },
+                { head: 'ENERGY HOUR', title: 'NEON VOLT', l2: 'CYAN CHARGE • PURPLE PUNCH', l3: 'RUN FASTER, FIGHT LONGER', art: 'can' },
+                { head: 'COMBO DEAL', title: 'BAR + DRINK', l2: 'FUEL UP BEFORE THE HORDE', l3: 'TWO PICKUPS, ONE STOP', art: 'both' },
+                { head: 'LATE NIGHT FUEL', title: 'STAY IN THE FIGHT', l2: 'HEAL +45 • SPEED +28%', l3: 'OPEN ALL NIGHT', art: 'both' }
+            ],
+            matcha: [
+                { head: 'MATCHA CAFÉ', title: 'CEREMONIAL MATCHA', l2: '110% OVERHEAL BREW', l3: '+10s STACKABLE REGEN' },
+                { head: 'WHISKED FRESH', title: 'GREEN TEA LATTE', l2: 'SLOW SIP • FAST HEAL', l3: 'REGEN THAT STACKS' },
+                { head: 'TEA TIME', title: 'MATCHA FOAM CUP', l2: 'CREAMY CALM IN A CUP', l3: 'OVERHEAL TO 110%' },
+                { head: 'ZEN BREAK', title: 'CALM & REGEN', l2: 'BREATHE • SIP • SURVIVE', l3: 'EXTRA +10s EACH CUP' },
+                { head: 'SWEET SPOT', title: 'CAFÉ SPECIAL', l2: 'HOT BREW OF THE DAY', l3: 'HEALTH OVER TIME' }
+            ],
+            manga: [
+                { head: 'MANGA LOUNGE', title: 'SHONEN VOLUMES', l2: 'INSTANT +850 XP!', l3: 'LEVEL UP FAST [L]' },
+                { head: 'NEW RELEASE', title: 'VOLUME 99 OUT NOW', l2: 'READ TO LEVEL UP', l3: '+850 XP PER VOLUME' },
+                { head: 'BOOK SALE', title: 'STACK THE SHELVES', l2: 'KNOWLEDGE IS POWER', l3: 'UNLOCK GEAR FASTER' },
+                { head: 'READ & RISE', title: 'PAGE-TURNER XP', l2: 'CLIFFHANGERS INCLUDED', l3: 'LEVEL UP FAST [L]' },
+                { head: 'SERIES FINALE', title: 'EPIC SHONEN ARC', l2: 'COLLECT THEM ALL', l3: 'INSTANT +850 XP!' }
+            ],
+            gunshop: [
+                { head: 'TACTICAL SHOP', title: 'PASTEL ARSENAL', l2: '5.56 • .500 • BAZOOKA', l3: 'KATANAS & ORDNANCE' },
+                { head: 'AMMO SALE', title: 'ROCKET CRATES', l2: 'BLAST THE HORDE', l3: 'BAZOOKA READY' },
+                { head: 'LICENSED ARMS', title: 'GEAR UP', l2: 'GUNS • MODS • AMMO', l3: 'UPGRADES PER GUN' },
+                { head: 'HEAVY ORDNANCE', title: 'BIG BOOM BOX', l2: 'GRENADES & MOLOTOVS', l3: 'STOCK UP TODAY' },
+                { head: 'GUN SHOP', title: 'LOCK & LOAD', l2: 'OWN THE GUN FIRST', l3: 'THEN MOD IT OUT' }
+            ],
+            cabelas: [
+                { head: 'MONT-KIBA GEAR', title: '5 ARMOR TIERS', l2: 'KEVLAR • SAT • JGSDF', l3: 'EOD SUIT: 85% BLAST DEF' },
+                { head: 'OUTDOOR SALE', title: 'TRAIL-READY ARMOR', l2: 'LIGHT • TOUGH • WARM', l3: 'GEAR UP TO SURVIVE' },
+                { head: 'ARMOR UP', title: 'CHEST PLATE', l2: 'STOPS BITES & BLASTS', l3: 'TIER UPGRADES INSIDE' },
+                { head: 'SUMMIT SERIES', title: 'EXPEDITION VEST', l2: 'SHOULDER GUARDS INCLUDED', l3: 'BUILT FOR THE HORDE' },
+                { head: 'WILDERNESS DEAL', title: 'SURVIVOR SET', l2: 'KEVLAR TO EOD', l3: 'PICK YOUR TIER' }
+            ],
+            arcade: [
+                { head: 'KAWAII ARCADE', title: 'RETRO CABINETS', l2: 'STAR FIGHTER • DANCE', l3: 'WALK IN & PLAY!' },
+                { head: 'HIGH SCORE', title: 'BEAT THE BOSS', l2: 'INSERT COIN', l3: 'TOP 10 WINS A PRIZE' },
+                { head: 'PLAYER ONE', title: 'JOYSTICK JAM', l2: 'BUTTON MASHERS WELCOME', l3: 'FREE PLAY TONIGHT' },
+                { head: 'GAME NIGHT', title: 'PIXEL PARTY', l2: '8-BIT CLASSICS', l3: 'WALK IN & PLAY!' },
+                { head: 'COIN-OP', title: 'ARCADE FEVER', l2: 'RACE • FIGHT • DANCE', l3: 'LEVEL UP YOUR NIGHT' }
+            ]
+        };
+        const POSTER_PALETTES = {
+            konbini: [{ bg: '#1b1038', accent: '#22d3ee', sub: '#c084fc' }, { bg: '#2a0f4a', accent: '#facc15', sub: '#67e8f9' }, { bg: '#0f2a4a', accent: '#e879f9', sub: '#fde047' }],
+            matcha: [{ bg: '#133a2b', accent: '#86efac', sub: '#fde68a' }, { bg: '#1f3d1a', accent: '#bef264', sub: '#f9a8d4' }, { bg: '#0f3a3a', accent: '#5eead4', sub: '#fef08a' }],
+            manga: [{ bg: '#500724', accent: '#ff9ebb', sub: '#fde047' }, { bg: '#3b0764', accent: '#f0abfc', sub: '#67e8f9' }, { bg: '#7c2d12', accent: '#fdba74', sub: '#fbcfe8' }],
+            gunshop: [{ bg: '#1e1b4b', accent: '#f9a8d4', sub: '#93c5fd' }, { bg: '#0c2a4a', accent: '#fdba74', sub: '#a7f3d0' }, { bg: '#2e1065', accent: '#fde047', sub: '#7dd3fc' }],
+            cabelas: [{ bg: '#1c2b18', accent: '#facc15', sub: '#7dd3fc' }, { bg: '#0f2a3a', accent: '#bef264', sub: '#fdba74' }, { bg: '#3a2410', accent: '#7dd3fc', sub: '#fde68a' }],
+            arcade: [{ bg: '#2e1065', accent: '#e879f9', sub: '#38bdf8' }, { bg: '#0f172a', accent: '#22d3ee', sub: '#f472b6' }, { bg: '#4a044e', accent: '#fde047', sub: '#67e8f9' }]
+        };
+        const POSTER_LAYOUTS = ['stripes', 'dots', 'rays', 'grid', 'waves', 'checks', 'burst', 'diagonal'];
+        const POSTER_BADGES = ['NEW!', 'HOT!', '-20%', 'BEST', 'SALE', 'TOP', 'LIMITED', '★'];
+
+        function _posterRng(seed) {
+            let t = seed >>> 0;
+            return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+        }
+
+        // Draws the same 3D drop that sits above the store, seen from the front (u = pixels per world unit)
+        function _drawPosterArt(ctx, kind, art, cx, cy, u) {
+            const R = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(cx + (x - w / 2) * u, cy - (y + h / 2) * u, w * u, h * u); };
+            const E = (x, y, rx, ry, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(cx + x * u, cy - y * u, rx * u, ry * u, 0, 0, Math.PI * 2); ctx.fill(); };
+            const P = (pts, col) => { ctx.fillStyle = col; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, cx + x * u, cy - y * u)); ctx.closePath(); ctx.fill(); };
+            const drawBar = (x, y, s) => {
+                ctx.save(); ctx.translate(cx + x * u, cy - y * u); ctx.rotate(-0.25);
+                ctx.drawImage(proteinBarCheckerTex.image, -1.3 * s * u, -0.425 * s * u, 2.6 * s * u, 0.85 * s * u);
+                ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2; ctx.strokeRect(-1.3 * s * u, -0.425 * s * u, 2.6 * s * u, 0.85 * s * u);
+                ctx.restore();
+            };
+            const drawCan = (x, y, s) => {
+                const w = 1.36 * s, h = 1.9 * s;
+                ctx.save(); ctx.translate(cx + x * u, cy - y * u);
+                ctx.drawImage(energyDrinkLabelTex.image, -w / 2 * u, -h / 2 * u, w * u, h * u);
+                ctx.fillStyle = ENERGY_DRINK_COLORS.rimSilver;
+                ctx.beginPath(); ctx.moveTo(-0.56 * s * u, -h / 2 * u); ctx.lineTo(0.56 * s * u, -h / 2 * u); ctx.lineTo(0.68 * s * u, (-h / 2 + 0.22 * s) * u); ctx.lineTo(-0.68 * s * u, (-h / 2 + 0.22 * s) * u); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = ENERGY_DRINK_COLORS.accentCyan; ctx.fillRect(-0.7 * s * u, (h / 2 - 0.14 * s) * u, 1.4 * s * u, 0.14 * s * u);
+                ctx.fillStyle = ENERGY_DRINK_COLORS.bodyDeepPurple; ctx.fillRect(-0.6 * s * u, (h / 2) * u, 1.2 * s * u, 0.18 * s * u);
+                ctx.restore();
+            };
+            if (kind === 'konbini') {
+                if (art === 'bar') drawBar(0, 0, 1.3);
+                else if (art === 'can') drawCan(0, 0, 1.25);
+                else { drawBar(-1.1, -0.3, 1); drawCan(1.25, 0.1, 1); }
+            } else if (kind === 'matcha') {
+                P([[-1.15, 1], [1.15, 1], [0.85, -1], [-0.85, -1]], '#74c69d');
+                R(0, 0.95, 2.16, 0.35, '#d8f3dc');
+                E(0, 1.13, 1.08, 0.2, '#d8f3dc');
+                E(0, 1.13, 0.8, 0.12, '#b7e4c7');
+            } else if (kind === 'manga') {
+                R(0, 0, 1.85, 2.5, '#ff7597');
+                R(0.08, 0, 1.65, 2.3, '#ffffff');
+                R(-0.86, 0, 0.14, 2.5, '#e0457a');
+            } else if (kind === 'gunshop') {
+                R(0, -0.1, 2.2, 1.35, '#0284c7');
+                R(0, -0.1, 2.26, 0.35, '#facc15');
+                R(0, 1.15 - 0.1, 2.4, 0.56, '#4d7c0f');
+                P([[1.2, 1.31], [1.2 + 0.7, 1.05], [1.2, 0.79]].map(([x, y]) => [x, y]), '#ef4444');
+            } else if (kind === 'cabelas') {
+                R(0, 0, 1.9, 2.1, '#0284c7');
+                R(0, 0, 1.3, 1.25, '#38bdf8');
+                R(-1.15, 0.65, 0.55, 0.7, '#0369a1');
+                R(1.15, 0.65, 0.55, 0.7, '#0369a1');
+            } else {
+                R(0, -0.6, 2.2, 0.5, '#9d4edd');
+                R(-0.45, 0.15, 0.24, 1.1, '#e2e8f0');
+                E(-0.45, 0.75, 0.38, 0.38, '#ff477e');
+                E(0.45, -0.35, 0.24, 0.12, '#facc15');
+                E(0.65, -0.35, 0.24, 0.12, '#38bdf8');
+            }
+        }
+
         function createStorePromoPosterTexture(dropKind) {
+            const kind = POSTER_COPY[dropKind] ? dropKind : 'konbini';
+            const serial = _posterSerial++;
+            const kc = _posterKindCount[kind] = (_posterKindCount[kind] || 0);
+            _posterKindCount[kind] = kc + 1;
+            const rng = _posterRng(0x9e3779b1 * (serial + 3) + kc * 977);
+            const copy = POSTER_COPY[kind][kc % POSTER_COPY[kind].length];
+            const pals = POSTER_PALETTES[kind];
+            const pal = pals[Math.floor(kc / 2) % pals.length];
+            const layout = POSTER_LAYOUTS[(kc * 3 + serial) % POSTER_LAYOUTS.length];
+            const mirror = rng() < 0.5 ? -1 : 1;
+            const tilt = (rng() - 0.5) * 0.3;
+            const scale = 0.92 + rng() * 0.28;
+            const badge = POSTER_BADGES[Math.floor(rng() * POSTER_BADGES.length)];
+
             const c = document.createElement('canvas');
             c.width = 256;
             c.height = 384;
             const ctx = c.getContext('2d');
-
-            const palette = {
-                konbini: { bg: '#1b1038', accent: ENERGY_DRINK_COLORS.accentCyan, sub: '#c084fc' },
-                matcha: { bg: '#133a2b', accent: '#86efac', sub: '#fde68a' },
-                manga: { bg: '#500724', accent: '#ff9ebb', sub: '#fde047' },
-                gunshop: { bg: '#1e1b4b', accent: '#f9a8d4', sub: '#93c5fd' },
-                cabelas: { bg: '#1c2b18', accent: '#facc15', sub: '#7dd3fc' },
-                arcade: { bg: '#2e1065', accent: '#e879f9', sub: '#38bdf8' }
-            };
-            const pal = palette[dropKind] || palette.konbini;
 
             const grad = ctx.createLinearGradient(0, 0, 0, 384);
             grad.addColorStop(0, pal.bg);
@@ -2377,165 +2497,74 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 256, 384);
 
+            // Background pattern
+            ctx.save();
+            ctx.globalAlpha = 0.16;
+            ctx.fillStyle = pal.accent;
+            ctx.strokeStyle = pal.accent;
+            if (layout === 'stripes') { for (let y = 70; y < 340; y += 26) ctx.fillRect(0, y, 256, 8); }
+            else if (layout === 'dots') { for (let y = 76; y < 340; y += 24) for (let x = (y / 24 % 2) * 12; x < 256; x += 24) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); } }
+            else if (layout === 'rays') { for (let i = 0; i < 16; i++) { const a0 = i / 16 * Math.PI * 2, a1 = a0 + Math.PI / 16; ctx.beginPath(); ctx.moveTo(128, 170); ctx.lineTo(128 + 400 * Math.cos(a0), 170 + 400 * Math.sin(a0)); ctx.lineTo(128 + 400 * Math.cos(a1), 170 + 400 * Math.sin(a1)); ctx.fill(); } }
+            else if (layout === 'grid') { ctx.lineWidth = 1.5; for (let x = 0; x <= 256; x += 24) { ctx.beginPath(); ctx.moveTo(x, 64); ctx.lineTo(x, 340); ctx.stroke(); } for (let y = 64; y <= 340; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); } }
+            else if (layout === 'waves') { ctx.lineWidth = 5; for (let y = 84; y < 340; y += 22) { ctx.beginPath(); for (let x = 0; x <= 256; x += 8) ctx.lineTo(x, y + Math.sin(x / 20 + y) * 6); ctx.stroke(); } }
+            else if (layout === 'checks') { for (let y = 64; y < 340; y += 32) for (let x = ((y - 64) / 32 % 2) * 32; x < 256; x += 64) ctx.fillRect(x, y, 32, 32); }
+            else if (layout === 'burst') { for (let r = 230; r > 0; r -= 38) { ctx.beginPath(); ctx.arc(128, 170, r, 0, 7); ctx.lineWidth = 8; ctx.stroke(); } }
+            else { ctx.lineWidth = 10; for (let k = -300; k < 400; k += 36) { ctx.beginPath(); ctx.moveTo(k, 340); ctx.lineTo(k + 260, 64); ctx.stroke(); } }
+            ctx.restore();
+
+            // Seeded confetti: no two posters share the same decoration
+            for (let i = 0; i < 16; i++) {
+                ctx.globalAlpha = 0.55;
+                ctx.fillStyle = i % 2 ? pal.sub : pal.accent;
+                const x = 14 + rng() * 228, y = 70 + rng() * 270, r = 1.5 + rng() * 3.5;
+                if (rng() < 0.5) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } else { ctx.fillRect(x, y, r * 1.8, r * 1.8); }
+            }
+            ctx.globalAlpha = 1;
+
             ctx.strokeStyle = pal.accent;
             ctx.lineWidth = 8;
             ctx.strokeRect(8, 8, 240, 368);
 
-            ctx.fillStyle = pal.accent;
-            ctx.fillRect(16, 18, 224, 42);
-            ctx.fillStyle = '#0f172a';
-            ctx.font = '900 20px sans-serif';
+            const fitText = (text, y, maxW, px, color, weight = 'bold', family = 'sans-serif') => {
+                ctx.fillStyle = color;
+                let size = px;
+                ctx.font = `${weight} ${size}px ${family}`;
+                while (ctx.measureText(text).width > maxW && size > 9) { size -= 1; ctx.font = `${weight} ${size}px ${family}`; }
+                ctx.fillText(text, 128, y);
+            };
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            if (dropKind === 'konbini') {
-                ctx.fillText('CHIBI KONBINI', 128, 39);
-                ctx.fillStyle = ENERGY_DRINK_COLORS.bodyPurple;
-                ctx.strokeStyle = ENERGY_DRINK_COLORS.accentCyan;
-                ctx.lineWidth = 3;
-                drawRoundRectPath(ctx, 38, 92, 68, 128, 10);
-                ctx.fill();
-                ctx.stroke();
-                ctx.fillStyle = ENERGY_DRINK_COLORS.accentCyan;
-                ctx.fillRect(38, 128, 68, 38);
-                ctx.fillStyle = '#1e0b3b';
-                ctx.beginPath();
-                ctx.moveTo(74, 130); ctx.lineTo(62, 148); ctx.lineTo(72, 148);
-                ctx.lineTo(66, 164); ctx.lineTo(84, 144); ctx.lineTo(74, 144);
-                ctx.closePath();
-                ctx.fill();
+            ctx.fillStyle = pal.accent;
+            ctx.fillRect(16, 18, 224, 42);
+            fitText(copy.head, 39, 208, 20, '#0f172a', '900');
 
-                ctx.fillStyle = '#facc15';
-                ctx.fillRect(128, 124, 96, 56);
-                ctx.fillStyle = '#d97706';
-                ctx.fillRect(142, 134, 68, 36);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 14px monospace';
-                ctx.fillText('PRO BAR', 176, 154);
+            // Art (same model as the drop above the shop), mirrored / tilted / scaled differently per poster
+            ctx.save();
+            ctx.translate(128, 152);
+            ctx.rotate(tilt);
+            ctx.scale(mirror, 1);
+            _drawPosterArt(ctx, kind, copy.art, 0, 0, 36 * scale);
+            ctx.restore();
 
-                ctx.fillStyle = ENERGY_DRINK_COLORS.brightCyan;
-                ctx.font = 'bold 20px sans-serif';
-                ctx.fillText('NEON VOLT DRINK', 128, 256);
-                ctx.fillStyle = '#e9d5ff';
-                ctx.font = 'bold 15px monospace';
-                ctx.fillText('+28% SPD • +15 HP', 128, 282);
-                ctx.fillStyle = '#fde047';
-                ctx.font = 'bold 19px sans-serif';
-                ctx.fillText('PROTEIN BAR +45 HP', 128, 322);
-            } else if (dropKind === 'matcha') {
-                ctx.fillText('MATCHA CAFÉ', 128, 39);
-                ctx.fillStyle = '#74c69d';
-                ctx.beginPath();
-                ctx.moveTo(64, 138); ctx.lineTo(192, 138); ctx.lineTo(170, 212); ctx.lineTo(86, 212);
-                ctx.closePath();
-                ctx.fill();
-                ctx.fillStyle = '#d8f3dc';
-                ctx.beginPath(); ctx.ellipse(128, 138, 64, 16, 0, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#40916c';
-                ctx.beginPath(); ctx.ellipse(128, 138, 48, 10, 0, 0, Math.PI * 2); ctx.fill();
+            // Badge
+            ctx.save();
+            ctx.translate(mirror > 0 ? 206 : 50, 92);
+            ctx.rotate(0.22 * mirror);
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            for (let i = 0; i < 16; i++) { const r = i % 2 ? 22 : 31, a = i / 16 * Math.PI * 2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+            ctx.closePath(); ctx.fill();
+            fitText(badge, 0, 40, 14, '#ffffff', '900');
+            ctx.restore();
 
-                ctx.fillStyle = '#86efac';
-                ctx.font = 'bold 21px sans-serif';
-                ctx.fillText('CEREMONIAL MATCHA', 128, 256);
-                ctx.fillStyle = '#fde68a';
-                ctx.font = 'bold 15px monospace';
-                ctx.fillText('110% OVERHEAL BREW', 128, 286);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 16px monospace';
-                ctx.fillText('+10s STACKABLE REGEN', 128, 320);
-            } else if (dropKind === 'manga') {
-                ctx.fillText('MANGA LOUNGE', 128, 39);
-                ctx.fillStyle = '#ff7597';
-                ctx.fillRect(68, 86, 108, 140);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(84, 96, 86, 120);
-                ctx.fillStyle = '#1e293b';
-                ctx.font = 'bold 16px sans-serif';
-                ctx.fillText('SHONEN', 127, 132);
-                ctx.fillStyle = '#ff477e';
-                ctx.fillText('VOL. 99', 127, 158);
-                ctx.fillStyle = '#ff9ebb';
-                ctx.font = 'bold 21px sans-serif';
-                ctx.fillText('SHONEN VOLUMES', 128, 260);
-                ctx.fillStyle = '#fde047';
-                ctx.font = 'bold 18px monospace';
-                ctx.fillText('INSTANT +850 XP!', 128, 294);
-                ctx.fillStyle = '#e2e8f0';
-                ctx.font = 'bold 14px monospace';
-                ctx.fillText('LEVEL UP FAST [L]', 128, 326);
-            } else if (dropKind === 'gunshop') {
-                ctx.fillText('TACTICAL SHOP', 128, 39);
-                ctx.fillStyle = WEAPON_PASTEL_PALETTE.rifle556.baseMetal;
-                ctx.fillRect(48, 114, 148, 22);
-                ctx.fillRect(88, 94, 46, 20);
-                ctx.fillStyle = WEAPON_PASTEL_PALETTE.rifle556.upgrades.drumMag;
-                ctx.beginPath(); ctx.arc(122, 154, 18, 0, Math.PI * 2); ctx.fill();
-                ctx.strokeStyle = WEAPON_PASTEL_PALETTE.katana.baseMetal;
-                ctx.lineWidth = 7;
-                ctx.beginPath();
-                ctx.moveTo(46, 205);
-                ctx.quadraticCurveTo(128, 198, 210, 178);
-                ctx.stroke();
-                ctx.fillStyle = WEAPON_PASTEL_PALETTE.katana.accent;
-                ctx.fillRect(82, 188, 8, 24);
-
-                ctx.fillStyle = '#f9a8d4';
-                ctx.font = 'bold 20px sans-serif';
-                ctx.fillText('PASTEL ARSENAL', 128, 254);
-                ctx.fillStyle = '#93c5fd';
-                ctx.font = 'bold 14px monospace';
-                ctx.fillText('5.56 • .500 • BAZOOKA', 128, 286);
-                ctx.fillStyle = '#fde68a';
-                ctx.font = 'bold 15px monospace';
-                ctx.fillText('KATANAS & ORDNANCE', 128, 318);
-            } else if (dropKind === 'cabelas') {
-                ctx.fillText('MONT-KIBA GEAR', 128, 39);
-                ctx.fillStyle = '#38bdf8';
-                ctx.beginPath();
-                ctx.moveTo(78, 92); ctx.lineTo(106, 92); ctx.lineTo(116, 114);
-                ctx.lineTo(140, 114); ctx.lineTo(150, 92); ctx.lineTo(178, 92);
-                ctx.lineTo(192, 140); ctx.lineTo(176, 214); ctx.lineTo(80, 214);
-                ctx.lineTo(64, 140);
-                ctx.closePath();
-                ctx.fill();
-                ctx.fillStyle = '#facc15';
-                ctx.fillRect(98, 134, 60, 48);
-
-                ctx.fillStyle = '#facc15';
-                ctx.font = 'bold 20px sans-serif';
-                ctx.fillText('5 ARMOR TIERS', 128, 256);
-                ctx.fillStyle = '#7dd3fc';
-                ctx.font = 'bold 14px monospace';
-                ctx.fillText('KEVLAR • SAT • JGSDF', 128, 288);
-                ctx.fillStyle = '#bef264';
-                ctx.font = 'bold 15px monospace';
-                ctx.fillText('EOD SUIT: 85% BLAST DEF', 128, 320);
-            } else {
-                ctx.fillText('KAWAII ARCADE', 128, 39);
-                ctx.fillStyle = '#c084fc';
-                ctx.fillRect(68, 86, 120, 136);
-                ctx.fillStyle = '#090d16';
-                ctx.fillRect(82, 102, 92, 68);
-                ctx.fillStyle = '#38bdf8';
-                ctx.fillRect(96, 118, 22, 22);
-                ctx.fillStyle = '#ff477e';
-                ctx.fillRect(136, 122, 22, 22);
-                ctx.fillStyle = '#e879f9';
-                ctx.font = 'bold 20px sans-serif';
-                ctx.fillText('RETRO CABINETS', 128, 256);
-                ctx.fillStyle = '#38bdf8';
-                ctx.font = 'bold 15px monospace';
-                ctx.fillText('STAR FIGHTER • DANCE', 128, 288);
-                ctx.fillStyle = '#fde047';
-                ctx.font = 'bold 15px monospace';
-                ctx.fillText('WALK IN & PLAY!', 128, 320);
-            }
+            fitText(copy.title, 254, 220, 22, pal.accent);
+            fitText(copy.l2, 284, 220, 15, pal.sub, 'bold', 'monospace');
+            fitText(copy.l3, 316, 220, 16, '#ffffff', 'bold', 'monospace');
 
             ctx.fillStyle = 'rgba(255,255,255,0.14)';
             ctx.fillRect(24, 342, 208, 26);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 13px monospace';
-            ctx.fillText('PRESS [E] INSIDE TO SHOP', 128, 355);
+            fitText(`PRESS [E] INSIDE TO SHOP  •  AD ${String(serial + 1).padStart(2, '0')}`, 355, 200, 12, '#ffffff', 'bold', 'monospace');
 
             const tex = new THREE.CanvasTexture(c);
             setTexSrgb(tex);
@@ -4119,8 +4148,7 @@
             state.animatedSigns.push({ mesh: sculpture, baseY: h + 3.85, phase: Math.random() * Math.PI * 2 });
 
             // Exterior Promotional Posters (Facade Wall Boards + Sidewalk A-Frame Easel)
-            const posterTex = createStorePromoPosterTexture(dropKind);
-            const posterMat = new THREE.MeshBasicMaterial({ map: posterTex });
+            const newPosterMat = () => new THREE.MeshBasicMaterial({ map: createStorePromoPosterTexture(dropKind) });
             const posterFrameMat = new THREE.MeshLambertMaterial({ color: '#1e293b' });
 
             const lateralSign = signSide === 'south' || signSide === 'north';
@@ -4129,7 +4157,7 @@
             [-flankOffset, flankOffset].forEach((offset) => {
                 const wp = new THREE.Group();
                 const board = new THREE.Mesh(new THREE.BoxGeometry(1.9, 2.75, 0.1), posterFrameMat);
-                const face = new THREE.Mesh(new THREE.PlaneGeometry(1.72, 2.55), posterMat);
+                const face = new THREE.Mesh(new THREE.PlaneGeometry(1.72, 2.55), newPosterMat());
                 face.position.z = 0.06;
                 wp.add(board, face);
                 wp.rotation.y = rotY;
@@ -4146,14 +4174,14 @@
             const legA = new THREE.Mesh(new THREE.BoxGeometry(1.38, 1.95, 0.08), posterFrameMat);
             legA.position.set(0, 0.96, 0.2);
             legA.rotation.x = -0.18;
-            const posterA = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 1.78), posterMat);
+            const posterA = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 1.78), newPosterMat());
             posterA.position.set(0, 0.97, 0.25);
             posterA.rotation.x = -0.18;
 
             const legB = new THREE.Mesh(new THREE.BoxGeometry(1.38, 1.95, 0.08), posterFrameMat);
             legB.position.set(0, 0.96, -0.2);
             legB.rotation.x = 0.18;
-            const posterB = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 1.78), posterMat);
+            const posterB = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 1.78), newPosterMat());
             posterB.position.set(0, 0.97, -0.25);
             posterB.rotation.x = Math.PI + 0.18;
 
@@ -5779,6 +5807,72 @@
 
         meleeGroup.add(batModel, quickstickModel, macheteModel, katanaModel, daikatanaModel);
         weaponPivot.add(meleeGroup);
+
+        // ---- Extra realism pass: ports, sights, texture bands, hardware ----
+        (function gunDetailPass() {
+            const dark = new THREE.MeshStandardMaterial({ color: '#273244', metalness: 0.6, roughness: 0.45 });
+            const rubber = new THREE.MeshStandardMaterial({ color: '#3b4252', metalness: 0.05, roughness: 0.9 });
+            const brass = new THREE.MeshStandardMaterial({ color: '#f5d27a', metalness: 0.85, roughness: 0.3 });
+            const M = (g, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); return m; };
+            const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+            const C = (r1, r2, l, seg = 10) => new THREE.CylinderGeometry(r1, r2, l, seg);
+            const HP = Math.PI / 2;
+            const bands = (parent, n, w, h, d, spacing, mat, xs) => {
+                for (let i = 0; i < n; i++) xs.forEach(x => parent.add(M(B(w, h, d), mat, x, (i - (n - 1) / 2) * spacing, 0)));
+            };
+
+            // .22 carbine
+            rifleGroup.add(M(B(0.007, 0.04, 0.1), dark, 0.065, 0.05, -0.08));
+            rifleGroup.add(M(C(0.01, 0.01, 0.05), dark, 0.086, 0.062, -0.02, 0, 0, HP));
+            rifleGroup.add(M(new THREE.SphereGeometry(0.016, 8, 6), brass, 0.116, 0.062, -0.02));
+            rifleGroup.add(M(B(0.05, 0.018, 0.03), dark, 0, 0.135, 0.07));
+            [-0.26, -0.3, -0.34, -0.38, -0.42].forEach(z => rifleGroup.add(M(B(0.124, 0.016, 0.014), dark, 0, 0.045, z)));
+            rifleGroup.add(M(B(0.118, 0.2, 0.02), rubber, 0, -0.02, 0.445));
+            rifleGroup.add(M(new THREE.TorusGeometry(0.014, 0.004, 6, 12), brass, 0, -0.105, 0.42));
+            [0.2, 0.28, 0.36].forEach(z => rifleGroup.add(M(B(0.116, 0.004, 0.012), dark, 0, 0.02, z)));
+
+            // 5.56 tactical rifle
+            rifle556Group.add(M(B(0.007, 0.045, 0.12), dark, 0.069, 0.055, -0.08));
+            rifle556Group.add(M(C(0.01, 0.01, 0.05), dark, 0.09, 0.07, -0.02, 0, 0, HP));
+            rifle556Group.add(M(new THREE.SphereGeometry(0.016, 8, 6), brass, 0.118, 0.07, -0.02));
+            [0, 60, 120].forEach(a => rifle556Group.add(M(B(0.078, 0.01, 0.018), dark, 0, 0.03, -0.855, 0, 0, a * Math.PI / 180)));
+            [-0.3, -0.36, -0.42, -0.48].forEach(z => {
+                rifle556Group.add(M(B(0.134, 0.014, 0.014), dark, 0, 0.0, z));
+                rifle556Group.add(M(B(0.134, 0.014, 0.014), dark, 0, 0.05, z));
+            });
+            rifle556Group.add(M(B(0.119, 0.2, 0.022), rubber, 0, -0.02, 0.465));
+            for (let i = 0; i < 6; i++) rifle556Group.add(M(B(0.02, 0.012, 0.014), dark, 0, 0.114, 0.16 - i * 0.045));
+            rifle556Group.add(M(new THREE.TorusGeometry(0.014, 0.004, 6, 12), brass, 0, -0.1, 0.44));
+
+            // .40 sidearm
+            const pGripPanel = new THREE.Group();
+            pGripPanel.position.copy(pGrip.position); pGripPanel.rotation.copy(pGrip.rotation);
+            bands(pGripPanel, 6, 0.004, 0.012, 0.1, 0.034, rubber, [-0.0485, 0.0485]);
+            pistolGroup.add(pGripPanel);
+            pistolGroup.add(M(B(0.007, 0.034, 0.09), dark, 0.0585, 0.09, -0.17));
+            pMag.add(M(B(0.082, 0.014, 0.118), rubber, 0, -0.105, 0));
+            pistolGroup.add(M(B(0.03, 0.012, 0.045), dark, 0, 0.133, -0.33));
+            pistolGroup.add(M(C(0.007, 0.007, 0.012), brass, 0.0585, -0.002, -0.06, 0, 0, HP));
+
+            // .500 revolver
+            const rGripPanel = new THREE.Group();
+            rGripPanel.position.copy(r500Grip.position); rGripPanel.rotation.copy(r500Grip.rotation);
+            bands(rGripPanel, 5, 0.004, 0.012, 0.11, 0.038, rubber, [-0.0485, 0.0485]);
+            rGripPanel.add(M(C(0.016, 0.016, 0.006, 14), brass, 0.05, 0.06, 0, 0, 0, HP));
+            rGripPanel.add(M(C(0.016, 0.016, 0.006, 14), brass, -0.05, 0.06, 0, 0, 0, HP));
+            revolverGroup.add(rGripPanel);
+            revolverGroup.add(M(B(0.014, 0.012, 0.36), new THREE.MeshStandardMaterial({ color: '#fde9b8', metalness: 0.88, roughness: 0.2 }), 0, 0.134, -0.43));
+            for (let i = 0; i < 6; i++) {
+                const a = i * Math.PI / 3 + Math.PI / 6;
+                r500CylinderPivot.add(M(C(0.012, 0.012, 0.004, 10), dark, Math.cos(a) * 0.048, Math.sin(a) * 0.048, -0.077, HP));
+            }
+            [[0.0535, 0.07, -0.08], [-0.0535, 0.07, -0.08], [0.0535, 0.02, -0.17], [-0.0535, 0.02, -0.17]].forEach(([x, y, z]) => revolverGroup.add(M(C(0.007, 0.007, 0.006, 8), brass, x, y, z, 0, 0, HP)));
+
+            // bazooka
+            [-0.58, -0.54, -0.5, -0.46].forEach((z, i) => bazookaGroup.add(M(C(0.099, 0.099, 0.014, 16), i % 2 ? dark : new THREE.MeshStandardMaterial({ color: '#fde047', metalness: 0.3, roughness: 0.5 }), 0, 0.08, z, HP)));
+            bazookaGroup.add(M(new THREE.TorusGeometry(0.016, 0.005, 6, 12), brass, 0, -0.035, 0.3));
+            bazookaGroup.add(M(new THREE.TorusGeometry(0.016, 0.005, 6, 12), brass, 0, 0.19, -0.45, 0, HP));
+        })();
 
         // ---- Pastel Metallic Weapons & Complementary Pastel Upgrades + Sculpted Anatomical Hands ----
         (function realisticGunPass() {
@@ -9294,7 +9388,7 @@
                 triggerMeleeSwing(null, false);
             }
             if (state.player.meleeAnim > 0) {
-                state.player.meleeAnim = Math.max(0, state.player.meleeAnim - dt * 3.8);
+                state.player.meleeAnim = Math.max(0, state.player.meleeAnim - dt * (state.player.gunMelee ? 2.7 : (state.player.heavyMelee ? 2.1 : 3.8)));
                 const swingCurve = Math.sin((1 - state.player.meleeAnim) * Math.PI);
                 if (state.player.gunMelee) {
                     const ga = state.weapons.active;
@@ -9303,31 +9397,80 @@
                         weaponPivot.rotation.z = 0.5 * swingCurve;
                         weaponPivot.position.x = 0.34 - 0.35 * swingCurve;
                     } else if (ga === 'pistol40' || ga === 'revolver500') {
-                        // Short forward barrel jab for the sidearms.
-                        weaponPivot.rotation.x = -0.72 * swingCurve;
-                        weaponPivot.rotation.y = 0.12 * swingCurve;
-                        weaponPivot.position.z = -0.68 - 0.34 * swingCurve;
-                        weaponPivot.position.x = 0.34 - 0.08 * swingCurve;
-                    } else {
-                        // Rifle stock / butt-end strike: rotate the receiver across the body.
-                        weaponPivot.rotation.y = -2.05 * swingCurve;
-                        weaponPivot.rotation.z = 0.42 * swingCurve;
-                        weaponPivot.position.x = 0.34 - 0.22 * swingCurve;
-                        weaponPivot.position.z = -0.68 + 0.12 * swingCurve;
-                    }
-                    if (state.player.meleeAnim === 0) {
+                        // Straight punch: pull the sidearm back, then drive the muzzle end forward and recover.
+                        const u = 1 - state.player.meleeAnim;
+                        const sm = t => t * t * (3 - 2 * t);
+                        const eo = t => 1 - Math.pow(1 - t, 3);
+                        if (u < 0.25) {
+                            const k = sm(u / 0.25);
+                            weaponPivot.position.set(0.34 + 0.04 * k, -0.25 - 0.02 * k, -0.68 + 0.2 * k);
+                            weaponPivot.rotation.x = 0.1 * k;
+                        } else if (u < 0.5) {
+                            const k = eo((u - 0.25) / 0.25);
+                            weaponPivot.position.set(0.38 - 0.22 * k, -0.27 + 0.07 * k, -0.48 - 0.85 * k);
+                            weaponPivot.rotation.x = 0.1 - 0.14 * k;
+                        } else if (u < 0.62) {
+                            weaponPivot.position.set(0.16, -0.2, -1.33);
+                            weaponPivot.rotation.x = -0.04;
+                        } else {
+                            const k = sm((u - 0.62) / 0.38);
+                            weaponPivot.position.set(0.16 + 0.18 * k, -0.2 - 0.05 * k, -1.33 + 0.65 * k);
+                            weaponPivot.rotation.x = -0.04 * (1 - k);
+                        }
                         weaponPivot.rotation.y = 0;
                         weaponPivot.rotation.z = 0;
+                    } else {
+                        // Rifle butt strike: roll the rifle flat onto its side, then sweep the butt across horizontally.
+                        const u = 1 - state.player.meleeAnim;
+                        const sm = t => t * t * (3 - 2 * t);
+                        const eo = t => 1 - Math.pow(1 - t, 3);
+                        const FLAT = Math.PI / 2;
+                        if (u < 0.28) {
+                            const k = sm(u / 0.28);
+                            weaponPivot.rotation.set(0.1 * k, 0.55 * k, FLAT * k);
+                            weaponPivot.position.set(0.34 + 0.12 * k, -0.25, -0.68 + 0.08 * k);
+                        } else if (u < 0.62) {
+                            const k = eo((u - 0.28) / 0.34);
+                            weaponPivot.rotation.set(0.1 * (1 - k), 0.55 - 2.85 * k, FLAT);
+                            weaponPivot.position.set(0.46 - 0.4 * k, -0.25, -0.6 - 0.3 * k);
+                        } else {
+                            const k = sm((u - 0.62) / 0.38);
+                            weaponPivot.rotation.set(0, -2.3 * (1 - k), FLAT * (1 - k));
+                            weaponPivot.position.set(0.06 + 0.28 * k, -0.25, -0.9 + 0.22 * k);
+                        }
+                    }
+                    if (state.player.meleeAnim === 0) {
+                        weaponPivot.rotation.set(0, 0, 0);
                         weaponPivot.position.x = 0.34;
                         state.player.gunMelee = false;
                     }
                 } else {
-                    meleeGroup.rotation.x = -0.5 - 1.15 * swingCurve;
-                    meleeGroup.rotation.y = 0.24 + 0.85 * swingCurve;
-                    meleeGroup.rotation.z = 0.36;
-                    meleeGroup.position.x = -0.04 - 0.36 * swingCurve;
-                    meleeGroup.position.y = 0.14;
-                    meleeGroup.position.z = -0.14 - 0.22 * swingCurve;
+                    if (state.player.heavyMelee) {
+                        // Heavy strike: raise the weapon overhead, hold, then slam it down through the target.
+                        const u = 1 - state.player.meleeAnim;
+                        const sm = t => t * t * (3 - 2 * t);
+                        const eo = t => 1 - Math.pow(1 - t, 3);
+                        if (u < 0.38) {
+                            const k = sm(u / 0.38);
+                            meleeGroup.rotation.set(-0.5 - 1.55 * k, 0.24 + 0.1 * k, 0.36 - 0.26 * k);
+                            meleeGroup.position.set(-0.04 + 0.06 * k, 0.14 + 0.2 * k, -0.14 + 0.1 * k);
+                        } else if (u < 0.62) {
+                            const k = eo((u - 0.38) / 0.24);
+                            meleeGroup.rotation.set(-2.05 + 2.65 * k, 0.34 - 0.2 * k, 0.1);
+                            meleeGroup.position.set(0.02 - 0.1 * k, 0.34 - 0.42 * k, -0.04 - 0.58 * k);
+                        } else {
+                            const k = sm((u - 0.62) / 0.38);
+                            meleeGroup.rotation.set(0.6 - 1.1 * k, 0.14 + 0.1 * k, 0.1 + 0.26 * k);
+                            meleeGroup.position.set(-0.08 + 0.04 * k, -0.08 + 0.22 * k, -0.62 + 0.48 * k);
+                        }
+                    } else {
+                        meleeGroup.rotation.x = -0.5 - 1.15 * swingCurve;
+                        meleeGroup.rotation.y = 0.24 + 0.85 * swingCurve;
+                        meleeGroup.rotation.z = 0.36;
+                        meleeGroup.position.x = -0.04 - 0.36 * swingCurve;
+                        meleeGroup.position.y = 0.14;
+                        meleeGroup.position.z = -0.14 - 0.22 * swingCurve;
+                    }
                     if (state.player.meleeAnim === 0) {
                         meleeGroup.rotation.set(-0.5, 0.24, 0.36);
                         meleeGroup.position.set(-0.04, 0.14, -0.14);
