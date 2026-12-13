@@ -86,8 +86,10 @@
         }
 
         .hud-card {
-            background: rgba(255, 255, 255, 0.92);
-            border: 4px solid #ff9ebb;
+            background: linear-gradient(135deg, rgba(255, 240, 246, 0.74), rgba(224, 242, 254, 0.70));
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 4px solid rgba(255, 158, 187, 0.9);
             border-radius: 20px;
             padding: 9px 14px;
             box-shadow: 0 6px 0 #ff7597, 0 8px 15px rgba(0, 0, 0, 0.14);
@@ -107,9 +109,9 @@
         .avatar-box {
             width: 58px;
             height: 58px;
-            background: linear-gradient(180deg, #bae6fd 0%, #fbcfe8 100%);
+            background: linear-gradient(180deg, #fde68a 0%, #a5f3fc 100%);
             border: 3px solid #ff7597;
-            border-radius: 50%;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -118,8 +120,8 @@
         }
 
         .avatar-box svg {
-            width: 52px;
-            height: 52px;
+            width: 54px;
+            height: 54px;
             display: block;
         }
 
@@ -200,7 +202,7 @@
             align-items: center;
             min-width: 245px;
             text-align: center;
-            background: linear-gradient(135deg, #fff2f6 0%, #ffe5ed 100%);
+            background: linear-gradient(135deg, rgba(255, 214, 229, 0.78), rgba(233, 213, 255, 0.72));
         }
 
         .wave-title {
@@ -242,16 +244,19 @@
 
         .hud-btn-row {
             display: flex;
-            gap: 6px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
             margin-top: 4px;
         }
 
         .music-toggle-btn {
             pointer-events: auto;
-            background: #fff0f5;
+            background: rgba(255, 236, 244, 0.85);
             border: 2px solid #ff9ebb;
             border-radius: 999px;
             padding: 3px 10px;
+            text-align: center;
             font-family: 'Fredoka One', cursive;
             font-size: 11px;
             color: #ff477e;
@@ -288,7 +293,7 @@
         .minimap-container {
             width: 150px;
             height: 150px;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(214, 245, 232, 0.72);
             border: 4px solid #b8e0d2;
             border-radius: 22px;
             box-shadow: 0 6px 0 #89c2af;
@@ -314,7 +319,8 @@
         }
 
         .zone-pill {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 224, 236, 0.74);
+            backdrop-filter: blur(4px);
             border: 2px solid #ff9ebb;
             border-radius: 999px;
             padding: 5px 15px;
@@ -346,27 +352,27 @@
         }
 
         .inventory-strip {
-            background: rgba(255, 255, 255, 0.92);
-            border: 3px solid #ff9ebb;
+            background: linear-gradient(135deg, rgba(255, 236, 244, 0.74), rgba(237, 233, 254, 0.72));
+            backdrop-filter: blur(5px);
+            border: 3px solid rgba(255, 158, 187, 0.9);
             border-radius: 16px;
-            padding: 5px 9px;
+            padding: 5px 7px;
             box-shadow: 0 4px 0 #ff7597;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            gap: 4px;
             font-size: 11px;
             font-weight: 900;
             color: #5c3a51;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            max-width: 460px;
+            justify-content: end;
         }
 
         .inv-slot {
-            background: #fff0f5;
+            background: rgba(255, 224, 236, 0.8);
             border: 2px solid #ffc2d4;
             border-radius: 9px;
             padding: 2px 6px;
+            white-space: nowrap;
             display: flex;
             align-items: center;
             gap: 3px;
@@ -380,7 +386,7 @@
 
         .ammo-box {
             font-size: 18px;
-            background: rgba(255, 255, 255, 0.94);
+            background: linear-gradient(135deg, rgba(207, 243, 255, 0.78), rgba(224, 231, 255, 0.74));
             border: 4px solid #70d6ff;
             box-shadow: 0 6px 0 #41b6e6;
             flex-direction: column;
@@ -1001,6 +1007,70 @@
                 transition-duration: .01ms !important;
             }
         }
+
+        /* Per-store branding */
+        #shop-modal[data-shop] .shop-panel {
+            border-color: var(--shop-a);
+            box-shadow: 0 12px 0 var(--shop-c), 0 20px 35px rgba(0, 0, 0, 0.3);
+            background: color-mix(in srgb, var(--shop-b) 35%, #ffffff);
+        }
+
+        #shop-modal[data-shop] .shop-header {
+            background: linear-gradient(90deg, var(--shop-b), #ffffff);
+            border-bottom: 3px dashed var(--shop-a);
+        }
+
+        #shop-modal[data-shop] .shop-section-header {
+            border-left-color: var(--shop-a);
+            color: var(--shop-c);
+            background: linear-gradient(90deg, var(--shop-b), rgba(255, 255, 255, 0.8));
+        }
+
+        #shop-modal[data-shop] .shop-item {
+            border-color: var(--shop-a);
+        }
+
+        #shop-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+        }
+
+        .shop-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            font-size: 30px;
+            background: var(--shop-a, #ff477e);
+            border: 3px solid var(--shop-c, #ff477e);
+            box-shadow: 0 4px 0 var(--shop-c, #ff477e);
+            transform: rotate(-4deg);
+        }
+
+        .shop-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+            color: var(--shop-c, #ff477e);
+        }
+
+        .shop-brand-text small {
+            font-size: 11px;
+            opacity: 0.85;
+            letter-spacing: 0.4px;
+            margin-top: 3px;
+        }
+
+        .shop-gun-note {
+            grid-column: 1 / -1;
+            font-size: 12px;
+            color: #64748b;
+            margin: -2px 4px 2px;
+        }
     </style>
 </head>
 
@@ -1013,7 +1083,7 @@
         <div class="hud-overlay hidden" id="hud-overlay">
             <div class="top-hud">
                 <div class="hud-card hp-container">
-                    <div class="avatar-box" id="ash-avatar"></div>
+                    <div class="avatar-box" id="player-avatar"></div>
                     <div class="bar-container">
                         <div class="bar-label" id="hp-label">LV.1 • HP 100/100</div>
                         <div class="health-bar-bg">
@@ -1217,102 +1287,55 @@
             };
         }
 
-        // Modern Trainer Avatar Renderer (memoized by mood state to avoid rebuilding SVG DOM every tick)
-        let _lastAshMoodKey = '';
-        function renderAshAvatar(hpRatio) {
-            const moodKey = hpRatio <= 0.15 ? 'crit' : hpRatio <= 0.35 ? 'hurt' : hpRatio <= 0.65 ? 'tense' : 'happy';
-            if (moodKey === _lastAshMoodKey) return;
-            _lastAshMoodKey = moodKey;
-
-            const containerEl = document.getElementById('ash-avatar');
-            if (!containerEl) return;
-
-            let capTilt = 0;
-            let mouthPath = '<path d="M 19.5 31 Q 24.5 35.2 29.5 31" stroke="#4a2c2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-            let browLeft = '<line x1="17" y1="21.5" x2="22.5" y2="23.5" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round"/>';
-            let browRight = '<line x1="26.5" y1="23.5" x2="32" y2="21.5" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round"/>';
-            let eyeLeft = '<ellipse cx="20" cy="26.2" rx="1.9" ry="2.4" fill="#1e1b4b"/><circle cx="19.3" cy="25.2" r="0.8" fill="#fff"/><circle cx="20.6" cy="27.2" r="0.35" fill="#90e0ef"/>';
-            let eyeRight = '<ellipse cx="29" cy="26.2" rx="1.9" ry="2.4" fill="#1e1b4b"/><circle cx="28.3" cy="25.2" r="0.8" fill="#fff"/><circle cx="29.6" cy="27.2" r="0.35" fill="#90e0ef"/>';
-            let sweatDrop = '';
-            let bandAid = '';
-            let tintFilter = 'none';
-
-            if (hpRatio <= 0.65 && hpRatio > 0.35) {
-                capTilt = -4;
-                browLeft = '<line x1="17" y1="23.5" x2="22.5" y2="22" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round"/>';
-                browRight = '<line x1="26.5" y1="22" x2="32" y2="23.5" stroke="#1e1b4b" stroke-width="2.1" stroke-linecap="round"/>';
-                mouthPath = '<path d="M 19.8 31.5 Q 24.5 29.8 29.2 31.5" stroke="#4a2c2a" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
-                sweatDrop = '<path d="M 33.8 20.5 Q 36.2 24.5 33.8 26.8 Q 31.4 24.5 33.8 20.5 Z" fill="#4cc9f0"/>';
-            } else if (hpRatio <= 0.35 && hpRatio > 0.15) {
-                capTilt = -8;
-                tintFilter = 'saturate(0.85)';
-                browLeft = '<line x1="17" y1="24" x2="22.5" y2="21.5" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>';
-                browRight = '<line x1="26.5" y1="21.5" x2="32" y2="24" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>';
-                eyeLeft = '<path d="M 17.8 26.2 L 22 26.2" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>';
-                eyeRight = '<path d="M 27 26.2 L 31.2 26.2" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>';
-                mouthPath = '<path d="M 19.5 33 Q 24.5 29.5 29.5 33" stroke="#4a2c2a" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
-                sweatDrop = '<path d="M 34.2 19.5 Q 36.8 23.8 34.2 26.5 Q 31.6 23.8 34.2 19.5 Z" fill="#4cc9f0"/>';
-                bandAid = '<rect x="15.5" y="28.2" width="5.8" height="2.5" rx="1" transform="rotate(-12 18 29)" fill="#f4a261"/>';
-            } else if (hpRatio <= 0.15) {
-                capTilt = -12;
-                tintFilter = 'grayscale(0.38) contrast(1.06)';
-                browLeft = '<line x1="17" y1="24.5" x2="22.5" y2="22" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>';
-                browRight = '<line x1="26.5" y1="22" x2="32" y2="24.5" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>';
-                eyeLeft = '<path d="M 18 24.5 L 21.5 27.8 M 21.5 24.5 L 18 27.8" stroke="#1e1b4b" stroke-width="1.9" stroke-linecap="round"/>';
-                eyeRight = '<path d="M 27.5 24.5 L 31 27.8 M 31 24.5 L 27.5 27.8" stroke="#1e1b4b" stroke-width="1.9" stroke-linecap="round"/>';
-                mouthPath = '<path d="M 19.8 33 Q 24.5 30.2 29.2 33" stroke="#4a2c2a" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
-                sweatDrop = '<path d="M 13.8 20.5 Q 16.4 24.8 13.8 27.4 Q 11.2 24.8 13.8 20.5 Z" fill="#4cc9f0"/><path d="M 34.5 20.5 Q 37 24.5 34.5 26.8 Q 32 24.5 34.5 20.5 Z" fill="#4cc9f0"/>';
-                bandAid = '<rect x="15.5" y="28.2" width="5.8" height="2.5" rx="1" transform="rotate(-12 18 29)" fill="#f4a261"/><rect x="27.5" y="28.6" width="5.4" height="2.3" rx="1" transform="rotate(12 30 29.5)" fill="#f4a261"/>';
+        // Player HUD portrait: modern-era trainer (tousled hair, big eyes, uniform shirt + tie, bag strap), memoized by mood
+        let _lastAvatarMood = '';
+        function renderPlayerAvatar(hpRatio) {
+            const mood = hpRatio <= 0.15 ? 'crit' : hpRatio <= 0.35 ? 'hurt' : hpRatio <= 0.65 ? 'tense' : 'happy';
+            if (mood === _lastAvatarMood) return;
+            _lastAvatarMood = mood;
+            const el = document.getElementById('player-avatar');
+            if (!el) return;
+            const ink = '#3b2418';
+            const eye = (cx, ry) => `<ellipse cx="${cx}" cy="27" rx="2.7" ry="${ry}" fill="#0f172a"/><ellipse cx="${cx}" cy="27.6" rx="2.1" ry="${ry - 0.6}" fill="#14b8a6"/><ellipse cx="${cx}" cy="28.4" rx="1.3" ry="${ry - 1.5}" fill="#0f766e"/><circle cx="${cx - 0.9}" cy="25.7" r="1" fill="#fff"/><circle cx="${cx + 1}" cy="28.6" r="0.5" fill="#fff"/>`;
+            let eyes = eye(19.5, 3.3) + eye(28.5, 3.3);
+            let brows = `<path d="M16.5 22.6 Q19.5 21 22.4 22.4 M25.6 22.4 Q28.5 21 31.5 22.6" stroke="${ink}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+            let mouth = `<path d="M20.8 32.6 Q24 35.6 27.2 32.6 Q24 33.6 20.8 32.6 Z" fill="#b4533f" stroke="#7f2d1f" stroke-width="0.6" stroke-linejoin="round"/>`;
+            let extra = '';
+            let filter = 'none';
+            if (mood === 'tense') {
+                eyes = eye(19.5, 2.8) + eye(28.5, 2.8);
+                brows = `<path d="M16.5 21.8 Q19.5 22.6 22.4 23.4 M25.6 23.4 Q28.5 22.6 31.5 21.8" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+                mouth = `<path d="M21.2 33.6 Q24 32.2 26.8 33.6" stroke="#7f2d1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+                extra = '<path d="M35.2 19.5 Q37.2 23.5 35.2 25.5 Q33.2 23.5 35.2 19.5 Z" fill="#38bdf8"/>';
+            } else if (mood === 'hurt') {
+                eyes = `<path d="M16.8 27.6 Q19.5 24.6 22.2 27.6 M25.8 27.6 Q28.5 24.6 31.2 27.6" stroke="${ink}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+                brows = `<path d="M16.5 21.4 Q19.5 22.8 22.4 23.8 M25.6 23.8 Q28.5 22.8 31.5 21.4" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+                mouth = `<path d="M21 34.2 Q24 31.6 27 34.2" stroke="#7f2d1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+                extra = '<path d="M35.2 19.5 Q37.2 23.5 35.2 25.5 Q33.2 23.5 35.2 19.5 Z" fill="#38bdf8"/><rect x="28.5" y="29.2" width="5.2" height="2.3" rx="1" fill="#fcd34d" transform="rotate(-16 31 30.3)"/>';
+                filter = 'saturate(0.85)';
+            } else if (mood === 'crit') {
+                eyes = `<path d="M17.2 24.8 L21.8 29.4 M21.8 24.8 L17.2 29.4 M26.2 24.8 L30.8 29.4 M30.8 24.8 L26.2 29.4" stroke="${ink}" stroke-width="1.9" stroke-linecap="round"/>`;
+                brows = `<path d="M16.5 21 Q19.5 22.8 22.4 24 M25.6 24 Q28.5 22.8 31.5 21" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+                mouth = `<ellipse cx="24" cy="33.7" rx="2.1" ry="1.5" fill="#7f2d1f"/>`;
+                extra = '<path d="M13 19.5 Q15 23.5 13 25.5 Q11 23.5 13 19.5 Z" fill="#38bdf8"/><path d="M35.2 19.5 Q37.2 23.5 35.2 25.5 Q33.2 23.5 35.2 19.5 Z" fill="#38bdf8"/>';
+                filter = 'grayscale(0.35)';
             }
-
-            containerEl.innerHTML = `
-        <svg viewBox="0 0 48 48" style="filter:${tintFilter};">
-            <path d="M 6.5 47 Q 9.5 36.2 24.5 36.2 Q 39.5 36.2 42.5 47 Z" fill="#1e293b"/>
-            <path d="M 17.5 36.2 L 24.5 46 L 31.5 36.2 Z" fill="#ffffff"/>
-            <path d="M 17 36.2 L 21.5 39.5 L 24.5 37.5 L 27.5 39.5 L 32 36.2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
-            <polygon points="23.3,38.2 25.7,38.2 26.3,44.5 24.5,46.8 22.7,44.5" fill="#f97316"/>
-            <line x1="23.1" y1="41.2" x2="25.9" y2="40.5" stroke="#fde047" stroke-width="1.2"/>
-            <line x1="23.0" y1="43.6" x2="26.0" y2="42.9" stroke="#fde047" stroke-width="1.2"/>
-            <path d="M 16.5 36.6 L 21.8 47 M 32.5 36.6 L 27.2 47" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M 35.5 37.2 L 16.5 47" stroke="#475569" stroke-width="3.2" stroke-linecap="round"/>
-            <g>
-                <rect x="1.5" y="39" width="10" height="9" rx="2.5" fill="#2563eb" stroke="#172554" stroke-width="0.7"/>
-                <rect x="1.5" y="44.4" width="10" height="2" fill="#172554"/>
-                <rect x="2.3" y="35.6" width="1.9" height="4" rx="0.9" fill="#e8b894"/>
-                <rect x="4.6" y="35" width="1.9" height="4.4" rx="0.9" fill="#e8b894"/>
-                <rect x="6.9" y="35.4" width="1.9" height="4" rx="0.9" fill="#e8b894"/>
-                <rect x="9.1" y="36.4" width="1.8" height="3.2" rx="0.9" fill="#e8b894"/>
-                <path d="M2 40.2 H11 M2.5 42.1 H10.5" stroke="#93c5fd" stroke-width="0.65" opacity="0.95"/>
-            </g>
-            <rect x="27.2" y="40.4" width="3.4" height="2.4" rx="0.8" transform="rotate(-26 28.9 41.6)" fill="#fbbf24"/>
-
-            <path d="M 10.5 23.5 L 8.5 18.2 L 12.8 17.2 L 12 12 L 17.5 14.2 L 24.5 10 L 31.5 14.2 L 37 12 L 36.2 17.2 L 40.5 18.2 L 38.5 23.5 Z" fill="#1e1b4b"/>
-            <rect x="14.5" y="18.2" width="20" height="16.8" rx="6.5" fill="#fde2c4"/>
-            <path d="M 15.5 30 Q 24.5 40.5 33.5 30 Q 33.5 35.5 24.5 36.2 Q 15.5 35.5 15.5 30 Z" fill="#fde2c4" stroke="#e8b894" stroke-width="0.5"/>
-            <path d="M 16.5 31 Q 24.5 38 32.5 31" fill="none" stroke="#8b6b4f" stroke-width="0.7" stroke-dasharray="0.6 1" opacity="0.8"/>
-            <path d="M 24.5 33.8 L 24.5 35.4" stroke="#e8b894" stroke-width="0.8"/>
-            <ellipse cx="16.8" cy="29.0" rx="1.6" ry="0.9" fill="#fda4af" opacity="0.75"/>
-            <ellipse cx="32.2" cy="29.0" rx="1.6" ry="0.9" fill="#fda4af" opacity="0.75"/>
-
-            ${browLeft}
-            ${browRight}
-            ${eyeLeft}
-            ${eyeRight}
-            ${mouthPath}
-            ${sweatDrop}
-            ${bandAid}
-
-            <g transform="rotate(${capTilt} 24.5 15)">
-                <path d="M 12.2 17.8 Q 12.8 6.8 24.5 6.8 Q 36.2 6.8 36.8 17.8 Z" fill="#ef4444"/>
-                <path d="M 18.5 7.6 Q 26.5 6.6 34.2 11.2 L 36.2 17.2 L 20.5 17.2 Z" fill="#ffffff"/>
-                <circle cx="28.2" cy="12.2" r="2.7" fill="#38bdf8"/>
-                <path d="M 25.5 12.2 L 30.9 12.2" stroke="#ffffff" stroke-width="1.0"/>
-                <circle cx="28.2" cy="12.2" r="0.9" fill="#ffffff"/>
-                <path d="M 21.5 16.4 Q 33.5 15.0 44.5 18.4 Q 38.0 21.4 22.8 19.0 Z" fill="#dc2626"/>
-                <path d="M 22.8 18.2 Q 34.0 17.6 43.8 18.6 Q 37.5 21.0 22.8 19.0 Z" fill="#1e293b"/>
-            </g>
-        </svg>
-    `;
+            el.innerHTML = `<svg viewBox="0 0 48 48" style="filter:${filter};">
+                <path d="M4 48 Q7 38.5 24 38.5 Q41 38.5 44 48 Z" fill="#60a5fa"/>
+                <path d="M16.5 38.6 L24 47 L31.5 38.6 L28 37.6 L24 41 L20 37.6 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
+                <polygon points="22.9,40.6 25.1,40.6 25.8,46.6 24,48 22.2,46.6" fill="#ef4444"/>
+                <path d="M8 47 L33.5 38.8" stroke="#1e293b" stroke-width="3.1" stroke-linecap="round"/>
+                <circle cx="30.2" cy="42.4" r="2" fill="#fff" stroke="#1e293b" stroke-width="0.7"/><path d="M28.2 42.4 A2 2 0 0 1 32.2 42.4 Z" fill="#ef4444"/>
+                <rect x="21" y="34.4" width="6" height="5" rx="2" fill="#f6d3b3"/>
+                <path d="M11.5 24 Q9.5 11 24 9 Q38.5 11 36.5 24 Q36 17.5 31 15.5 Q24 18 17 15.5 Q12 17.5 11.5 24 Z" fill="#5b3a29"/>
+                <rect x="14.2" y="16.6" width="19.6" height="18.6" rx="8" fill="#f6d3b3"/>
+                <path d="M13.2 22.8 Q13 13.2 24 11.6 Q35 13.2 34.8 22.8 Q32.5 17.6 28.5 16.4 Q26 19.4 21.5 17.6 Q16 17.8 13.2 22.8 Z" fill="#6b4630"/>
+                <path d="M21 11.8 Q18.5 7.2 22.5 5.8 Q21.4 9 24.6 11 Z" fill="#6b4630"/>
+                <path d="M27.5 11.6 Q30.8 7.8 33.8 9.6 Q30.6 10 30 13 Z" fill="#6b4630"/>
+                <path d="M17 13.8 Q21 11.6 25 12.4" stroke="#8a5d40" stroke-width="1" fill="none" stroke-linecap="round"/>
+                <ellipse cx="15.8" cy="30.2" rx="2.1" ry="1.2" fill="#fda4af" opacity="0.7"/><ellipse cx="32.2" cy="30.2" rx="2.1" ry="1.2" fill="#fda4af" opacity="0.7"/>
+                ${brows}${eyes}${mouth}${extra}
+            </svg>`;
         }
 
         // Rich Multi-Section Web Audio API Synthesizer Score (128 Steps: Intro/Verse, Pre-Chorus, Chorus, Bridge)
@@ -1500,7 +1523,7 @@
 
             if (!musicState.masterGain) {
                 musicState.masterGain = audioCtx.createGain();
-                musicState.masterGain.gain.setValueAtTime(0.185, audioCtx.currentTime);
+                musicState.masterGain.gain.setValueAtTime(0.42, audioCtx.currentTime);
                 musicState.masterGain.connect(audioCtx.destination);
             }
 
@@ -2773,6 +2796,8 @@
                     <rect x="34" y="24" width="22" height="6" rx="1.5" fill="${rv.baseMetal}" stroke="#7e22ce" stroke-width="1.3"/>
                     <rect x="52" y="24" width="5" height="6" fill="${rv.upgrades.extendedBarrel}"/>
                 </svg>`;
+            } else if (key === 'bat') {
+                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="rotate(-38 32 32)"><rect x="29" y="4" width="6" height="12" rx="2" fill="#a16207" stroke="#451a03" stroke-width="1.6"/><path d="M28 16 L36 16 L38.5 44 Q38.5 52 32 52 Q25.5 52 25.5 44 Z" fill="#d97706" stroke="#451a03" stroke-width="1.8"/><rect x="29.5" y="54" width="5" height="5" rx="2" fill="#78350f" stroke="#451a03" stroke-width="1.4"/><path d="M29 26 L35 26 M28.5 34 L35.5 34" stroke="#fde68a" stroke-width="1.4"/></g></svg>`;
             } else if (key === 'quickstick') {
                 const q = WEAPON_PASTEL_PALETTE.quickstick;
                 svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -3079,7 +3104,7 @@
                     pistol40: false,
                     revolver500: false,
                     bazooka: false,
-                    bat: true,
+                    bat: false,
                     quickstick: false,
                     machete: false,
                     katana: false,
@@ -3328,7 +3353,7 @@
             const hpRatio = Math.max(0, Math.min(1, state.hp / Math.max(1, state.maxHp)));
             const isOverhealed = state.hp > state.maxHp;
 
-            renderAshAvatar(hpRatio);
+            renderPlayerAvatar(hpRatio);
 
             const regenTag = state.matchaRegenTimer > 0 ? ` 🍵+${state.matchaRegenTimer.toFixed(0)}s` : '';
             document.getElementById('hp-label').innerText = `LV.${state.level} • HP ${Math.ceil(state.hp)}/${state.maxHp}${regenTag}`;
@@ -3420,8 +3445,8 @@
         // Setup 3D Scene
         const container = document.getElementById('canvas-container');
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color('#231942');
-        scene.fog = new THREE.FogExp2('#362552', 0.0028);
+        scene.background = new THREE.Color('#a9b8f0');
+        scene.fog = new THREE.FogExp2('#c4b5f0', 0.0021);
 
         const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
         camera.rotation.order = 'YXZ';
@@ -3434,13 +3459,14 @@
             const glRenderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : String(gl.getParameter(gl.RENDERER) || '');
             isSoftwareGl = /swiftshader|llvmpipe|softpipe/i.test(glRenderer);
         } catch (_) { }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 1.75));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 1.25));
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.shadowMap.enabled = !isSoftwareGl;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.shadowMap.type = THREE.PCFShadowMap;
+        renderer.shadowMap.autoUpdate = false;
         if ('ACESFilmicToneMapping' in THREE) {
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.08;
+            renderer.toneMappingExposure = 1.18;
         }
         container.appendChild(renderer.domElement);
 
@@ -3473,16 +3499,16 @@
         try { scene.environment = createStudioEnvironment(renderer); } catch (_) { }
 
         // Lights
-        const ambientLight = new THREE.AmbientLight('#ffffff', 0.88);
+        const ambientLight = new THREE.AmbientLight('#ffffff', 1.05);
         scene.add(ambientLight);
-        const hemiLight = new THREE.HemisphereLight('#ffe4ec', '#334155', 0.35);
+        const hemiLight = new THREE.HemisphereLight('#fff1f7', '#8aa0c8', 0.6);
         scene.add(hemiLight);
 
-        const dirLight = new THREE.DirectionalLight('#fff2e6', 0.94);
+        const dirLight = new THREE.DirectionalLight('#fff4e0', 1.1);
         dirLight.position.set(55, 92, 46);
         dirLight.castShadow = !isSoftwareGl;
-        dirLight.shadow.mapSize.width = 1024;
-        dirLight.shadow.mapSize.height = 1024;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
         dirLight.shadow.camera.near = 1;
         dirLight.shadow.camera.far = 250;
         const d = 115;
@@ -3749,7 +3775,7 @@
                     const cap = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.2, len + 0.2), capMat); cap.position.set(wx, h + 0.1, cz);
                     townGroup.add(win, shut, cap);
                     for (let zz = z0 + 4; zz < z1 - 2; zz += 7) {
-                        const sg = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.12), new THREE.MeshLambertMaterial({ color: signCols[(ci + Math.floor(zz)) % signCols.length] }));
+                        const sg = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.12), new THREE.MeshLambertMaterial({ color: signCols[Math.abs(ci + Math.floor(zz)) % signCols.length] }));
                         sg.position.set(faceX - side * 0.4, 3.0, zz);
                         townGroup.add(sg);
                     }
@@ -5853,6 +5879,21 @@
             [-0.35, 0.05, 0.4].forEach(zz => bazookaGroup.add(M(C(0.102, 0.102, 0.035, 16), bazSec, 0, 0.08, zz).rotateX(HP)));
             bazookaGroup.add(M(B(0.05, 0.03, 0.3), bazSec, -0.11, 0.115, -0.25));
             guard(bazookaGroup, -0.1, -0.02, 0.09, bazSec);
+            // Remove coplanar overlaps (rail vs sight, bells vs tube) and bias depth on every bazooka part
+            bazBellFront.geometry.dispose(); bazBellFront.geometry = new THREE.CylinderGeometry(0.125, 0.103, 0.14, 16);
+            bazBellRear.geometry.dispose(); bazBellRear.geometry = new THREE.CylinderGeometry(0.103, 0.13, 0.16, 16);
+            bazookaGroup.children.forEach(ch => {
+                if (ch.geometry && ch.geometry.parameters && ch.geometry.parameters.width === 0.05 && ch.geometry.parameters.depth === 0.3) {
+                    ch.geometry.dispose(); ch.geometry = new THREE.BoxGeometry(0.034, 0.03, 0.3); ch.position.y = 0.112;
+                }
+            });
+            bazSight.position.y = 0.152;
+            bazookaGroup.traverse(o => {
+                if (o.isMesh && o.material) {
+                    const ms = Array.isArray(o.material) ? o.material : [o.material];
+                    ms.forEach(m => { m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 1; });
+                }
+            });
 
             // --- Sculpted Anatomical Player Hands & Forearms ---
             function makeSculptedGlovedHand() {
@@ -5865,8 +5906,8 @@
                 const cuffM = new THREE.MeshLambertMaterial({ color: '#1d4ed8' });
 
                 // Slim stylized forearm + denim sleeve + folded cuff
-                g.add(M(C(0.026, 0.034, 0.34, 12), sleeveM, 0.012, -0.028, 0.25, Math.PI * 0.44, 0, -0.08));
-                g.add(M(C(0.029, 0.031, 0.032, 12), cuffM, 0.006, -0.004, 0.098, Math.PI * 0.44, 0, -0.05));
+                g.add(M(C(0.052, 0.062, 3.5, 14), sleeveM, 0.012, -0.03, 1.88, Math.PI * 0.56, 0, -0.08));
+                g.add(M(C(0.068, 0.068, 0.07, 16), cuffM, 0.006, -0.004, 0.1, Math.PI * 0.56, 0, -0.05));
 
                 // Bare wrist bridge + strap + buckle
                 g.add(M(C(0.023, 0.026, 0.048, 10), skinM, 0.004, 0.012, 0.068, Math.PI * 0.46));
@@ -5928,12 +5969,14 @@
 
             const handR = makeSculptedGlovedHand();
             const handL = makeSculptedGlovedHand();
-            handL.scale.x = -1;
+            handR.scale.setScalar(1.28);
+            handL.scale.set(-1.28, 1.28, 1.28);
             weaponPivot.add(handR, handL);
 
             const meleeHandR = makeSculptedGlovedHand();
             const meleeHandL = makeSculptedGlovedHand();
-            meleeHandL.scale.x = -1;
+            meleeHandR.scale.setScalar(1.28);
+            meleeHandL.scale.set(-1.28, 1.28, 1.28);
             meleeGroup.add(meleeHandR, meleeHandL);
 
             const HAND_R_POSES = {
@@ -5980,8 +6023,8 @@
         const kickPivot = new THREE.Group();
         kickPivot.position.set(-0.34, -1.12, -0.32);
         kickPivot.visible = false;
-        const shinMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.07, 0.52, 10), new THREE.MeshLambertMaterial({ color: '#3b82f6' }));
-        shinMesh.position.set(0, 0.12, -0.15);
+        const shinMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 2.4, 12), new THREE.MeshLambertMaterial({ color: '#3b82f6' }));
+        shinMesh.position.set(0, 0.38, 0.75);
         shinMesh.rotation.x = Math.PI / 2.4;
         const shoeBody = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.38), new THREE.MeshLambertMaterial({ color: '#ef4444' }));
         shoeBody.position.set(0, 0.02, -0.42);
@@ -7922,20 +7965,6 @@
                 }
 
                 _zSep.set(0, 0, 0);
-                for (let j = 0; j < state.enemies.length; j++) {
-                    if (i === j || state.enemies[j].isDead) continue;
-                    const other = state.enemies[j];
-                    const diffX = e.mesh.position.x - other.mesh.position.x;
-                    const diffZ = e.mesh.position.z - other.mesh.position.z;
-                    const minSep = e.radius + other.radius;
-                    const dSq = diffX * diffX + diffZ * diffZ;
-                    if (dSq < minSep * minSep && dSq > 0.0001) {
-                        const d = Math.sqrt(dSq);
-                        const overlap = (minSep - d) / minSep;
-                        _zSep.x += (diffX / d) * overlap * 6.5;
-                        _zSep.z += (diffZ / d) * overlap * 6.5;
-                    }
-                }
 
                 _zMove.set(0, 0, 0);
                 if (dist > e.radius + playerRadius + 0.12) {
@@ -8017,6 +8046,62 @@
                 e.armR.rotation.x = (e.baseArmPitchR || Math.PI / 2.2) - Math.sin(time) * 0.25;
                 e.legL.rotation.x = Math.sin(time * 1.6) * 0.45;
                 e.legR.rotation.x = -Math.sin(time * 1.6) * 0.45;
+            }
+            resolveZombieOverlaps();
+        }
+
+        // Hard positional zombie-vs-zombie collision: spatial grid + mass-weighted push-out so bodies never overlap.
+        const _zGrid = new Map();
+        function resolveZombieOverlaps() {
+            const list = state.enemies;
+            _zGrid.clear();
+            const CS = 3;
+            const live = [];
+            for (let i = 0; i < list.length; i++) {
+                const e = list[i];
+                if (e.isDead) continue;
+                live.push(e);
+            }
+            for (let pass = 0; pass < 2; pass++) {
+                if (pass === 0) {
+                    for (let i = 0; i < live.length; i++) {
+                        const p = live[i].mesh.position;
+                        const k = Math.floor(p.x / CS) * 4096 + Math.floor(p.z / CS);
+                        let arr = _zGrid.get(k);
+                        if (!arr) { arr = []; _zGrid.set(k, arr); }
+                        arr.push(live[i]);
+                    }
+                }
+                for (let i = 0; i < live.length; i++) {
+                    const a = live[i];
+                    const ap = a.mesh.position;
+                    const cx = Math.floor(ap.x / CS), cz = Math.floor(ap.z / CS);
+                    for (let gx = cx - 1; gx <= cx + 1; gx++) {
+                        for (let gz = cz - 1; gz <= cz + 1; gz++) {
+                            const arr = _zGrid.get(gx * 4096 + gz);
+                            if (!arr) continue;
+                            for (let j = 0; j < arr.length; j++) {
+                                const b = arr[j];
+                                if (b === a) continue;
+                                const bp = b.mesh.position;
+                                let dx = ap.x - bp.x, dz = ap.z - bp.z;
+                                const minD = (a.radius + b.radius) * 0.92;
+                                const dSq = dx * dx + dz * dz;
+                                if (dSq >= minD * minD) continue;
+                                let d = Math.sqrt(dSq);
+                                if (d < 0.0001) { dx = Math.random() - 0.5; dz = Math.random() - 0.5; d = Math.hypot(dx, dz) || 1; }
+                                const push = (minD - d);
+                                const nx = dx / d, nz = dz / d;
+                                const tm = a.mass + b.mass;
+                                const aShare = b.mass / tm, bShare = a.mass / tm;
+                                const ax = ap.x + nx * push * aShare, az = ap.z + nz * push * aShare;
+                                const bx = bp.x - nx * push * bShare, bz = bp.z - nz * push * bShare;
+                                if (!checkEntityCollision(ax, az, a.radius * 0.78, 0)) { ap.x = ax; ap.z = az; }
+                                if (!checkEntityCollision(bx, bz, b.radius * 0.78, 0)) { bp.x = bx; bp.z = bz; }
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -8320,7 +8405,20 @@
                 cabelas: '⛰️ MONT-KIBA OUTDOOR & ARMOR'
             };
 
-            document.getElementById('shop-title').innerText = titleMap[shopType] || '🏪 STORE';
+            const STORE_BRAND = {
+                konbini: { logo: '🏪', name: 'CHIBI KONBINI', tag: 'Open 24H • Snacks & Stamina', a: '#22c55e', b: '#e0f7e9', c: '#15803d' },
+                matcha: { logo: '🍵', name: 'MATCHA SWEET CAFÉ', tag: 'Whisked fresh • Calm & Regen', a: '#65a30d', b: '#ecfccb', c: '#3f6212' },
+                manga: { logo: '📚', name: 'MANGA LOUNGE', tag: 'Read • Level up • Repeat', a: '#f97316', b: '#ffedd5', c: '#c2410c' },
+                gunshop: { logo: '🎯', name: 'TACTICAL GUN SHOP', tag: 'Licensed Arms • Mods • Ordnance', a: '#475569', b: '#e2e8f0', c: '#f97316' },
+                cabelas: { logo: '⛰️', name: 'MONT-KIBA OUTDOOR', tag: 'Armor • Gear • Wilderness Outfitters', a: '#92400e', b: '#fef3c7', c: '#166534' }
+            };
+            const brand = STORE_BRAND[shopType] || { logo: '🏪', name: 'STORE', tag: '', a: '#ff477e', b: '#ffe5ec', c: '#ff477e' };
+            const modalEl = document.getElementById('shop-modal');
+            modalEl.dataset.shop = shopType;
+            modalEl.style.setProperty('--shop-a', brand.a);
+            modalEl.style.setProperty('--shop-b', brand.b);
+            modalEl.style.setProperty('--shop-c', brand.c);
+            document.getElementById('shop-title').innerHTML = `<span class="shop-logo">${brand.logo}</span><span class="shop-brand-text">${brand.name}<small>${brand.tag}</small></span>`;
             renderShopItems();
             document.getElementById('shop-modal').classList.remove('hidden');
         }
@@ -8357,6 +8455,50 @@
             groups.sort((a, b) => order.findIndex(k => a.title.includes(k)) - order.findIndex(k => b.title.includes(k)));
             const out = [];
             groups.forEach(g => { out.push({ section: g.title }); g.list.forEach(it => out.push(it)); });
+            return out;
+        }
+
+        function gunOfShopItem(id) {
+            if (!id) return null;
+            if (id.startsWith('rifle_')) return 'rifle';
+            if (id.startsWith('r556_') || id === 'buy_rifle556') return 'rifle556';
+            if (id.startsWith('pistol_') || id === 'buy_pistol40') return 'pistol40';
+            if (id.startsWith('rev500_') || id === 'buy_revolver500') return 'revolver500';
+            if (id === 'buy_bazooka' || id === 'ammo_rocket_pack') return 'bazooka';
+            return null;
+        }
+        function groupGunShopByGun(items) {
+            const sections = []; let cur = null;
+            items.forEach(it => { if (it.section) { cur = { title: it.section, list: [] }; sections.push(cur); } else if (cur) cur.list.push(it); });
+            const byGun = { rifle: [], rifle556: [], pistol40: [], revolver500: [], bazooka: [] };
+            sections.forEach(sec => {
+                sec.list = sec.list.filter(it => {
+                    const g = gunOfShopItem(it.id);
+                    if (!g) return true;
+                    it.gunKey = g;
+                    byGun[g].push(it);
+                    return false;
+                });
+            });
+            const meta = {
+                rifle: '🔫 .22 CHIBI CARBINE', rifle556: '🎯 5.56 TACTICAL RIFLE', pistol40: '💥 .40 CAL SIDEARM',
+                revolver500: '🤠 .500 MAGNUM REVOLVER', bazooka: '🚀 TYPE-89 BAZOOKA'
+            };
+            const isGun = it => it.id && it.id.startsWith('buy_') && gunOfShopItem(it.id) === it.gunKey;
+            const out = [];
+            const melee = sections.filter(sec => sec.title.includes('MELEE'));
+            sections.filter(sec => !sec.title.includes('MELEE') && sec.list.length).forEach(sec => {
+                out.push({ section: sec.title }); sec.list.forEach(it => out.push(it));
+            });
+            Object.keys(meta).forEach(g => {
+                const list = byGun[g];
+                if (!list.length) return;
+                const owned = !!state.weapons.owned[g];
+                out.push({ section: `${meta[g]} ${owned ? '• OWNED' : '• 🔒 BUY THE GUN TO UNLOCK UPGRADES'}` });
+                list.sort((a, b) => (isGun(b) ? 1 : 0) - (isGun(a) ? 1 : 0));
+                list.forEach(it => { if (!isGun(it)) it.requiresGun = g; out.push(it); });
+            });
+            melee.forEach(sec => { out.push({ section: sec.title }); sec.list.forEach(it => out.push(it)); });
             return out;
         }
 
@@ -8490,6 +8632,15 @@
                     },
 
                     { section: '⚔️ MELEE WEAPON PROGRESSION (SLOTS [6]–[0])' },
+                    {
+                        id: 'buy_bat',
+                        thumbKey: 'bat',
+                        title: '🏏 Maple Baseball Bat (Slot [6])',
+                        desc: 'Classic maple bat. Solid knockback (2.2 DMG). Equip manually with [6].',
+                        reqLevel: 1,
+                        cost: 60,
+                        bought: state.weapons.owned.bat
+                    },
                     {
                         id: 'buy_quickstick',
                         thumbKey: 'quickstick',
@@ -8760,7 +8911,7 @@
                 ];
             }
 
-            if (state.activeShopType === 'gunshop') items = organizeGunShopItems(items);
+            if (state.activeShopType === 'gunshop') items = groupGunShopByGun(organizeGunShopItems(items));
 
             items.forEach(item => {
                 if (item.section) {
@@ -8773,7 +8924,8 @@
 
                 const card = document.createElement('div');
                 const levelLocked = state.level < item.reqLevel;
-                card.className = `shop-item ${levelLocked && !item.bought ? 'locked' : ''}`;
+                const gunLocked = !!item.requiresGun && !state.weapons.owned[item.requiresGun];
+                card.className = `shop-item ${(levelLocked || gunLocked) && !item.bought ? 'locked' : ''}`;
 
                 const canAfford = state.coins >= item.cost;
                 let btnText = item.customLabel || `${item.cost} COINS`;
@@ -8781,6 +8933,9 @@
 
                 if (item.bought) {
                     btnText = item.customLabel || 'OWNED / MAXED';
+                    disabled = true;
+                } else if (gunLocked) {
+                    btnText = '🔒 OWN THE GUN FIRST';
                     disabled = true;
                 } else if (levelLocked) {
                     btnText = `LOCKED (REQ LV.${item.reqLevel})`;
@@ -8792,7 +8947,7 @@
 
                 const thumbUrl = getStoreItemThumbUrl(item.thumbKey || 'rifle');
                 const btnExtraClass = item.btnClass ? ` ${item.btnClass}` : '';
-                const canSpendAll = item.spendAll && !item.bought && !levelLocked && canAfford;
+                const canSpendAll = item.spendAll && !item.bought && !levelLocked && !gunLocked && canAfford;
                 const altBtn = item.spendAll ? `<button class="buy-btn all-cal-btn spend-all-btn" ${canSpendAll ? '' : 'disabled'}>SPEND ALL (${Math.floor(state.coins / item.cost)})</button>` : '';
 
                 card.innerHTML = `
@@ -8821,6 +8976,7 @@
 
         function purchaseShopItem(item, silent = false) {
             if (item.id === 'ammo_split_all') { splitAllCoinsOnAmmo(); return; }
+            if (item.requiresGun && !state.weapons.owned[item.requiresGun]) return;
             if (item.bought || state.level < item.reqLevel || state.coins < item.cost) return;
             state.coins -= item.cost;
 
@@ -8859,6 +9015,8 @@
                     state.weapons.ammo.bazooka = 1;
                     state.weapons.ammoReserve.rocket = Math.max(0, state.weapons.ammoReserve.rocket - 1);
                 }
+            } else if (item.id === 'buy_bat') {
+                state.weapons.owned.bat = true;
             } else if (item.id === 'buy_quickstick') {
                 state.weapons.owned.quickstick = true;
             } else if (item.id === 'buy_machete') {
@@ -8953,6 +9111,7 @@
         }
 
         function spendAllOn(item) {
+            if (item.requiresGun && !state.weapons.owned[item.requiresGun]) return;
             let n = 0;
             while (state.coins >= item.cost && n < 500) { purchaseShopItem(item, true); n++; }
             if (n) { playSound('coin'); refreshWeaponViewmodel(); renderShopItems(); }
@@ -9510,7 +9669,7 @@
                         pistol40: Boolean(owned.pistol40),
                         revolver500: Boolean(owned.revolver500),
                         bazooka: Boolean(owned.bazooka),
-                        bat: true,
+                        bat: owned.bat === true,
                         quickstick: Boolean(owned.quickstick),
                         machete: Boolean(owned.machete),
                         katana: Boolean(owned.katana),
@@ -9697,7 +9856,7 @@
                         pistol40: false,
                         revolver500: false,
                         bazooka: false,
-                        bat: true,
+                        bat: false,
                         quickstick: false,
                         machete: false,
                         katana: false,
@@ -9866,8 +10025,11 @@
                 camera.lookAt(0, 9.5, 0);
             }
 
+            _shadowTick = (_shadowTick + 1) % 2;
+            if (_shadowTick === 0) renderer.shadowMap.needsUpdate = true;
             renderer.render(scene, camera);
         }
+        let _shadowTick = 0;
 
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
@@ -9909,6 +10071,39 @@
         if (new URLSearchParams(window.location.search).get('autostart') === '1') {
             startGame(null);
         }
+
+        // Tiny on-screen error log (first few unique errors) to make bug reports easy
+        (function installErrorLog() {
+            const seen = new Set();
+            const box = document.createElement('div');
+            box.style.cssText = 'position:fixed;left:8px;bottom:8px;max-width:60vw;z-index:99;pointer-events:none;font:11px monospace;color:#fff;background:rgba(190,18,60,.85);padding:6px 8px;border-radius:8px;display:none;white-space:pre-wrap;';
+            document.body.appendChild(box);
+            window.addEventListener('error', (e) => {
+                const msg = `${e.message} (line ${e.lineno})`;
+                if (seen.has(msg) || seen.size >= 3) return;
+                seen.add(msg);
+                box.style.display = 'block';
+                box.textContent = Array.from(seen).join('\n');
+            });
+        })();
+        try { renderer.shadowMap.needsUpdate = true; renderer.compile(scene, camera); } catch (_) { }
+
+        // Safety net: any large building-sized mesh in the play area that lacks a collider becomes solid.
+        (function ensureSolidBuildings() {
+            const box = new THREE.Box3(), sz = new THREE.Vector3(), ctr = new THREE.Vector3();
+            townGroup.updateMatrixWorld(true);
+            townGroup.traverse(o => {
+                if (!o.isMesh || !o.geometry || o.isInstancedMesh) return;
+                box.setFromObject(o);
+                box.getSize(sz); box.getCenter(ctr);
+                if (sz.y < 3.5 || sz.x < 3 || sz.z < 3 || box.min.y > 1.5) return;
+                if (sz.x > 60 || sz.z > 60) return;
+                if (Math.abs(ctr.x) > state.townBounds + 2 || Math.abs(ctr.z) > state.townBounds + 2) return;
+                const covered = state.colliders.some(c => c.type === 'box' && c.height >= 2 &&
+                    c.minX <= box.min.x + 0.6 && c.maxX >= box.max.x - 0.6 && c.minZ <= box.min.z + 0.6 && c.maxZ >= box.max.z - 0.6);
+                if (!covered) registerBoxCollider(box.min.x, box.max.x, box.min.z, box.max.z, Math.min(sz.y, 8), false);
+            });
+        })();
 
         animate();
     </script>
