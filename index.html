@@ -109,9 +109,13 @@
         .avatar-box {
             width: 58px;
             height: 58px;
-            background: linear-gradient(180deg, #fde68a 0%, #a5f3fc 100%);
+            background:
+                radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.9) 0 7%, transparent 8%),
+                radial-gradient(circle at 18% 78%, rgba(255, 255, 255, 0.55) 0 5%, transparent 6%),
+                radial-gradient(circle at 50% 38%, #fff4b8 0%, #ffc4dd 48%, #9d7cf5 100%);
             border: 3px solid #ff7597;
             border-radius: 18px;
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7), inset 0 -6px 10px rgba(124, 58, 237, 0.25), 0 2px 0 #ff7597;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1287,7 +1291,7 @@
             };
         }
 
-        // Player HUD portrait: modern-era trainer (tousled hair, big eyes, uniform shirt + tie, bag strap), memoized by mood
+        // Player HUD portrait: modern-era trainer (black hair, black eyes, side-tilted cap, uniform shirt + tie), memoized by mood
         let _lastAvatarMood = '';
         function renderPlayerAvatar(hpRatio) {
             const mood = hpRatio <= 0.15 ? 'crit' : hpRatio <= 0.35 ? 'hurt' : hpRatio <= 0.65 ? 'tense' : 'happy';
@@ -1295,46 +1299,59 @@
             _lastAvatarMood = mood;
             const el = document.getElementById('player-avatar');
             if (!el) return;
-            const ink = '#3b2418';
-            const eye = (cx, ry) => `<ellipse cx="${cx}" cy="27" rx="2.7" ry="${ry}" fill="#0f172a"/><ellipse cx="${cx}" cy="27.6" rx="2.1" ry="${ry - 0.6}" fill="#14b8a6"/><ellipse cx="${cx}" cy="28.4" rx="1.3" ry="${ry - 1.5}" fill="#0f766e"/><circle cx="${cx - 0.9}" cy="25.7" r="1" fill="#fff"/><circle cx="${cx + 1}" cy="28.6" r="0.5" fill="#fff"/>`;
+            const ink = '#111827';
+            const eye = (cx, ry) => `<ellipse cx="${cx}" cy="27.4" rx="2.8" ry="${ry}" fill="#07070b"/><circle cx="${cx - 0.9}" cy="26" r="1.1" fill="#fff"/><circle cx="${cx + 1}" cy="28.9" r="0.55" fill="#fff"/>`;
             let eyes = eye(19.5, 3.3) + eye(28.5, 3.3);
-            let brows = `<path d="M16.5 22.6 Q19.5 21 22.4 22.4 M25.6 22.4 Q28.5 21 31.5 22.6" stroke="${ink}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
-            let mouth = `<path d="M20.8 32.6 Q24 35.6 27.2 32.6 Q24 33.6 20.8 32.6 Z" fill="#b4533f" stroke="#7f2d1f" stroke-width="0.6" stroke-linejoin="round"/>`;
+            let brows = `<path d="M16.5 22.9 Q19.5 21.4 22.4 22.7 M25.6 22.7 Q28.5 21.4 31.5 22.9" stroke="${ink}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+            let mouth = `<path d="M20.8 32.8 Q24 35.8 27.2 32.8 Q24 33.8 20.8 32.8 Z" fill="#b4533f" stroke="#7f2d1f" stroke-width="0.6" stroke-linejoin="round"/>`;
             let extra = '';
             let filter = 'none';
             if (mood === 'tense') {
                 eyes = eye(19.5, 2.8) + eye(28.5, 2.8);
-                brows = `<path d="M16.5 21.8 Q19.5 22.6 22.4 23.4 M25.6 23.4 Q28.5 22.6 31.5 21.8" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
-                mouth = `<path d="M21.2 33.6 Q24 32.2 26.8 33.6" stroke="#7f2d1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-                extra = '<path d="M35.2 19.5 Q37.2 23.5 35.2 25.5 Q33.2 23.5 35.2 19.5 Z" fill="#38bdf8"/>';
+                brows = `<path d="M16.5 22 Q19.5 22.8 22.4 23.6 M25.6 23.6 Q28.5 22.8 31.5 22" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+                mouth = `<path d="M21.2 33.8 Q24 32.4 26.8 33.8" stroke="#7f2d1f" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+                extra = '<path d="M35.4 21 Q37.4 25 35.4 27 Q33.4 25 35.4 21 Z" fill="#38bdf8"/>';
             } else if (mood === 'hurt') {
-                eyes = `<path d="M16.8 27.6 Q19.5 24.6 22.2 27.6 M25.8 27.6 Q28.5 24.6 31.2 27.6" stroke="${ink}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
-                brows = `<path d="M16.5 21.4 Q19.5 22.8 22.4 23.8 M25.6 23.8 Q28.5 22.8 31.5 21.4" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-                mouth = `<path d="M21 34.2 Q24 31.6 27 34.2" stroke="#7f2d1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-                extra = '<path d="M35.2 19.5 Q37.2 23.5 35.2 25.5 Q33.2 23.5 35.2 19.5 Z" fill="#38bdf8"/><rect x="28.5" y="29.2" width="5.2" height="2.3" rx="1" fill="#fcd34d" transform="rotate(-16 31 30.3)"/>';
+                eyes = `<path d="M16.8 27.8 Q19.5 24.8 22.2 27.8 M25.8 27.8 Q28.5 24.8 31.2 27.8" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+                brows = `<path d="M16.5 21.6 Q19.5 23 22.4 24 M25.6 24 Q28.5 23 31.5 21.6" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+                mouth = `<path d="M21 34.4 Q24 31.8 27 34.4" stroke="#7f2d1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+                extra = '<path d="M35.4 21 Q37.4 25 35.4 27 Q33.4 25 35.4 21 Z" fill="#38bdf8"/><rect x="28.5" y="29.4" width="5.2" height="2.3" rx="1" fill="#fcd34d" transform="rotate(-16 31 30.5)"/>';
                 filter = 'saturate(0.85)';
             } else if (mood === 'crit') {
-                eyes = `<path d="M17.2 24.8 L21.8 29.4 M21.8 24.8 L17.2 29.4 M26.2 24.8 L30.8 29.4 M30.8 24.8 L26.2 29.4" stroke="${ink}" stroke-width="1.9" stroke-linecap="round"/>`;
-                brows = `<path d="M16.5 21 Q19.5 22.8 22.4 24 M25.6 24 Q28.5 22.8 31.5 21" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-                mouth = `<ellipse cx="24" cy="33.7" rx="2.1" ry="1.5" fill="#7f2d1f"/>`;
-                extra = '<path d="M13 19.5 Q15 23.5 13 25.5 Q11 23.5 13 19.5 Z" fill="#38bdf8"/><path d="M35.2 19.5 Q37.2 23.5 35.2 25.5 Q33.2 23.5 35.2 19.5 Z" fill="#38bdf8"/>';
+                eyes = `<path d="M17.2 25 L21.8 29.6 M21.8 25 L17.2 29.6 M26.2 25 L30.8 29.6 M30.8 25 L26.2 29.6" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+                brows = `<path d="M16.5 21.2 Q19.5 23 22.4 24.2 M25.6 24.2 Q28.5 23 31.5 21.2" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+                mouth = `<ellipse cx="24" cy="33.9" rx="2.1" ry="1.5" fill="#7f2d1f"/>`;
+                extra = '<path d="M12.6 21 Q14.6 25 12.6 27 Q10.6 25 12.6 21 Z" fill="#38bdf8"/><path d="M35.4 21 Q37.4 25 35.4 27 Q33.4 25 35.4 21 Z" fill="#38bdf8"/>';
                 filter = 'grayscale(0.35)';
             }
+            const rays = Array.from({ length: 10 }, (_, i) => {
+                const a0 = (i / 10) * Math.PI * 2, a1 = a0 + Math.PI / 10;
+                return `<polygon points="24,22 ${(24 + 40 * Math.cos(a0)).toFixed(1)},${(22 + 40 * Math.sin(a0)).toFixed(1)} ${(24 + 40 * Math.cos(a1)).toFixed(1)},${(22 + 40 * Math.sin(a1)).toFixed(1)}" fill="#ffffff" opacity="0.2"/>`;
+            }).join('');
             el.innerHTML = `<svg viewBox="0 0 48 48" style="filter:${filter};">
+                ${rays}
                 <path d="M4 48 Q7 38.5 24 38.5 Q41 38.5 44 48 Z" fill="#60a5fa"/>
                 <path d="M16.5 38.6 L24 47 L31.5 38.6 L28 37.6 L24 41 L20 37.6 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
                 <polygon points="22.9,40.6 25.1,40.6 25.8,46.6 24,48 22.2,46.6" fill="#ef4444"/>
                 <path d="M8 47 L33.5 38.8" stroke="#1e293b" stroke-width="3.1" stroke-linecap="round"/>
                 <circle cx="30.2" cy="42.4" r="2" fill="#fff" stroke="#1e293b" stroke-width="0.7"/><path d="M28.2 42.4 A2 2 0 0 1 32.2 42.4 Z" fill="#ef4444"/>
                 <rect x="21" y="34.4" width="6" height="5" rx="2" fill="#f6d3b3"/>
-                <path d="M11.5 24 Q9.5 11 24 9 Q38.5 11 36.5 24 Q36 17.5 31 15.5 Q24 18 17 15.5 Q12 17.5 11.5 24 Z" fill="#5b3a29"/>
+                <path d="M12.5 19 Q9.5 24 11.5 31 L15 25 Z" fill="#0b0b12"/><path d="M35.5 19 Q38.5 24 36.5 31 L33 25 Z" fill="#0b0b12"/>
                 <rect x="14.2" y="16.6" width="19.6" height="18.6" rx="8" fill="#f6d3b3"/>
-                <path d="M13.2 22.8 Q13 13.2 24 11.6 Q35 13.2 34.8 22.8 Q32.5 17.6 28.5 16.4 Q26 19.4 21.5 17.6 Q16 17.8 13.2 22.8 Z" fill="#6b4630"/>
-                <path d="M21 11.8 Q18.5 7.2 22.5 5.8 Q21.4 9 24.6 11 Z" fill="#6b4630"/>
-                <path d="M27.5 11.6 Q30.8 7.8 33.8 9.6 Q30.6 10 30 13 Z" fill="#6b4630"/>
-                <path d="M17 13.8 Q21 11.6 25 12.4" stroke="#8a5d40" stroke-width="1" fill="none" stroke-linecap="round"/>
-                <ellipse cx="15.8" cy="30.2" rx="2.1" ry="1.2" fill="#fda4af" opacity="0.7"/><ellipse cx="32.2" cy="30.2" rx="2.1" ry="1.2" fill="#fda4af" opacity="0.7"/>
+                <path d="M14 19 Q17.5 25 21.5 20.5 Q24 24 27 20.5 Q31 25 34 19 L34 16 L14 16 Z" fill="#0b0b12"/>
+                <path d="M17 22.2 Q19 21 21 21.8" stroke="#374151" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+                <ellipse cx="15.8" cy="30.4" rx="2.1" ry="1.2" fill="#fda4af" opacity="0.7"/><ellipse cx="32.2" cy="30.4" rx="2.1" ry="1.2" fill="#fda4af" opacity="0.7"/>
                 ${brows}${eyes}${mouth}${extra}
+                <g transform="rotate(-13 24 16)">
+                    <path d="M26 17.4 Q38 12.8 47.5 19.6 Q40 23.6 27.5 21.4 Z" fill="#0f766e"/>
+                    <path d="M26 16.2 Q38.5 10.8 47.5 18.4 Q40 21.2 27 19.2 Z" fill="#2dd4bf"/>
+                    <path d="M30 15.8 Q38 13.8 43.5 17" stroke="#99f6e4" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+                    <path d="M11.8 19.4 Q10.8 5.6 24 5.4 Q37.2 5.6 36.4 19.4 Q24 17 11.8 19.4 Z" fill="#14b8a6"/>
+                    <path d="M24 5.6 Q31 6.4 33.5 11.6 Q30 18 25.6 18.2 Q26.6 11 24 5.6 Z" fill="#f8fafc"/>
+                    <path d="M11.8 19.4 Q24 16.6 36.4 19.4" stroke="#0f766e" stroke-width="1.2" fill="none"/>
+                    <circle cx="24" cy="5.4" r="1.3" fill="#0f766e"/>
+                    <circle cx="29.4" cy="12" r="2.6" fill="#fff" stroke="#0f172a" stroke-width="0.8"/><path d="M26.8 12 A2.6 2.6 0 0 1 32 12 Z" fill="#ef4444" stroke="#0f172a" stroke-width="0.5"/><circle cx="29.4" cy="12" r="0.8" fill="#fff" stroke="#0f172a" stroke-width="0.5"/>
+                </g>
             </svg>`;
         }
 
@@ -5906,8 +5923,12 @@
                 const cuffM = new THREE.MeshLambertMaterial({ color: '#1d4ed8' });
 
                 // Slim stylized forearm + denim sleeve + folded cuff
-                g.add(M(C(0.052, 0.062, 3.5, 14), sleeveM, 0.012, -0.03, 1.88, Math.PI * 0.56, 0, -0.08));
-                g.add(M(C(0.068, 0.068, 0.07, 16), cuffM, 0.006, -0.004, 0.1, Math.PI * 0.56, 0, -0.05));
+                const sleeveGrp = new THREE.Group();
+                sleeveGrp.position.set(0.012, -0.004, 0.1);
+                sleeveGrp.rotation.set(Math.PI * 0.5 + 0.19, 0, -0.08);
+                sleeveGrp.add(M(C(0.066, 0.042, 3.5, 14), sleeveM, 0, 1.75, 0));
+                g.add(sleeveGrp);
+                g.add(M(C(0.05, 0.05, 0.075, 16), cuffM, 0.008, -0.004, 0.1, Math.PI * 0.5, 0, -0.05));
 
                 // Bare wrist bridge + strap + buckle
                 g.add(M(C(0.023, 0.026, 0.048, 10), skinM, 0.004, 0.012, 0.068, Math.PI * 0.46));
@@ -5969,14 +5990,14 @@
 
             const handR = makeSculptedGlovedHand();
             const handL = makeSculptedGlovedHand();
-            handR.scale.setScalar(1.28);
-            handL.scale.set(-1.28, 1.28, 1.28);
+            handR.scale.setScalar(1.32);
+            handL.scale.set(-1.32, 1.32, 1.32);
             weaponPivot.add(handR, handL);
 
             const meleeHandR = makeSculptedGlovedHand();
             const meleeHandL = makeSculptedGlovedHand();
-            meleeHandR.scale.setScalar(1.28);
-            meleeHandL.scale.set(-1.28, 1.28, 1.28);
+            meleeHandR.scale.setScalar(1.32);
+            meleeHandL.scale.set(-1.32, 1.32, 1.32);
             meleeGroup.add(meleeHandR, meleeHandL);
 
             const HAND_R_POSES = {
