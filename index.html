@@ -1013,15 +1013,68 @@
         }
 
         /* Per-store branding */
-        #shop-modal[data-shop] .shop-panel { border-color: var(--shop-a); box-shadow: 0 12px 0 var(--shop-c), 0 20px 35px rgba(0, 0, 0, 0.3); background: color-mix(in srgb, var(--shop-b) 35%, #ffffff); }
-        #shop-modal[data-shop] .shop-header { background: linear-gradient(90deg, var(--shop-b), #ffffff); border-bottom: 3px dashed var(--shop-a); }
-        #shop-modal[data-shop] .shop-section-header { border-left-color: var(--shop-a); color: var(--shop-c); background: linear-gradient(90deg, var(--shop-b), rgba(255, 255, 255, 0.8)); }
-        #shop-modal[data-shop] .shop-item { border-color: var(--shop-a); }
-        #shop-title { display: flex; align-items: center; gap: 12px; margin: 0; }
-        .shop-logo { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 16px; font-size: 30px; background: var(--shop-a, #ff477e); border: 3px solid var(--shop-c, #ff477e); box-shadow: 0 4px 0 var(--shop-c, #ff477e); transform: rotate(-4deg); }
-        .shop-brand-text { display: flex; flex-direction: column; line-height: 1.05; color: var(--shop-c, #ff477e); }
-        .shop-brand-text small { font-size: 11px; opacity: 0.85; letter-spacing: 0.4px; margin-top: 3px; }
-        .shop-gun-note { grid-column: 1 / -1; font-size: 12px; color: #64748b; margin: -2px 4px 2px; }
+        #shop-modal[data-shop] .shop-panel {
+            border-color: var(--shop-a);
+            box-shadow: 0 12px 0 var(--shop-c), 0 20px 35px rgba(0, 0, 0, 0.3);
+            background: color-mix(in srgb, var(--shop-b) 35%, #ffffff);
+        }
+
+        #shop-modal[data-shop] .shop-header {
+            background: linear-gradient(90deg, var(--shop-b), #ffffff);
+            border-bottom: 3px dashed var(--shop-a);
+        }
+
+        #shop-modal[data-shop] .shop-section-header {
+            border-left-color: var(--shop-a);
+            color: var(--shop-c);
+            background: linear-gradient(90deg, var(--shop-b), rgba(255, 255, 255, 0.8));
+        }
+
+        #shop-modal[data-shop] .shop-item {
+            border-color: var(--shop-a);
+        }
+
+        #shop-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+        }
+
+        .shop-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            font-size: 30px;
+            background: var(--shop-a, #ff477e);
+            border: 3px solid var(--shop-c, #ff477e);
+            box-shadow: 0 4px 0 var(--shop-c, #ff477e);
+            transform: rotate(-4deg);
+        }
+
+        .shop-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+            color: var(--shop-c, #ff477e);
+        }
+
+        .shop-brand-text small {
+            font-size: 11px;
+            opacity: 0.85;
+            letter-spacing: 0.4px;
+            margin-top: 3px;
+        }
+
+        .shop-gun-note {
+            grid-column: 1 / -1;
+            font-size: 12px;
+            color: #64748b;
+            margin: -2px 4px 2px;
+        }
     </style>
 </head>
 
@@ -5216,6 +5269,7 @@
 
         let updateHandsForWeapon = () => { };
         let updateViewmodelArms = () => { };
+        let armJointsFor = () => 0;
         // First-Person ViewModel
         const weaponPivot = new THREE.Group();
         weaponPivot.position.set(0.34, -0.25, -0.68);
@@ -5964,26 +6018,24 @@
                 const sleeveM = new THREE.MeshLambertMaterial({ color: '#2563eb' });
                 const cuffM = new THREE.MeshLambertMaterial({ color: '#1d4ed8' });
 
-                // Slim stylized forearm + denim sleeve + folded cuff
-                const sleeveGrp = new THREE.Group();
-                sleeveGrp.position.set(0.012, -0.004, 0.1);
-                sleeveGrp.rotation.set(Math.PI * 0.5 + 0.19, 0, -0.08);
-                sleeveGrp.add(M(C(0.066, 0.042, 3.5, 14), sleeveM, 0, 1.75, 0));
-                g.add(sleeveGrp);
-                sleeveGrp.add(M(C(0.05, 0.05, 0.075, 16), cuffM, 0, 0.0, 0));
-
-                // Bare wrist bridge + strap + buckle
-                g.add(M(C(0.023, 0.026, 0.048, 10), skinM, 0.004, 0.012, 0.068, Math.PI * 0.46));
-                g.add(M(B(0.066, 0.038, 0.024), strapM, 0.004, 0.018, 0.046));
-                g.add(M(B(0.026, 0.015, 0.01), steel(), 0.022, 0.03, 0.054));
-
-                // Contoured gloved palm wrapping outside weapon grip widths + thenar heel + knuckle bar
-                const palm = M(B(0.07, 0.044, 0.068), gloveM, 0.006, 0.02, 0.002);
-                palm.scale.set(1, 0.94, 1.05);
+                // Glove body built from ellipsoids and cylinders of different radii so no two surfaces share a plane (no z-fighting)
+                const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), gloveM);
+                palm.scale.set(0.04, 0.023, 0.042);
+                palm.position.set(0.006, 0.02, 0.0);
                 palm.userData.palm = true;
                 g.add(palm);
-                g.add(M(new THREE.SphereGeometry(0.022, 10, 10), gloveM, -0.018, 0.015, 0.012));
-                g.add(M(C(0.012, 0.012, 0.068, 10), strapM, 0.006, 0.036, -0.03, 0, 0, HP));
+                const backPad = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), gloveM);
+                backPad.scale.set(0.034, 0.013, 0.032);
+                backPad.position.set(0.004, 0.037, 0.008);
+                g.add(backPad);
+                g.add(M(new THREE.SphereGeometry(0.022, 12, 10), gloveM, -0.018, 0.015, 0.012));
+                g.add(M(C(0.0115, 0.0115, 0.07, 12), strapM, 0.006, 0.0375, -0.03, 0, 0, HP));
+
+                // Padded gauntlet that blends the hand into the arm, a wrist strap and a buckle
+                g.add(M(C(0.037, 0.031, 0.052, 18), gloveM, 0.004, 0.02, 0.063, HP));
+                g.add(M(C(0.0405, 0.0405, 0.016, 18), strapM, 0.004, 0.02, 0.054, HP));
+                g.add(M(B(0.026, 0.013, 0.012), steel(), 0.004, 0.0645, 0.054));
+                g.userData.wrist = new THREE.Vector3(0.004, 0.02, 0.092);
 
                 // 4 individually articulated multi-phalanx curved fingers
                 const fingerRefs = [];
@@ -6033,7 +6085,6 @@
                 tTip.userData.tip = true;
                 thumbBase.add(tProx, tDist, tTip);
                 g.userData.thumb = thumbBase;
-                g.userData.sleeve = sleeveGrp;
                 g.add(thumbBase);
                 return g;
             }
@@ -6052,24 +6103,24 @@
 
             // Hand poses fitted against each weapon's geometry so fingers wrap the grips instead of passing through them
             const HAND_R_POSES = {
-                rifle: { pos: [0.090, -0.093, 0.067], rot: [-0.341, 0.527, 0.065], curl: [0.782, 1.488], k: 2.38, s: 1.25 },
-                rifle556: { pos: [0.088, -0.110, 0.169], rot: [0.492, 0.894, -0.663], curl: [-0.400, 1.700], k: 1.08, s: 1.03 },
-                pistol40: { pos: [0.067, -0.076, -0.072], rot: [-0.136, 0.551, -0.066], curl: [1.200, 0.844], k: 1.80, s: 1.17 },
-                revolver500: { pos: [0.024, -0.129, 0.142], rot: [-0.100, -0.284, -0.152], curl: [0.016, 1.604], k: 1.89, s: 1.00 },
-                bazooka: { pos: [0.015, -0.067, -0.058], rot: [0.238, -0.496, 0.031], curl: [0.810, 1.286], k: 1.44, s: 1.00 },
-                bat: { pos: [0.016, -0.156, 0.041], rot: [0.348, 0.024, -0.036], curl: [0.551, 0.609], k: 1.24, s: 1.13 },
-                quickstick: { pos: [-0.016, -0.157, 0.022], rot: [-0.051, -0.807, -0.010], curl: [0.515, 1.405], k: 1.08, s: 1.25 },
-                machete: { pos: [-0.009, -0.166, 0.019], rot: [0.653, 0.044, -0.285], curl: [0.619, 1.071], k: 1.04, s: 1.01 },
-                katana: { pos: [0.039, -0.112, 0.042], rot: [0.259, 0.560, -0.196], curl: [1.115, 1.380], k: 1.08, s: 1.22 },
-                daikatana: { pos: [-0.001, -0.124, 0.050], rot: [0.379, 0.110, -0.267], curl: [0.179, 0.814], k: 1.00, s: 1.23 }
+                rifle: { pos: [0.055, -0.132, -0.007], rot: [0.386, 0.344, 0.027], curl: [0.536, 1.768], k: 1.21, s: 1.14 },
+                rifle556: { pos: [0.017, -0.247, 0.097], rot: [0.596, -0.426, -0.059], curl: [0.536, 0.200], k: 1.16, s: 1.00 },
+                pistol40: { pos: [0.075, -0.031, -0.004], rot: [0.602, 0.358, 0.024], curl: [-0.151, 0.809], k: 1.02, s: 1.00 },
+                revolver500: { pos: [0.023, -0.114, 0.127], rot: [0.142, -0.230, -0.110], curl: [-0.027, 1.385], k: 1.66, s: 1.00 },
+                bazooka: { pos: [-0.008, -0.072, -0.056], rot: [0.243, -0.311, -0.109], curl: [0.708, 1.186], k: 1.32, s: 1.00 },
+                bat: { pos: [-0.013, -0.120, 0.026], rot: [0.844, -0.584, 0.419], curl: [0.447, 0.584], k: 1.39, s: 1.06 },
+                quickstick: { pos: [-0.022, -0.228, 0.041], rot: [0.588, -0.727, 0.308], curl: [0.412, 0.272], k: 1.07, s: 1.14 },
+                machete: { pos: [-0.017, -0.202, 0.013], rot: [0.803, -0.275, -0.225], curl: [0.852, 1.221], k: 1.23, s: 1.14 },
+                katana: { pos: [-0.068, -0.099, 0.028], rot: [0.600, -0.662, -0.690], curl: [0.927, 1.800], k: 2.32, s: 1.02 },
+                daikatana: { pos: [-0.002, -0.122, 0.058], rot: [0.523, -0.385, 0.414], curl: [0.524, 0.674], k: 1.67, s: 1.11 }
             };
             const HAND_L_POSES = {
-                rifle: { pos: [0.007, -0.085, -0.418], rot: [0.437, -1.242, 1.203], curl: [0.967, 1.140], k: 2.22, s: 1.04 },
-                rifle556: { pos: [-0.058, -0.068, -0.383], rot: [-1.542, -1.152, 0.774], curl: [1.200, 1.032], k: 1.11, s: 1.03 },
-                bazooka: { pos: [-0.001, -0.050, -0.564], rot: [1.472, 0.384, 0.478], curl: [0.944, 1.595], k: 1.00, s: 1.00 },
-                bat: { pos: [-0.015, -0.284, -0.002], rot: [0.092, -0.904, -0.519], curl: [0.779, 1.562], k: 1.17, s: 1.00 },
-                katana: { pos: [-0.025, -0.280, 0.021], rot: [0.543, -0.538, 0.322], curl: [0.559, 0.960], k: 1.28, s: 1.07 },
-                daikatana: { pos: [0.025, -0.270, 0.041], rot: [0.488, 0.571, 0.153], curl: [0.214, 0.793], k: 1.29, s: 1.00 }
+                rifle: { pos: [-0.066, -0.070, -0.390], rot: [0.476, -0.810, 1.143], curl: [-0.048, 0.572], k: 1.47, s: 1.11 },
+                rifle556: { pos: [-0.047, -0.117, -0.391], rot: [0.693, -0.475, 0.004], curl: [0.553, 1.800], k: 1.00, s: 1.00 },
+                bazooka: { pos: [-0.037, -0.039, -0.407], rot: [0.564, -0.395, 1.317], curl: [-0.400, 1.800], k: 1.00, s: 1.00 },
+                bat: { pos: [-0.016, -0.288, -0.004], rot: [0.116, -1.078, -0.426], curl: [0.746, 1.604], k: 1.17, s: 1.09 },
+                katana: { pos: [-0.030, -0.255, 0.031], rot: [0.754, -0.686, 0.383], curl: [-0.125, 0.552], k: 1.21, s: 1.04 },
+                daikatana: { pos: [-0.044, -0.108, 0.004], rot: [0.749, -0.644, 0.921], curl: [0.673, 0.768], k: 1.44, s: 1.08 }
             };
             const poseHand = (h, mirror, p) => {
                 h.position.set(p.pos[0], p.pos[1], p.pos[2]);
@@ -6091,37 +6142,152 @@
                 if (l) poseHand(isMelee ? meleeHandL : handL, true, l);
             };
 
-            // Forearms always run from the wrist back to the shoulder, so arms stay connected through every swing
-            const SHOULDER_R = new THREE.Vector3(0.26, -0.72, 0.32);
-            const SHOULDER_L = new THREE.Vector3(-0.3, -0.72, 0.32);
-            const _armTmp = new THREE.Vector3(), _armDir = new THREE.Vector3(), _armUp = new THREE.Vector3(0, 1, 0), _armWrist = new THREE.Vector3(0.012, -0.004, 0.1);
-            updateViewmodelArms = function () {
+            // Two-bone arm rig: the forearm continues the hand's own axis (so the wrist only bends a little),
+            // the elbow and upper arm run back to a shoulder behind the camera, so nothing begins in view.
+            const sleeveMat = new THREE.MeshLambertMaterial({ color: '#2563eb' });
+            const cuffMat = new THREE.MeshLambertMaterial({ color: '#1d4ed8' });
+            function makeArmRig() {
+                const grp = new THREE.Group();
+                const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.038, 1, 18), sleeveMat);
+                const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.056, 1, 18), sleeveMat);
+                const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.058, 14, 12), sleeveMat);
+                const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.043, 0.012, 10, 22), cuffMat);
+                const cuffBase = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.047, 0.03, 20), cuffMat);
+                [fore, upper, elbow, cuff, cuffBase].forEach(m => { m.frustumCulled = false; grp.add(m); });
+                grp.userData = { fore, upper, elbow, cuff, cuffBase };
+                grp.visible = false;
+                camera.add(grp);
+                return grp;
+            }
+            const rigR = makeArmRig(), rigL = makeArmRig(), rigMR = makeArmRig(), rigML = makeArmRig();
+            const SHOULDER_R = new THREE.Vector3(0.27, -0.78, 0.38);
+            const SHOULDER_L = new THREE.Vector3(-0.3, -0.78, 0.38);
+            const FOREARM_LEN = 0.5;
+            const _aW = new THREE.Vector3(), _aA = new THREE.Vector3(), _aP = new THREE.Vector3(), _aT = new THREE.Vector3(), _aF = new THREE.Vector3(), _aE = new THREE.Vector3();
+            const _aUp = new THREE.Vector3(0, 1, 0), _aQ = new THREE.Quaternion();
+            // wrist (camera space), elbow (camera space); also returns the wrist bend angle
+            armJointsFor = function (hand, shoulder, outW, outE) {
                 camera.updateMatrixWorld(true);
-                [[handR, SHOULDER_R], [handL, SHOULDER_L], [meleeHandR, SHOULDER_R], [meleeHandL, SHOULDER_L]].forEach(([h, sh]) => {
-                    if (!h.visible || !h.parent || !h.parent.visible) return;
-                    _armTmp.copy(sh);
-                    camera.localToWorld(_armTmp);
-                    h.worldToLocal(_armTmp);
-                    _armDir.subVectors(_armTmp, _armWrist).normalize();
-                    h.userData.sleeve.quaternion.setFromUnitVectors(_armUp, _armDir);
+                hand.updateWorldMatrix(true, false);
+                outW.copy(hand.userData.wrist); hand.localToWorld(outW); camera.worldToLocal(outW);
+                _aP.set(0, 0, 0); hand.localToWorld(_aP); camera.worldToLocal(_aP);
+                _aA.set(0, 0, 1); hand.localToWorld(_aA); camera.worldToLocal(_aA); _aA.sub(_aP).normalize();
+                _aT.subVectors(shoulder, outW).normalize();
+                const theta = Math.acos(Math.max(-1, Math.min(1, _aA.dot(_aT))));
+                const beta = Math.max(0.4, Math.min(1, 0.4 + (theta - 0.5) * 0.9));
+                _aF.copy(_aA).multiplyScalar(1 - beta).addScaledVector(_aT, beta).normalize();
+                outE.copy(outW).addScaledVector(_aF, FOREARM_LEN);
+                return theta;
+            };
+            const placeSeg = (mesh, p0, p1) => {
+                mesh.position.addVectors(p0, p1).multiplyScalar(0.5);
+                _aF.subVectors(p1, p0);
+                mesh.scale.set(1, Math.max(0.001, _aF.length()), 1);
+                mesh.quaternion.setFromUnitVectors(_aUp, _aF.normalize());
+            };
+            updateViewmodelArms = function () {
+                [[handR, rigR, SHOULDER_R], [handL, rigL, SHOULDER_L], [meleeHandR, rigMR, SHOULDER_R], [meleeHandL, rigML, SHOULDER_L]].forEach(([h, rig, sh]) => {
+                    if (!h.visible || !h.parent || !h.parent.visible) { rig.visible = false; return; }
+                    rig.visible = true;
+                    armJointsFor(h, sh, _aW, _aE);
+                    const u = rig.userData;
+                    _aT.subVectors(_aE, _aW).normalize();
+                    _aP.copy(_aW).addScaledVector(_aT, -0.02);
+                    placeSeg(u.fore, _aP, _aE);
+                    u.elbow.position.copy(_aE);
+                    placeSeg(u.upper, _aE, sh);
+                    u.cuff.position.copy(_aW).addScaledVector(_aT, 0.004);
+                    u.cuff.quaternion.setFromUnitVectors(_aF.set(0, 0, 1), _aT);
+                    u.cuffBase.position.copy(_aW).addScaledVector(_aT, 0.03);
+                    u.cuffBase.quaternion.setFromUnitVectors(_aUp, _aT);
                 });
             };
         })();
 
+        // ---- Kick rig: hip -> thigh -> knee -> shin -> foot, solved with two-bone IK in camera space ----
         const kickPivot = new THREE.Group();
-        kickPivot.position.set(-0.34, -1.12, -0.32);
         kickPivot.visible = false;
-        const shinMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 2.4, 12), new THREE.MeshLambertMaterial({ color: '#3b82f6' }));
-        shinMesh.position.set(0, 0.38, 0.75);
-        shinMesh.rotation.x = Math.PI / 2.4;
-        const shoeBody = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.38), new THREE.MeshLambertMaterial({ color: '#ef4444' }));
-        shoeBody.position.set(0, 0.02, -0.42);
-        const shoeSole = new THREE.Mesh(new THREE.BoxGeometry(0.175, 0.04, 0.4), new THREE.MeshLambertMaterial({ color: '#ffffff' }));
-        shoeSole.position.set(0, -0.045, -0.42);
-        const shoeToe = new THREE.Mesh(new THREE.SphereGeometry(0.082, 10, 10), new THREE.MeshLambertMaterial({ color: '#ffffff' }));
-        shoeToe.position.set(0, 0.01, -0.58);
-        kickPivot.add(shinMesh, shoeBody, shoeSole, shoeToe);
+        const kickRig = (() => {
+            const jeans = new THREE.MeshLambertMaterial({ color: '#3b82f6' });
+            const jeansDark = new THREE.MeshLambertMaterial({ color: '#2563eb' });
+            const sockM = new THREE.MeshLambertMaterial({ color: '#f8fafc' });
+            const shoeM = new THREE.MeshLambertMaterial({ color: '#ef4444' });
+            const soleM = new THREE.MeshLambertMaterial({ color: '#ffffff' });
+            const lace = new THREE.MeshLambertMaterial({ color: '#fde68a' });
+            const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.108, 1, 18), jeans);
+            const knee = new THREE.Mesh(new THREE.SphereGeometry(0.112, 16, 12), jeansDark);
+            const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.085, 1, 18), jeans);
+            const foot = new THREE.Group();
+            const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.092, 0.14, 16), sockM);
+            sock.position.set(0, 0.07, 0);
+            const body = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.11, 0.34), shoeM);
+            body.position.set(0, -0.045, -0.115);
+            const toe = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), shoeM);
+            toe.scale.set(0.92, 0.7, 1.05);
+            toe.position.set(0, -0.05, -0.285);
+            const heel = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 10), shoeM);
+            heel.scale.set(0.95, 0.8, 0.9);
+            heel.position.set(0, -0.05, 0.04);
+            const sole = new THREE.Mesh(new THREE.BoxGeometry(0.184, 0.042, 0.46), soleM);
+            sole.position.set(0, -0.121, -0.125);
+            const tongue = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, 0.12), lace);
+            tongue.position.set(0, 0.016, -0.1);
+            tongue.rotation.x = -0.18;
+            foot.add(sock, body, toe, heel, sole, tongue);
+            [thigh, knee, shin, foot].forEach(m => { m.frustumCulled = false; kickPivot.add(m); });
+            return { thigh, knee, shin, foot };
+        })();
         camera.add(kickPivot);
+
+        const KICK_HIP = new THREE.Vector3(-0.2, -1.05, 0.28);
+        const KICK_THIGH = 0.8, KICK_SHIN = 0.8;
+        const kKey = (t, x, y, z, ext, ease) => ({ t, pos: new THREE.Vector3(x, y, z), ext, ease });
+        const KICK_KEYS = [
+            kKey(0, -0.3, -1.3, -0.05, 0, 'sm'),
+            kKey(0.3, -0.27, -0.8, -0.3, 0.1, 'sm'),
+            kKey(0.5, -0.12, -0.42, -1.15, 1, 'in'),
+            kKey(0.64, -0.1, -0.4, -1.22, 1, 'out'),
+            kKey(1, -0.3, -1.3, -0.05, 0, 'sm')
+        ];
+        const _kF = new THREE.Vector3(), _kD = new THREE.Vector3(), _kK = new THREE.Vector3(), _kN = new THREE.Vector3(), _kL = new THREE.Vector3();
+        const _kT = new THREE.Vector3(), _kU = new THREE.Vector3(), _kX = new THREE.Vector3(), _kZ = new THREE.Vector3(), _kM = new THREE.Matrix4(), _kUp = new THREE.Vector3(0, 1, 0);
+        const _kPole = new THREE.Vector3(0.12, 1, -0.12).normalize();
+        function placeKickSeg(mesh, p0, p1) {
+            mesh.position.addVectors(p0, p1).multiplyScalar(0.5);
+            _kL.subVectors(p1, p0);
+            mesh.scale.set(1, Math.max(0.001, _kL.length()), 1);
+            mesh.quaternion.setFromUnitVectors(_kUp, _kL.normalize());
+        }
+        function updateKickRig(u) {
+            let i = 0;
+            while (i < KICK_KEYS.length - 2 && u > KICK_KEYS[i + 1].t) i++;
+            const a = KICK_KEYS[i], b = KICK_KEYS[i + 1];
+            const k = SW_EASE[b.ease](Math.min(1, Math.max(0, (u - a.t) / (b.t - a.t))));
+            _kF.lerpVectors(a.pos, b.pos, k);
+            const ext = a.ext + (b.ext - a.ext) * k;
+            // Two-bone IK: place the knee so the thigh and shin lengths are respected, bending forward and up
+            _kD.subVectors(_kF, KICK_HIP);
+            const dist = Math.min(Math.max(_kD.length(), 0.25), KICK_THIGH + KICK_SHIN - 0.002);
+            _kD.normalize();
+            _kF.copy(KICK_HIP).addScaledVector(_kD, dist);
+            const along = (KICK_THIGH * KICK_THIGH - KICK_SHIN * KICK_SHIN + dist * dist) / (2 * dist);
+            const h = Math.sqrt(Math.max(0, KICK_THIGH * KICK_THIGH - along * along));
+            _kN.copy(_kPole).addScaledVector(_kD, -_kPole.dot(_kD)).normalize();
+            _kK.copy(KICK_HIP).addScaledVector(_kD, along).addScaledVector(_kN, h);
+            placeKickSeg(kickRig.thigh, KICK_HIP, _kK);
+            kickRig.knee.position.copy(_kK);
+            placeKickSeg(kickRig.shin, _kK, _kF);
+            // Foot: perpendicular to the shin, toes forward while chambered and toes up (sole forward) at full extension
+            _kL.subVectors(_kF, _kK).normalize();
+            _kT.set(0, 0, -1).multiplyScalar(1 - ext).addScaledVector(_kUp, ext);
+            _kT.addScaledVector(_kL, -_kT.dot(_kL)).normalize();
+            _kU.copy(_kL).negate();
+            _kZ.copy(_kT).negate();
+            _kX.crossVectors(_kU, _kZ).normalize();
+            _kM.makeBasis(_kX, _kU, _kZ);
+            kickRig.foot.quaternion.setFromRotationMatrix(_kM);
+            kickRig.foot.position.copy(_kF);
+        }
 
         function refreshWeaponViewmodel() {
             const active = state.weapons.active;
@@ -7561,6 +7727,7 @@
 
             state.player.kickCooldown = 0.52;
             state.player.kickAnim = 1.0;
+            updateKickRig(0);
             kickPivot.visible = true;
             playSound('kick');
 
@@ -9497,11 +9664,8 @@
                 state.player.kickCooldown = Math.max(0, state.player.kickCooldown - dt);
             }
             if (state.player.kickAnim > 0) {
-                state.player.kickAnim = Math.max(0, state.player.kickAnim - dt * 3.6);
-                const kickCurve = Math.sin((1 - state.player.kickAnim) * Math.PI);
-                kickPivot.position.y = -1.05 + 0.62 * kickCurve;
-                kickPivot.position.z = -0.35 - 0.58 * kickCurve;
-                kickPivot.rotation.x = 0.42 * kickCurve;
+                state.player.kickAnim = Math.max(0, state.player.kickAnim - dt * 2.9);
+                updateKickRig(1 - state.player.kickAnim);
                 if (state.player.kickAnim === 0) {
                     kickPivot.visible = false;
                 }
