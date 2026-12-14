@@ -1013,68 +1013,15 @@
         }
 
         /* Per-store branding */
-        #shop-modal[data-shop] .shop-panel {
-            border-color: var(--shop-a);
-            box-shadow: 0 12px 0 var(--shop-c), 0 20px 35px rgba(0, 0, 0, 0.3);
-            background: color-mix(in srgb, var(--shop-b) 35%, #ffffff);
-        }
-
-        #shop-modal[data-shop] .shop-header {
-            background: linear-gradient(90deg, var(--shop-b), #ffffff);
-            border-bottom: 3px dashed var(--shop-a);
-        }
-
-        #shop-modal[data-shop] .shop-section-header {
-            border-left-color: var(--shop-a);
-            color: var(--shop-c);
-            background: linear-gradient(90deg, var(--shop-b), rgba(255, 255, 255, 0.8));
-        }
-
-        #shop-modal[data-shop] .shop-item {
-            border-color: var(--shop-a);
-        }
-
-        #shop-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 0;
-        }
-
-        .shop-logo {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 54px;
-            height: 54px;
-            border-radius: 16px;
-            font-size: 30px;
-            background: var(--shop-a, #ff477e);
-            border: 3px solid var(--shop-c, #ff477e);
-            box-shadow: 0 4px 0 var(--shop-c, #ff477e);
-            transform: rotate(-4deg);
-        }
-
-        .shop-brand-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.05;
-            color: var(--shop-c, #ff477e);
-        }
-
-        .shop-brand-text small {
-            font-size: 11px;
-            opacity: 0.85;
-            letter-spacing: 0.4px;
-            margin-top: 3px;
-        }
-
-        .shop-gun-note {
-            grid-column: 1 / -1;
-            font-size: 12px;
-            color: #64748b;
-            margin: -2px 4px 2px;
-        }
+        #shop-modal[data-shop] .shop-panel { border-color: var(--shop-a); box-shadow: 0 12px 0 var(--shop-c), 0 20px 35px rgba(0, 0, 0, 0.3); background: color-mix(in srgb, var(--shop-b) 35%, #ffffff); }
+        #shop-modal[data-shop] .shop-header { background: linear-gradient(90deg, var(--shop-b), #ffffff); border-bottom: 3px dashed var(--shop-a); }
+        #shop-modal[data-shop] .shop-section-header { border-left-color: var(--shop-a); color: var(--shop-c); background: linear-gradient(90deg, var(--shop-b), rgba(255, 255, 255, 0.8)); }
+        #shop-modal[data-shop] .shop-item { border-color: var(--shop-a); }
+        #shop-title { display: flex; align-items: center; gap: 12px; margin: 0; }
+        .shop-logo { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 16px; font-size: 30px; background: var(--shop-a, #ff477e); border: 3px solid var(--shop-c, #ff477e); box-shadow: 0 4px 0 var(--shop-c, #ff477e); transform: rotate(-4deg); }
+        .shop-brand-text { display: flex; flex-direction: column; line-height: 1.05; color: var(--shop-c, #ff477e); }
+        .shop-brand-text small { font-size: 11px; opacity: 0.85; letter-spacing: 0.4px; margin-top: 3px; }
+        .shop-gun-note { grid-column: 1 / -1; font-size: 12px; color: #64748b; margin: -2px 4px 2px; }
     </style>
 </head>
 
@@ -5268,6 +5215,7 @@
         townGroup.add(hNSInst, hEWInst);
 
         let updateHandsForWeapon = () => { };
+        let updateViewmodelArms = () => { };
         // First-Person ViewModel
         const weaponPivot = new THREE.Group();
         weaponPivot.position.set(0.34, -0.25, -0.68);
@@ -6022,7 +5970,7 @@
                 sleeveGrp.rotation.set(Math.PI * 0.5 + 0.19, 0, -0.08);
                 sleeveGrp.add(M(C(0.066, 0.042, 3.5, 14), sleeveM, 0, 1.75, 0));
                 g.add(sleeveGrp);
-                g.add(M(C(0.05, 0.05, 0.075, 16), cuffM, 0.008, -0.004, 0.1, Math.PI * 0.5, 0, -0.05));
+                sleeveGrp.add(M(C(0.05, 0.05, 0.075, 16), cuffM, 0, 0.0, 0));
 
                 // Bare wrist bridge + strap + buckle
                 g.add(M(C(0.023, 0.026, 0.048, 10), skinM, 0.004, 0.012, 0.068, Math.PI * 0.46));
@@ -6032,11 +5980,14 @@
                 // Contoured gloved palm wrapping outside weapon grip widths + thenar heel + knuckle bar
                 const palm = M(B(0.07, 0.044, 0.068), gloveM, 0.006, 0.02, 0.002);
                 palm.scale.set(1, 0.94, 1.05);
+                palm.userData.palm = true;
                 g.add(palm);
                 g.add(M(new THREE.SphereGeometry(0.022, 10, 10), gloveM, -0.018, 0.015, 0.012));
                 g.add(M(C(0.012, 0.012, 0.068, 10), strapM, 0.006, 0.036, -0.03, 0, 0, HP));
 
                 // 4 individually articulated multi-phalanx curved fingers
+                const fingerRefs = [];
+                g.userData.fingers = fingerRefs;
                 const fingerYs = [0.034, 0.023, 0.012, 0.001];
                 const fingerLengths = [0.036, 0.039, 0.036, 0.028];
                 const fingerRadii = [0.0086, 0.0086, 0.0082, 0.0074];
@@ -6062,9 +6013,11 @@
                     tipMesh.position.z = -fl * 0.68;
                     const nailMesh = new THREE.Mesh(B(fr * 0.9, fr * 0.35, fl * 0.24), nailM);
                     nailMesh.position.set(0, fr * 0.65, -fl * 0.56);
+                    tipMesh.userData.tip = true;
                     mid.add(midMesh, tipMesh, nailMesh);
                     prox.add(mid);
                     g.add(prox);
+                    fingerRefs.push({ prox, mid });
                 }
 
                 // Opposable articulated thumb
@@ -6077,7 +6030,10 @@
                 tDist.rotation.x = HP; tDist.position.set(0.007, -0.003, -0.038); tDist.rotation.y = -0.42;
                 const tTip = new THREE.Mesh(new THREE.SphereGeometry(0.0082, 8, 8), skinM);
                 tTip.position.set(0.013, -0.003, -0.049);
+                tTip.userData.tip = true;
                 thumbBase.add(tProx, tDist, tTip);
+                g.userData.thumb = thumbBase;
+                g.userData.sleeve = sleeveGrp;
                 g.add(thumbBase);
                 return g;
             }
@@ -6094,25 +6050,34 @@
             meleeHandL.scale.set(-1.32, 1.32, 1.32);
             meleeGroup.add(meleeHandR, meleeHandL);
 
+            // Hand poses fitted against each weapon's geometry so fingers wrap the grips instead of passing through them
             const HAND_R_POSES = {
-                rifle: { pos: [0.012, -0.052, 0.045], rot: [0.24, 0.14, -0.08] },
-                rifle556: { pos: [0.012, -0.052, 0.045], rot: [0.24, 0.14, -0.08] },
-                pistol40: { pos: [0.008, -0.045, 0.018], rot: [0.22, 0.15, -0.08] },
-                revolver500: { pos: [0.008, -0.045, 0.025], rot: [0.22, 0.15, -0.08] },
-                bazooka: { pos: [0.014, -0.058, -0.165], rot: [0.22, 0.12, -0.08] },
-                bat: { pos: [0.006, -0.125, 0.026], rot: [0.38, 0.26, -0.08] },
-                quickstick: { pos: [0.006, -0.145, 0.026], rot: [0.38, 0.26, -0.08] },
-                machete: { pos: [0.006, -0.155, 0.026], rot: [0.38, 0.26, -0.08] },
-                katana: { pos: [0.006, -0.118, 0.026], rot: [0.38, 0.26, -0.08] },
-                daikatana: { pos: [0.006, -0.128, 0.026], rot: [0.38, 0.26, -0.08] }
+                rifle: { pos: [0.090, -0.093, 0.067], rot: [-0.341, 0.527, 0.065], curl: [0.782, 1.488], k: 2.38, s: 1.25 },
+                rifle556: { pos: [0.088, -0.110, 0.169], rot: [0.492, 0.894, -0.663], curl: [-0.400, 1.700], k: 1.08, s: 1.03 },
+                pistol40: { pos: [0.067, -0.076, -0.072], rot: [-0.136, 0.551, -0.066], curl: [1.200, 0.844], k: 1.80, s: 1.17 },
+                revolver500: { pos: [0.024, -0.129, 0.142], rot: [-0.100, -0.284, -0.152], curl: [0.016, 1.604], k: 1.89, s: 1.00 },
+                bazooka: { pos: [0.015, -0.067, -0.058], rot: [0.238, -0.496, 0.031], curl: [0.810, 1.286], k: 1.44, s: 1.00 },
+                bat: { pos: [0.016, -0.156, 0.041], rot: [0.348, 0.024, -0.036], curl: [0.551, 0.609], k: 1.24, s: 1.13 },
+                quickstick: { pos: [-0.016, -0.157, 0.022], rot: [-0.051, -0.807, -0.010], curl: [0.515, 1.405], k: 1.08, s: 1.25 },
+                machete: { pos: [-0.009, -0.166, 0.019], rot: [0.653, 0.044, -0.285], curl: [0.619, 1.071], k: 1.04, s: 1.01 },
+                katana: { pos: [0.039, -0.112, 0.042], rot: [0.259, 0.560, -0.196], curl: [1.115, 1.380], k: 1.08, s: 1.22 },
+                daikatana: { pos: [-0.001, -0.124, 0.050], rot: [0.379, 0.110, -0.267], curl: [0.179, 0.814], k: 1.00, s: 1.23 }
             };
             const HAND_L_POSES = {
-                rifle: { pos: [-0.044, -0.046, -0.32], rot: [0.22, -0.42, 1.18] },
-                rifle556: { pos: [-0.046, -0.048, -0.37], rot: [0.22, -0.42, 1.18] },
-                bazooka: { pos: [-0.054, -0.046, -0.46], rot: [0.22, -0.38, 1.18] },
-                bat: { pos: [-0.006, -0.22, 0.026], rot: [0.42, -0.46, 0.1] },
-                katana: { pos: [-0.006, -0.215, 0.026], rot: [0.42, -0.46, 0.1] },
-                daikatana: { pos: [-0.006, -0.26, 0.028], rot: [0.42, -0.46, 0.1] }
+                rifle: { pos: [0.007, -0.085, -0.418], rot: [0.437, -1.242, 1.203], curl: [0.967, 1.140], k: 2.22, s: 1.04 },
+                rifle556: { pos: [-0.058, -0.068, -0.383], rot: [-1.542, -1.152, 0.774], curl: [1.200, 1.032], k: 1.11, s: 1.03 },
+                bazooka: { pos: [-0.001, -0.050, -0.564], rot: [1.472, 0.384, 0.478], curl: [0.944, 1.595], k: 1.00, s: 1.00 },
+                bat: { pos: [-0.015, -0.284, -0.002], rot: [0.092, -0.904, -0.519], curl: [0.779, 1.562], k: 1.17, s: 1.00 },
+                katana: { pos: [-0.025, -0.280, 0.021], rot: [0.543, -0.538, 0.322], curl: [0.559, 0.960], k: 1.28, s: 1.07 },
+                daikatana: { pos: [0.025, -0.270, 0.041], rot: [0.488, 0.571, 0.153], curl: [0.214, 0.793], k: 1.29, s: 1.00 }
+            };
+            const poseHand = (h, mirror, p) => {
+                h.position.set(p.pos[0], p.pos[1], p.pos[2]);
+                h.rotation.set(p.rot[0], p.rot[1], p.rot[2]);
+                const sc = p.s || 1.1;
+                h.scale.set(mirror ? -sc : sc, sc, sc);
+                const f = h.userData.fingers;
+                if (f && p.curl) f.forEach(fr => { fr.prox.rotation.y = p.curl[0]; fr.mid.rotation.y = p.curl[1]; fr.prox.scale.set(1, 1, p.k || 1); });
             };
             updateHandsForWeapon = function (active) {
                 const isMelee = Boolean(MELEE_DEFS[active]);
@@ -6122,16 +6087,24 @@
                 handL.visible = !isMelee && !!l;
                 meleeHandR.visible = isMelee && !!r;
                 meleeHandL.visible = isMelee && !!l;
-                if (r) {
-                    const tr = isMelee ? meleeHandR : handR;
-                    tr.position.set(r.pos[0], r.pos[1], r.pos[2]);
-                    tr.rotation.set(r.rot[0], r.rot[1], r.rot[2]);
-                }
-                if (l) {
-                    const tl = isMelee ? meleeHandL : handL;
-                    tl.position.set(l.pos[0], l.pos[1], l.pos[2]);
-                    tl.rotation.set(l.rot[0], l.rot[1], l.rot[2]);
-                }
+                if (r) poseHand(isMelee ? meleeHandR : handR, false, r);
+                if (l) poseHand(isMelee ? meleeHandL : handL, true, l);
+            };
+
+            // Forearms always run from the wrist back to the shoulder, so arms stay connected through every swing
+            const SHOULDER_R = new THREE.Vector3(0.26, -0.72, 0.32);
+            const SHOULDER_L = new THREE.Vector3(-0.3, -0.72, 0.32);
+            const _armTmp = new THREE.Vector3(), _armDir = new THREE.Vector3(), _armUp = new THREE.Vector3(0, 1, 0), _armWrist = new THREE.Vector3(0.012, -0.004, 0.1);
+            updateViewmodelArms = function () {
+                camera.updateMatrixWorld(true);
+                [[handR, SHOULDER_R], [handL, SHOULDER_L], [meleeHandR, SHOULDER_R], [meleeHandL, SHOULDER_L]].forEach(([h, sh]) => {
+                    if (!h.visible || !h.parent || !h.parent.visible) return;
+                    _armTmp.copy(sh);
+                    camera.localToWorld(_armTmp);
+                    h.worldToLocal(_armTmp);
+                    _armDir.subVectors(_armTmp, _armWrist).normalize();
+                    h.userData.sleeve.quaternion.setFromUnitVectors(_armUp, _armDir);
+                });
             };
         })();
 
@@ -7494,6 +7467,8 @@
             const attackReach = heavyAttack && heldMelee ? mDef.reach * 1.08 : mDef.reach;
             state.player.meleeCooldown = heavyAttack ? mDef.cooldown * 1.28 : mDef.cooldown * 0.68;
             state.player.meleeAnim = 1.0;
+            state.player.meleeAnimRate = 1 / Math.max(0.3, state.player.meleeCooldown * 0.92);
+            if (heldMelee && !heavyAttack) state.player.meleeSide = -(state.player.meleeSide || -1);
 
             if (heldMelee) {
                 batModel.visible = weaponKey === 'bat';
@@ -9286,6 +9261,49 @@
         }
 
         // Player Movement & First-Person Animations
+        // ---- Keyframed melee swings (weapon axis is +Y in meleeGroup space) ----
+        const _swX = new THREE.Vector3(1, 0, 0), _swY = new THREE.Vector3(0, 1, 0), _swZ = new THREE.Vector3(0, 0, 1);
+        const _swT = new THREE.Quaternion();
+        function swQuat(yaw, pitch, lean, roll) {
+            const q = new THREE.Quaternion().setFromAxisAngle(_swY, yaw);
+            q.multiply(_swT.setFromAxisAngle(_swX, pitch));
+            q.multiply(_swT.setFromAxisAngle(_swZ, lean));
+            q.multiply(_swT.setFromAxisAngle(_swY, roll));
+            return q;
+        }
+        const SW_EASE = { sm: t => t * t * (3 - 2 * t), in: t => t * t, in3: t => t * t * t, out: t => 1 - (1 - t) * (1 - t) };
+        const SW_READY_Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.5, 0.24, 0.36));
+        const swKey = (t, x, y, z, q, ease) => ({ t, pos: new THREE.Vector3(x, y, z), q, ease });
+        // Light swing: cock back over the shoulder, whip the weapon horizontally across the body, follow through, recover.
+        function buildLightKeys(side) {
+            const m = x => (side > 0 ? x : -0.08 - x);
+            return [
+                swKey(0, -0.04, 0.14, -0.14, SW_READY_Q, 'sm'),
+                swKey(0.28, m(0.2), 0.22, -0.02, swQuat(0, 0.25, -0.75 * side, -0.5 * side), 'sm'),
+                swKey(0.5, m(-0.1), 0.05, -0.46, swQuat(0.15 * side, -1.5, 0, 0.2 * side), 'in'),
+                swKey(0.68, m(-0.34), 0.02, -0.3, swQuat(1.35 * side, -1.4, 0, 0.6 * side), 'out'),
+                swKey(1, -0.04, 0.14, -0.14, SW_READY_Q, 'sm')
+            ];
+        }
+        const SW_LIGHT_R = buildLightKeys(1), SW_LIGHT_L = buildLightKeys(-1);
+        // Heavy swing: lift overhead behind the head, hold a beat, then chop down and forward through the target.
+        const SW_HEAVY = [
+            swKey(0, -0.04, 0.14, -0.14, SW_READY_Q, 'sm'),
+            swKey(0.4, 0.04, 0.44, 0.05, swQuat(0, 0.5, 0, 0), 'sm'),
+            swKey(0.46, 0.04, 0.45, 0.05, swQuat(0, 0.55, 0, 0), 'sm'),
+            swKey(0.6, -0.03, -0.02, -0.52, swQuat(0.05, -2.0, 0, 0), 'in3'),
+            swKey(0.72, -0.04, -0.16, -0.48, swQuat(0.05, -2.3, 0, 0), 'out'),
+            swKey(1, -0.04, 0.14, -0.14, SW_READY_Q, 'sm')
+        ];
+        function sampleSwing(keys, u, outPos, outQuat) {
+            let i = 0;
+            while (i < keys.length - 2 && u > keys[i + 1].t) i++;
+            const a = keys[i], b = keys[i + 1];
+            const k = SW_EASE[b.ease](Math.min(1, Math.max(0, (u - a.t) / (b.t - a.t))));
+            outPos.lerpVectors(a.pos, b.pos, k);
+            outQuat.slerpQuaternions(a.q, b.q, k);
+        }
+
         function updatePlayer(dt) {
             if (!state.started || state.paused || state.gameOver || state.shopOpen) return;
 
@@ -9388,14 +9406,31 @@
                 triggerMeleeSwing(null, false);
             }
             if (state.player.meleeAnim > 0) {
-                state.player.meleeAnim = Math.max(0, state.player.meleeAnim - dt * (state.player.gunMelee ? 2.7 : (state.player.heavyMelee ? 2.1 : 3.8)));
+                state.player.meleeAnim = Math.max(0, state.player.meleeAnim - dt * (state.player.meleeAnimRate || 3));
                 const swingCurve = Math.sin((1 - state.player.meleeAnim) * Math.PI);
                 if (state.player.gunMelee) {
                     const ga = state.weapons.active;
                     if (ga === 'bazooka') {
-                        weaponPivot.rotation.y = -1.1 * swingCurve;
-                        weaponPivot.rotation.z = 0.5 * swingCurve;
-                        weaponPivot.position.x = 0.34 - 0.35 * swingCurve;
+                        // Overhead smash: lift it up, bring the rear end up and over, and slam it down onto the target.
+                        const u = 1 - state.player.meleeAnim;
+                        const sm = SW_EASE.sm;
+                        if (u < 0.36) {
+                            const k = sm(u / 0.36);
+                            weaponPivot.rotation.set(-1.15 * k, 0, 0);
+                            weaponPivot.position.set(0.34 - 0.06 * k, -0.25 + 0.38 * k, -0.68 + 0.08 * k);
+                        } else if (u < 0.6) {
+                            const k = SW_EASE.in3((u - 0.36) / 0.24);
+                            weaponPivot.rotation.set(-1.15 - 2.35 * k, 0, 0);
+                            weaponPivot.position.set(0.28 - 0.08 * k, 0.13 - 0.25 * k, -0.6 - 0.35 * k);
+                        } else if (u < 0.7) {
+                            const k = SW_EASE.out((u - 0.6) / 0.1);
+                            weaponPivot.rotation.set(-3.5 - 0.12 * k, 0, 0);
+                            weaponPivot.position.set(0.2, -0.12 - 0.03 * k, -0.95);
+                        } else {
+                            const k = sm((u - 0.7) / 0.3);
+                            weaponPivot.rotation.set((-3.62) * (1 - k), 0, 0);
+                            weaponPivot.position.set(0.2 + 0.14 * k, -0.15 - 0.1 * k, -0.95 + 0.27 * k);
+                        }
                     } else if (ga === 'pistol40' || ga === 'revolver500') {
                         // Straight punch: pull the sidearm back, then drive the muzzle end forward and recover.
                         const u = 1 - state.player.meleeAnim;
@@ -9420,23 +9455,26 @@
                         weaponPivot.rotation.y = 0;
                         weaponPivot.rotation.z = 0;
                     } else {
-                        // Rifle butt strike: roll the rifle flat onto its side, then sweep the butt across horizontally.
+                        // Rifle butt strike: pull the butt back to the left, roll the rifle flat, then drive the butt across to the right.
                         const u = 1 - state.player.meleeAnim;
-                        const sm = t => t * t * (3 - 2 * t);
-                        const eo = t => 1 - Math.pow(1 - t, 3);
+                        const sm = SW_EASE.sm;
                         const FLAT = Math.PI / 2;
                         if (u < 0.28) {
                             const k = sm(u / 0.28);
-                            weaponPivot.rotation.set(0.1 * k, 0.55 * k, FLAT * k);
-                            weaponPivot.position.set(0.34 + 0.12 * k, -0.25, -0.68 + 0.08 * k);
-                        } else if (u < 0.62) {
-                            const k = eo((u - 0.28) / 0.34);
-                            weaponPivot.rotation.set(0.1 * (1 - k), 0.55 - 2.85 * k, FLAT);
-                            weaponPivot.position.set(0.46 - 0.4 * k, -0.25, -0.6 - 0.3 * k);
+                            weaponPivot.rotation.set(0.08 * k, -0.6 * k, FLAT * k);
+                            weaponPivot.position.set(0.34 - 0.1 * k, -0.25, -0.68 + 0.1 * k);
+                        } else if (u < 0.58) {
+                            const k = SW_EASE.in((u - 0.28) / 0.3);
+                            weaponPivot.rotation.set(0.08 * (1 - k), -0.6 + 3.1 * k, FLAT);
+                            weaponPivot.position.set(0.24 + 0.3 * k, -0.25, -0.58 - 0.4 * k);
+                        } else if (u < 0.72) {
+                            const k = SW_EASE.out((u - 0.58) / 0.14);
+                            weaponPivot.rotation.set(0, 2.5 + 0.15 * k, FLAT);
+                            weaponPivot.position.set(0.54 + 0.02 * k, -0.25, -0.98);
                         } else {
-                            const k = sm((u - 0.62) / 0.38);
-                            weaponPivot.rotation.set(0, -2.3 * (1 - k), FLAT * (1 - k));
-                            weaponPivot.position.set(0.06 + 0.28 * k, -0.25, -0.9 + 0.22 * k);
+                            const k = sm((u - 0.72) / 0.28);
+                            weaponPivot.rotation.set(0, 2.65 * (1 - k), FLAT * (1 - k));
+                            weaponPivot.position.set(0.56 - 0.22 * k, -0.25, -0.98 + 0.3 * k);
                         }
                     }
                     if (state.player.meleeAnim === 0) {
@@ -9445,32 +9483,8 @@
                         state.player.gunMelee = false;
                     }
                 } else {
-                    if (state.player.heavyMelee) {
-                        // Heavy strike: raise the weapon overhead, hold, then slam it down through the target.
-                        const u = 1 - state.player.meleeAnim;
-                        const sm = t => t * t * (3 - 2 * t);
-                        const eo = t => 1 - Math.pow(1 - t, 3);
-                        if (u < 0.38) {
-                            const k = sm(u / 0.38);
-                            meleeGroup.rotation.set(-0.5 - 1.55 * k, 0.24 + 0.1 * k, 0.36 - 0.26 * k);
-                            meleeGroup.position.set(-0.04 + 0.06 * k, 0.14 + 0.2 * k, -0.14 + 0.1 * k);
-                        } else if (u < 0.62) {
-                            const k = eo((u - 0.38) / 0.24);
-                            meleeGroup.rotation.set(-2.05 + 2.65 * k, 0.34 - 0.2 * k, 0.1);
-                            meleeGroup.position.set(0.02 - 0.1 * k, 0.34 - 0.42 * k, -0.04 - 0.58 * k);
-                        } else {
-                            const k = sm((u - 0.62) / 0.38);
-                            meleeGroup.rotation.set(0.6 - 1.1 * k, 0.14 + 0.1 * k, 0.1 + 0.26 * k);
-                            meleeGroup.position.set(-0.08 + 0.04 * k, -0.08 + 0.22 * k, -0.62 + 0.48 * k);
-                        }
-                    } else {
-                        meleeGroup.rotation.x = -0.5 - 1.15 * swingCurve;
-                        meleeGroup.rotation.y = 0.24 + 0.85 * swingCurve;
-                        meleeGroup.rotation.z = 0.36;
-                        meleeGroup.position.x = -0.04 - 0.36 * swingCurve;
-                        meleeGroup.position.y = 0.14;
-                        meleeGroup.position.z = -0.14 - 0.22 * swingCurve;
-                    }
+                    const keys = state.player.heavyMelee ? SW_HEAVY : (state.player.meleeSide > 0 ? SW_LIGHT_R : SW_LIGHT_L);
+                    sampleSwing(keys, 1 - state.player.meleeAnim, meleeGroup.position, meleeGroup.quaternion);
                     if (state.player.meleeAnim === 0) {
                         meleeGroup.rotation.set(-0.5, 0.24, 0.36);
                         meleeGroup.position.set(-0.04, 0.14, -0.14);
@@ -10225,6 +10239,7 @@
                 camera.lookAt(0, 9.5, 0);
             }
 
+            updateViewmodelArms();
             _shadowTick = (_shadowTick + 1) % 2;
             if (_shadowTick === 0) renderer.shadowMap.needsUpdate = true;
             renderer.render(scene, camera);
